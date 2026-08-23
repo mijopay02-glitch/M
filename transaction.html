@@ -25,9 +25,9 @@
       --radius:    16px;
       --radius2:   12px;
     }
- 
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
- 
+
     body {
       background: var(--bg);
       font-family: 'DM Sans', sans-serif;
@@ -35,7 +35,7 @@
       min-height: 100vh;
       overflow-x: hidden;
     }
- 
+
     /* ── Background mesh ── */
     body::before {
       content: '';
@@ -47,7 +47,7 @@
       pointer-events: none;
       z-index: 0;
     }
- 
+
     /* ── Header ── */
     .header {
       position: sticky;
@@ -58,7 +58,7 @@
       border-bottom: 1px solid var(--border);
       padding: 0 20px;
     }
- 
+
     .header-inner {
       max-width: 480px;
       margin: 0 auto;
@@ -67,7 +67,7 @@
       gap: 14px;
       height: 60px;
     }
- 
+
     .back-btn {
       width: 36px; height: 36px;
       border-radius: 10px;
@@ -82,14 +82,14 @@
       flex-shrink: 0;
     }
     .back-btn:hover { background: var(--border2); }
- 
+
     .header-title {
       font-family: 'Syne', sans-serif;
       font-weight: 700;
       font-size: 18px;
       flex: 1;
     }
- 
+
     .header-badge {
       background: rgba(46,124,246,0.15);
       border: 1px solid rgba(46,124,246,0.3);
@@ -99,7 +99,7 @@
       padding: 4px 10px;
       border-radius: 20px;
     }
- 
+
     /* ── Content ── */
     .content {
       position: relative;
@@ -108,40 +108,7 @@
       margin: 0 auto;
       padding: 20px 16px 100px;
     }
- 
-    /* ── Summary card ── */
-    .summary-card {
-      background: linear-gradient(135deg, #1A2540 0%, #0F1525 100%);
-      border: 1px solid rgba(46,124,246,0.2);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 20px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
- 
-    .summary-item { text-align: center; }
-    .summary-item:first-child {
-      border-right: 1px solid var(--border);
-      grid-column: 1;
-    }
-    .summary-label {
-      font-size: 11px;
-      color: var(--text2);
-      text-transform: uppercase;
-      letter-spacing: .5px;
-      margin-bottom: 6px;
-    }
-    .summary-value {
-      font-family: 'Syne', sans-serif;
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .summary-value.green { color: var(--green); }
-    .summary-value.red   { color: var(--red); }
- 
+
     /* ── Filter tabs ── */
     .filters {
       display: flex;
@@ -152,7 +119,7 @@
       scrollbar-width: none;
     }
     .filters::-webkit-scrollbar { display: none; }
- 
+
     .filter-btn {
       flex-shrink: 0;
       padding: 7px 14px;
@@ -175,7 +142,7 @@
       border-color: var(--border2);
       color: var(--text);
     }
- 
+
     /* ── Section title ── */
     .section-title {
       font-family: 'Syne', sans-serif;
@@ -187,16 +154,16 @@
       margin: 24px 0 10px;
     }
     .section-title:first-of-type { margin-top: 0; }
- 
+
     /* ── Transaction card ── */
     .tx-card {
       background: var(--bg2);
       border: 1px solid var(--border);
       border-radius: var(--radius2);
-      padding: 14px 16px;
-      margin-bottom: 8px;
+      padding: 16px;
+      margin-bottom: 10px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 14px;
       cursor: pointer;
       transition: all .2s;
@@ -208,12 +175,12 @@
       border-color: var(--border2);
       transform: translateY(-1px);
     }
- 
+
     @keyframes slideUp {
       from { opacity: 0; transform: translateY(12px); }
       to   { opacity: 1; transform: translateY(0); }
     }
- 
+
     /* ── Icon bubble ── */
     .tx-icon {
       width: 44px; height: 44px;
@@ -232,10 +199,22 @@
     .tx-icon.type-premium   { background: rgba(245,200,66,0.15); }
     .tx-icon.type-bonus     { background: rgba(16,185,129,0.15); }
     .tx-icon.type-depot     { background: rgba(46,124,246,0.15); }
- 
+    .tx-icon.type-retrait   { background: rgba(239,68,68,0.12); }
+    .tx-icon.type-frais     { background: rgba(139,92,246,0.15); }
+    .tx-icon.type-ajust     { background: rgba(46,124,246,0.15); }
+    .tx-icon.type-paiement  { background: rgba(249,115,22,0.15); }
+
     /* ── Content ── */
     .tx-body { flex: 1; min-width: 0; }
- 
+
+    .tx-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
     .tx-label {
       font-weight: 600;
       font-size: 14px;
@@ -244,48 +223,60 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
- 
-    .tx-sub {
-      font-size: 12px;
-      color: var(--text2);
-      margin-top: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
- 
-    .tx-right { text-align: right; flex-shrink: 0; }
- 
-    .tx-amount {
+
+    .tx-montant {
       font-family: 'Syne', sans-serif;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14px;
+      color: var(--text);
+      flex-shrink: 0;
+      white-space: nowrap;
     }
-    .tx-amount.credit { color: var(--green); }
-    .tx-amount.debit  { color: var(--red); }
- 
+
+    /* Full, wrapping description — no truncation */
+    .tx-sub {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text2);
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .tx-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
     .tx-date {
       font-size: 11px;
       color: var(--text3);
-      margin-top: 3px;
     }
- 
-    /* ── Status dot ── */
+
+    /* ── Status badge (transaction status only — not debit/credit) ── */
     .tx-status {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       font-size: 11px;
-      font-weight: 500;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 20px;
+      flex-shrink: 0;
     }
+    .tx-status.ok      { background: rgba(16,185,129,0.12);  color: var(--green); }
+    .tx-status.fail    { background: rgba(239,68,68,0.12);   color: var(--red);   }
+    .tx-status.pending { background: rgba(245,200,66,0.12);  color: var(--gold);  }
+
     .status-dot {
       width: 6px; height: 6px;
       border-radius: 50%;
+      background: currentColor;
     }
-    .status-dot.ok  { background: var(--green); }
-    .status-dot.fail { background: var(--red); }
-    .status-dot.pending { background: var(--gold); }
- 
+
     /* ── Empty state ── */
     .empty {
       text-align: center;
@@ -304,7 +295,7 @@
       color: var(--text2);
     }
     .empty-sub { font-size: 14px; color: var(--text3); }
- 
+
     /* ── Loading ── */
     .loading {
       display: flex;
@@ -322,7 +313,7 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
     .loading-text { font-size: 14px; color: var(--text2); }
- 
+
     /* ── Detail modal ── */
     .modal-overlay {
       position: fixed;
@@ -340,7 +331,7 @@
       opacity: 1;
       pointer-events: all;
     }
- 
+
     .modal {
       background: var(--bg2);
       border: 1px solid var(--border2);
@@ -349,20 +340,22 @@
       max-width: 480px;
       margin: 0 auto;
       padding: 24px 20px 40px;
+      max-height: 85vh;
+      overflow-y: auto;
       transform: translateY(100%);
       transition: transform .3s cubic-bezier(.32,.72,0,1);
     }
     .modal-overlay.open .modal {
       transform: translateY(0);
     }
- 
+
     .modal-handle {
       width: 40px; height: 4px;
       background: var(--border2);
       border-radius: 2px;
       margin: 0 auto 20px;
     }
- 
+
     .modal-icon {
       width: 64px; height: 64px;
       border-radius: 20px;
@@ -370,12 +363,13 @@
       font-size: 30px;
       margin: 0 auto 16px;
     }
- 
-    .modal-amount {
+
+    .modal-montant {
       text-align: center;
       font-family: 'Syne', sans-serif;
-      font-size: 36px;
+      font-size: 32px;
       font-weight: 800;
+      color: var(--text);
       margin-bottom: 6px;
     }
     .modal-type {
@@ -384,20 +378,37 @@
       color: var(--text2);
       margin-bottom: 24px;
     }
- 
+
     .modal-rows { display: flex; flex-direction: column; gap: 12px; }
- 
+
     .modal-row {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
+      gap: 4px;
       padding: 12px 16px;
       background: var(--bg3);
       border-radius: var(--radius2);
     }
-    .modal-row-label { font-size: 13px; color: var(--text2); }
-    .modal-row-value { font-size: 13px; font-weight: 600; color: var(--text); text-align: right; max-width: 60%; }
- 
+    .modal-row-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      color: var(--text3);
+    }
+    .modal-row-value {
+      font-size: 13.5px;
+      line-height: 1.5;
+      font-weight: 500;
+      color: var(--text);
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+    /* Description gets extra room to breathe */
+    .modal-row.description .modal-row-value {
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
     .modal-close {
       width: 100%;
       margin-top: 20px;
@@ -412,7 +423,7 @@
       transition: all .2s;
     }
     .modal-close:hover { background: var(--border); }
- 
+
     /* ── Skeleton ── */
     .skeleton {
       background: linear-gradient(90deg, var(--bg3) 25%, var(--bg2) 50%, var(--bg3) 75%);
@@ -425,10 +436,10 @@
       100% { background-position: -200% 0; }
     }
     .sk-card {
-      height: 72px;
-      margin-bottom: 8px;
+      height: 84px;
+      margin-bottom: 10px;
     }
- 
+
     /* ── Error banner ── */
     .error-banner {
       background: rgba(239,68,68,0.1);
@@ -445,7 +456,7 @@
   </style>
 </head>
 <body>
- 
+
 <!-- ── Header ── -->
 <div class="header">
   <div class="header-inner">
@@ -454,22 +465,10 @@
     <div class="header-badge" id="txCount">0</div>
   </div>
 </div>
- 
+
 <!-- ── Content ── -->
 <div class="content">
- 
-  <!-- Summary -->
-  <div class="summary-card" id="summaryCard" style="display:none">
-    <div class="summary-item">
-      <div class="summary-label">Total crédité</div>
-      <div class="summary-value green" id="totalCredit">0 G</div>
-    </div>
-    <div class="summary-item">
-      <div class="summary-label">Total débité</div>
-      <div class="summary-value red" id="totalDebit">0 G</div>
-    </div>
-  </div>
- 
+
   <!-- Filters -->
   <div class="filters" id="filtersBar" style="display:none">
     <button class="filter-btn active" data-filter="all">Tout</button>
@@ -477,43 +476,42 @@
     <button class="filter-btn" data-filter="Transfert">📤 Transferts</button>
     <button class="filter-btn" data-filter="Affiliation">🤝 Affiliation</button>
     <button class="filter-btn" data-filter="Dépôt">🏧 Dépôt</button>
+    <button class="filter-btn" data-filter="Retrait">💳 Retrait</button>
     <button class="filter-btn" data-filter="Bonus">🎉 Bonus</button>
     <button class="filter-btn" data-filter="Don">🎁 Dons</button>
     <button class="filter-btn" data-filter="Abonnement Premium">⭐ Premium</button>
-    <button class="filter-btn" data-filter="Achat USD">💵 USD</button>
-    <!-- AVANT -->
-
+    <button class="filter-btn" data-filter="USD">💵 USD</button>
   </div>
- 
+
   <!-- Error -->
   <div class="error-banner" id="errorBanner" style="display:none">
     <span>⚠️</span>
     <span id="errorMsg">Une erreur est survenue.</span>
   </div>
- 
+
   <!-- List -->
   <div id="txList"></div>
- 
+
 </div>
- 
+
 <!-- ── Detail modal ── -->
 <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
   <div class="modal" id="modal">
     <div class="modal-handle"></div>
     <div class="modal-icon" id="mIcon"></div>
-    <div class="modal-amount" id="mAmount"></div>
+    <div class="modal-montant" id="mMontant"></div>
     <div class="modal-type" id="mType"></div>
     <div class="modal-rows" id="mRows"></div>
     <button class="modal-close" onclick="closeModalDirect()">Fermer</button>
   </div>
 </div>
- 
+
 <script>
 // ══════════════════════════════════════════
 // CONFIG
 // ══════════════════════════════════════════
 const WORKER_URL = "https://transactions.mijocomplexe.workers.dev/";
- 
+
 // ══════════════════════════════════════════
 // STATE
 // ══════════════════════════════════════════
@@ -521,7 +519,7 @@ let allTx    = [];
 let filtered = [];
 let userId   = null;
 let activeFilter = "all";
- 
+
 // ══════════════════════════════════════════
 // INIT
 // ══════════════════════════════════════════
@@ -535,68 +533,53 @@ document.addEventListener("DOMContentLoaded", () => {
   loadTransactions();
   initFilters();
 });
- 
+
 function getUser() {
   try { return JSON.parse(localStorage.getItem("user")); }
   catch { return null; }
 }
- 
+
 // ══════════════════════════════════════════
 // LOAD TRANSACTIONS
 // ══════════════════════════════════════════
 async function loadTransactions() {
   showSkeletons();
- 
+
   try {
     const res  = await fetch(WORKER_URL, {
       method:  "POST",
       headers: { "Content-Type": "application/json" },
       body:    JSON.stringify({ action: "get_transactions", userId })
     });
- 
+
     const data = await res.json();
- 
+
     if (!data.success) {
       showError(data.error || "Impossible de charger les transactions.");
       document.getElementById("txList").innerHTML = "";
       return;
     }
- 
+
     allTx    = data.transactions || [];
     filtered = [...allTx];
- 
-    renderSummary();
+
+    document.getElementById("txCount").textContent = allTx.length;
     renderList();
- 
+
     document.getElementById("filtersBar").style.display = "flex";
-    document.getElementById("summaryCard").style.display = "grid";
- 
+
   } catch (err) {
     showError("Erreur de connexion. Vérifiez votre réseau.");
     document.getElementById("txList").innerHTML = "";
   }
 }
- 
-// ══════════════════════════════════════════
-// SUMMARY
-// ══════════════════════════════════════════
-function renderSummary() {
-  let credit = 0, debit = 0;
-  allTx.forEach(tx => {
-    if (tx.estCredit) credit += tx.montant;
-    else              debit  += tx.montant;
-  });
-  document.getElementById("totalCredit").textContent = credit.toLocaleString("fr") + " G";
-  document.getElementById("totalDebit").textContent  = debit.toLocaleString("fr")  + " G";
-  document.getElementById("txCount").textContent     = allTx.length;
-}
- 
+
 // ══════════════════════════════════════════
 // RENDER LIST
 // ══════════════════════════════════════════
 function renderList() {
   const list = document.getElementById("txList");
- 
+
   if (filtered.length === 0) {
     list.innerHTML = `
       <div class="empty">
@@ -606,7 +589,7 @@ function renderList() {
       </div>`;
     return;
   }
- 
+
   // Grouper par date
   const groups = {};
   filtered.forEach(tx => {
@@ -617,95 +600,104 @@ function renderList() {
     if (!groups[key]) groups[key] = [];
     groups[key].push(tx);
   });
- 
+
   let html = "";
   Object.entries(groups).forEach(([date, txs], gi) => {
     html += `<div class="section-title">${date}</div>`;
     txs.forEach((tx, ti) => {
       const delay  = (gi * 50 + ti * 40) + "ms";
       const cfg    = getTxConfig(tx);
-      const sign   = tx.estCredit ? "+" : "−";
-      const cls    = tx.estCredit ? "credit" : "debit";
-      const sub    = buildSub(tx);
- 
+      const desc   = buildDescription(tx);
+      const status = getStatusConfig(tx.statut);
+
       html += `
         <div class="tx-card" style="animation-delay:${delay}"
              onclick="openModal(${JSON.stringify(JSON.stringify(tx)).slice(1,-1)})">
           <div class="tx-icon ${cfg.iconClass}">${cfg.emoji}</div>
           <div class="tx-body">
-            <div class="tx-label">${cfg.label}</div>
-            <div class="tx-sub">${sub}</div>
-          </div>
-          <div class="tx-right">
-            <div class="tx-amount ${cls}">${sign}${tx.montant.toLocaleString("fr")} G</div>
-            <div class="tx-date">${formatTime(tx.date)}</div>
+            <div class="tx-top">
+              <div class="tx-label">${cfg.label}</div>
+              <div class="tx-montant">${tx.montant.toLocaleString("fr")} ${tx.devise || "G"}</div>
+            </div>
+            <div class="tx-sub">${desc}</div>
+            <div class="tx-meta">
+              <div class="tx-date">${formatTime(tx.date)}</div>
+              <span class="tx-status ${status.cls}"><span class="status-dot"></span>${status.label}</span>
+            </div>
           </div>
         </div>`;
     });
   });
- 
+
   list.innerHTML = html;
 }
- 
+
 // ══════════════════════════════════════════
 // TX CONFIG (emoji + label + iconClass)
+// — purement basé sur le TYPE de transaction,
+//   jamais sur crédit/débit —
 // ══════════════════════════════════════════
 function getTxConfig(tx) {
   const type = tx.type || tx.typeTransaction || "";
   const map  = {
-    "Achat Store":           { emoji: "🛒", label: tx.label || ("Achat • " + (tx.nomProduit || "Store")),         iconClass: "type-store"    },
-    "ACHAT_STORE":           { emoji: "🛒", label: tx.label || ("Achat • " + (tx.nomProduit || "Store")),         iconClass: "type-store"    },
-    "Affiliation":           { emoji: "🤝", label: "Inscription Affilié",                                         iconClass: "type-affil"    },
-    "Achat USD":             { emoji: "💵", label: "Achat de dollars",                                            iconClass: "type-usd-buy"  },
-    "Vente USD":             { emoji: "💴", label: "Vente de dollars",                                            iconClass: "type-usd-sell" },
-    "Activation Compte USD": { emoji: "🌐", label: "Activation Compte USD",                                       iconClass: "type-usd-activ"},
-    "Transfert":             { emoji: tx.estCredit ? "📥" : "📤",
-                               label: tx.estCredit ? "Transfert reçu" : "Transfert envoyé",                       iconClass: "type-transfer" },
-    "Don":                   { emoji: "🎁", label: "Don à MIJO PAY",                                              iconClass: "type-don"      },
-    "Abonnement Premium":    { emoji: "⭐", label: "Premium activé",                                              iconClass: "type-premium"  },
-    "Bonus":                 { emoji: "🎉", label: "Bonus reçu",                                                   iconClass: "type-bonus"    },
-    "Dépôt Agent":           { emoji: "🏧", label: "Dépôt via Agent",                                             iconClass: "type-depot"    },
+    "Achat Store":              { emoji: "🛒", label: tx.label || ("Achat • " + (tx.nomProduit || "Store")), iconClass: "type-store"    },
+    "ACHAT_STORE":               { emoji: "🛒", label: tx.label || ("Achat • " + (tx.nomProduit || "Store")), iconClass: "type-store"    },
+    "Affiliation":               { emoji: "🤝", label: "Affiliation",                                          iconClass: "type-affil"    },
+    "Affiliation payée":         { emoji: "🤝", label: "Affiliation",                                          iconClass: "type-affil"    },
+    "Commission Parrain":        { emoji: "💰", label: "Commission de parrainage",                              iconClass: "type-affil"    },
+    "Commission de parrainage":  { emoji: "💰", label: "Commission de parrainage",                              iconClass: "type-affil"    },
+    "Achat USD":                 { emoji: "💵", label: "Achat de dollars",                                      iconClass: "type-usd-buy"  },
+    "Vente USD":                 { emoji: "💴", label: "Vente de dollars",                                      iconClass: "type-usd-sell" },
+    "Activation Compte USD":     { emoji: "🌐", label: "Activation Compte USD",                                 iconClass: "type-usd-activ"},
+    "Transfert":                 { emoji: "🔁", label: "Transfert",                                             iconClass: "type-transfer" },
+    "Transfert reçu":            { emoji: "🔁", label: "Transfert",                                             iconClass: "type-transfer" },
+    "Transfert envoyé":          { emoji: "🔁", label: "Transfert",                                             iconClass: "type-transfer" },
+    "Don":                       { emoji: "🎁", label: "Don à MIJO PAY",                                        iconClass: "type-don"      },
+    "Abonnement Premium":        { emoji: "⭐", label: "Premium",                                                iconClass: "type-premium"  },
+    "Renouvellement Premium Auto": { emoji: "⭐", label: "Renouvellement Premium",                               iconClass: "type-premium"  },
+    "Badge Promo Store":         { emoji: "🏷️", label: "Badge Promo",                                          iconClass: "type-store"    },
+    "Bonus":                     { emoji: "🎉", label: "Bonus",                                                 iconClass: "type-bonus"    },
+    "Dépôt Agent":                { emoji: "🏧", label: "Dépôt via Agent",                                       iconClass: "type-depot"    },
+    "Dépôt Carte":                { emoji: "💳", label: "Dépôt par carte",                                       iconClass: "type-depot"    },
+    "Dépôt MonCash":              { emoji: "📲", label: "Dépôt MonCash",                                         iconClass: "type-depot"    },
+    "Retrait MonCash":            { emoji: "📤", label: "Retrait MonCash",                                       iconClass: "type-retrait"  },
+    "Retrait Business":          { emoji: "📤", label: "Retrait Business",                                       iconClass: "type-retrait"  },
+    "Revenu de frais":            { emoji: "💰", label: "Revenu de frais",                                       iconClass: "type-frais"    },
+    "Revenu d'affiliation":      { emoji: "💰", label: "Revenu d'affiliation",                                   iconClass: "type-frais"    },
+    "Paiement marchand":          { emoji: "🧾", label: "Paiement marchand",                                     iconClass: "type-paiement" },
+    "Encaissement client":        { emoji: "🧾", label: "Encaissement client",                                   iconClass: "type-paiement" },
+    "AJUSTEMENT_CREDIT":          { emoji: "⚙️", label: "Ajustement",                                           iconClass: "type-ajust"    },
+    "AJUSTEMENT_DEBIT":           { emoji: "⚙️", label: "Ajustement",                                           iconClass: "type-ajust"    },
+    "AJUSTEMENT_CREDIT_MIJO":     { emoji: "⚙️", label: "Ajustement",                                           iconClass: "type-ajust"    },
+    "AJUSTEMENT_DEBIT_MIJO":      { emoji: "⚙️", label: "Ajustement",                                           iconClass: "type-ajust"    },
   };
   return map[type] || { emoji: "💳", label: type || "Transaction", iconClass: "type-store" };
 }
- 
+
 // ══════════════════════════════════════════
-// SUB-LINE
+// DESCRIPTION — texte complet, sans coupure
 // ══════════════════════════════════════════
-function buildSub(tx) {
-  const type = tx.type || "";
- 
-  if (type === "Affiliation") {
-    return tx.nomParrain
-      ? `Parrain : <strong style="color:#F5C842">${tx.nomParrain}</strong>`
-      : tx.codeParrain ? `Parrain : ${tx.codeParrain}` : "Affiliation directe";
-  }
-  if (type === "Abonnement Premium") {
-    const match = (tx.infoSecondaire || "").match(/Expire le : (.+)/);
-    return match ? `Expire le ${match[1]}` : "1 mois d'accès Premium";
-  }
-  if (type === "Achat USD") {
-    const match = (tx.infoSecondaire || "").match(/([\d.]+) USD/);
-    return match ? `${match[1]} USD crédités sur votre compte` : tx.infoSecondaire;
-  }
-  if (type === "Vente USD") {
-    return tx.infoSecondaire || "Conversion USD → HTG";
-  }
-  if (type === "Transfert" && tx.estCredit) {
-    return "Reçu d'un membre MIJO PAY";
-  }
-  if (type === "Transfert" && !tx.estCredit) {
-    const m = (tx.infoSecondaire || "").match(/Vers : (.+)/);
-    return m ? `Envoyé à ${m[1]}` : (tx.infoSecondaire || "");
-  }
-  if (type === "Dépôt Agent") {
-    const m = (tx.infoSecondaire || "").match(/Via agent : (.+)/);
-    return m ? `Agent : ${m[1]}` : (tx.infoSecondaire || "");
-  }
- 
-  return tx.infoSecondaire || "";
+function buildDescription(tx) {
+  return tx.infoSecondaire && tx.infoSecondaire.length > 1
+    ? tx.infoSecondaire
+    : (tx.description || "Détails non disponibles.");
 }
- 
+
+// ══════════════════════════════════════════
+// STATUT — statut réel de la transaction
+// (Complété/Payé/Réussi vs Échoué vs en attente)
+// ══════════════════════════════════════════
+function getStatusConfig(statut) {
+  const s = (statut || "").toLowerCase();
+  if (["complété", "payé", "réussi", "reçu"].includes(s)) {
+    return { cls: "ok", label: statut };
+  }
+  if (["échoué", "échec", "annulé"].includes(s)) {
+    return { cls: "fail", label: statut };
+  }
+  return { cls: "pending", label: statut || "En cours" };
+}
+
 // ══════════════════════════════════════════
 // FILTERS
 // ══════════════════════════════════════════
@@ -715,78 +707,74 @@ function initFilters() {
       document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       activeFilter = btn.dataset.filter;
- 
+
       filtered = activeFilter === "all"
         ? [...allTx]
         : allTx.filter(tx =>
             (tx.type || "").includes(activeFilter) ||
             (tx.typeTransaction || "").includes(activeFilter)
           );
- 
+
       renderList();
     });
   });
 }
- 
+
 // ══════════════════════════════════════════
 // MODAL
 // ══════════════════════════════════════════
 function openModal(txJson) {
   let tx;
   try { tx = JSON.parse(txJson); } catch { return; }
- 
-  const cfg  = getTxConfig(tx);
-  const sign = tx.estCredit ? "+" : "−";
-  const cls  = tx.estCredit ? "var(--green)" : "var(--red)";
- 
+
+  const cfg    = getTxConfig(tx);
+  const status = getStatusConfig(tx.statut);
+
   // Icon
   const icon = document.getElementById("mIcon");
-  icon.textContent  = cfg.emoji;
-  icon.className    = `modal-icon ${cfg.iconClass}`;
+  icon.textContent    = cfg.emoji;
+  icon.className      = `modal-icon ${cfg.iconClass}`;
   icon.style.fontSize = "30px";
- 
-  // Amount
-  document.getElementById("mAmount").textContent   = sign + tx.montant.toLocaleString("fr") + " G";
-  document.getElementById("mAmount").style.color   = cls;
+
+  // Montant (neutre, sans signe ni couleur crédit/débit)
+  document.getElementById("mMontant").textContent = tx.montant.toLocaleString("fr") + " " + (tx.devise || "G");
   document.getElementById("mType").textContent     = cfg.label;
- 
-  // Rows
-  const statusColor = tx.statut === "Complété" || tx.statut === "Payé" || tx.statut === "Réussi"
-    ? "var(--green)" : "var(--gold)";
- 
+
+  const statusColorMap = { ok: "var(--green)", fail: "var(--red)", pending: "var(--gold)" };
+
   const rows = [
-    ["Date",           new Date(tx.date).toLocaleString("fr-FR")],
-    ["Statut",         `<span style="color:${statusColor}">${tx.statut || "—"}</span>`],
-    ["Solde avant",    (tx.soldeAvant || 0).toLocaleString("fr") + " G"],
-    ["Solde après",    (tx.soldeApres || 0).toLocaleString("fr") + " G"],
+    ["Date",   new Date(tx.date).toLocaleString("fr-FR")],
+    ["Statut", `<span style="color:${statusColorMap[status.cls]}">${status.label}</span>`],
   ];
- 
+
   if (tx.type === "Affiliation" && tx.nomParrain) {
     rows.push(["Parrain", tx.nomParrain]);
   }
-  if (tx.type === "Achat Store" && tx.nomProduit) {
+  if (tx.type === "Commission Parrain" && tx.nomAffilie) {
+    rows.push(["Affilié", tx.nomAffilie]);
+  }
+  if (tx.nomProduit) {
     rows.push(["Produit", tx.nomProduit]);
   }
   if (tx.typePaiement) {
     rows.push(["Mode de paiement", tx.typePaiement]);
   }
-  if (tx.devise) {
-    rows.push(["Devise", tx.devise]);
-  }
-  if (tx.infoSecondaire && tx.infoSecondaire.length > 2) {
-    rows.push(["Détail", tx.infoSecondaire]);
-  }
- 
+
   document.getElementById("mRows").innerHTML = rows.map(([l, v]) => `
     <div class="modal-row">
       <span class="modal-row-label">${l}</span>
       <span class="modal-row-value">${v}</span>
-    </div>`).join("");
- 
+    </div>`).join("")
+    + `
+    <div class="modal-row description">
+      <span class="modal-row-label">Description</span>
+      <span class="modal-row-value">${buildDescription(tx)}</span>
+    </div>`;
+
   document.getElementById("modalOverlay").classList.add("open");
   document.body.style.overflow = "hidden";
 }
- 
+
 function closeModal(e) {
   if (e.target === document.getElementById("modalOverlay")) closeModalDirect();
 }
@@ -794,7 +782,7 @@ function closeModalDirect() {
   document.getElementById("modalOverlay").classList.remove("open");
   document.body.style.overflow = "";
 }
- 
+
 // ══════════════════════════════════════════
 // HELPERS
 // ══════════════════════════════════════════
@@ -805,24 +793,24 @@ function showSkeletons() {
   }
   document.getElementById("txList").innerHTML = html;
 }
- 
+
 function showError(msg) {
   const el = document.getElementById("errorBanner");
   document.getElementById("errorMsg").textContent = msg;
   el.style.display = "flex";
   setTimeout(() => el.style.display = "none", 6000);
 }
- 
+
 function formatTime(dateStr) {
   const d = new Date(dateStr);
   return d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
 }
- 
+
 function isToday(d) {
   const t = new Date();
   return d.getDate()===t.getDate() && d.getMonth()===t.getMonth() && d.getFullYear()===t.getFullYear();
 }
- 
+
 function isYesterday(d) {
   const t = new Date(); t.setDate(t.getDate()-1);
   return d.getDate()===t.getDate() && d.getMonth()===t.getMonth() && d.getFullYear()===t.getFullYear();
