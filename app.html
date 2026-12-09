@@ -291,7 +291,7 @@ async function renderActivity(){
     const res = await fetch(TX_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "get_transactions", userId: user.userId })
+      body: JSON.stringify({ action: "get_transactions", userId: (getStored() || user).userId })
     });
     const data = await res.json();
     if (current !== txRequest) return; // une requête plus récente existe
@@ -308,7 +308,10 @@ async function renderActivity(){
   } catch (e) {
     console.error("Erreur transactions:", e);
     if (current === txRequest && !list.querySelector('.tx'))
-      list.innerHTML = '<li class="empty">Nou pa ka chaje aktivite yo. Rafrechi paj la.</li>';
+    {
+      list.innerHTML = '<li class="empty"></li>';
+      list.firstChild.textContent = 'Nou pa ka chaje aktivite yo. (' + (e.message || 'erreur inconnue') + ')';
+    }
   }
 }
 
