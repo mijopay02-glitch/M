@@ -117,7 +117,22 @@ input[type="checkbox"] { width: auto; padding: 0; margin: 3px 0 0; accent-color:
 .credentials-box h4 { margin-bottom: 6px; }
 .credentials-box p { margin-top: 4px; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-@media (max-width: 900px) { .back { position: static; justify-content: center; margin-bottom: 24px; } .split-left p { margin: 0 auto; } }
+/* Mobile : slogan en petit bandeau (~20 % de l'écran), formulaire visible tout de suite */
+@media (max-width: 900px) {
+  .split-left { flex: 0 0 auto; min-height: 0; max-height: 22vh; padding: 18px 20px 20px; justify-content: flex-start; text-align: left; }
+  .back { position: static; font-size: 16px; margin-bottom: 10px; }
+  .back img { height: 28px; width: 28px; border-radius: 7px; }
+  .split-left h1 { font-size: 1.45rem; margin-bottom: 0; }
+  .split-left p { display: none; }
+  .split-left::before { width: 220px; height: 220px; top: -80px; right: -60px; filter: blur(60px); }
+  .split-left::after { width: 200px; height: 200px; bottom: -110px; left: -60px; filter: blur(60px); }
+  .split-right { flex: 1 0 auto; justify-content: flex-start; padding: 24px 20px 32px; border-radius: 20px 20px 0 0; margin-top: -16px; position: relative; z-index: 2; }
+  .split-right .logo { display: none; }
+  h2 { font-size: 1.5rem; margin-bottom: 16px; text-align: left; }
+  input { margin-bottom: 12px; font-size: 16px; }
+  .whatsapp-btn { margin-top: 20px; }
+}
+@media (max-width: 900px) and (max-height: 640px) { .split-left h1 br { display: none; } .split-left h1 { font-size: 1.25rem; } }
 
 /* --- Écran de chargement (logo animé conservé) --- */
         @keyframes mijoPopIn {
@@ -240,7 +255,7 @@ input[type="checkbox"] { width: auto; padding: 0; margin: 3px 0 0; accent-color:
 
   <!-- Panneau Gauche : Slogan -->
   <div class="split-left">
-    <a class="back" href="index.html" aria-label="Retounen nan akèy MIJO PAY"><img src="MIJOPAY_logo.jpeg" alt=""><span>MIJO PAY</span></a>
+    <a class="back" href="index.html" aria-label="Retounen nan akèy MIJO PAY"><img src="MIJOPAY_logo.png" onerror="this.style.display='none'" alt=""><span>MIJO PAY</span></a>
     <h1>Lajan nan menw,<br>sekirite nan kè w.</h1>
     <p>Konekte pou jere kont MIJO PAY ou, fè depo ak transfere lajan an sekirite.</p>
   </div>
@@ -250,7 +265,7 @@ input[type="checkbox"] { width: auto; padding: 0; margin: 3px 0 0; accent-color:
 
     <!-- LOGIN FORM -->
     <div class="container" id="loginContainer">
-      <img src="MIJOPAY_logo.jpeg" alt="Logo MIJO PAY" class="logo">
+      <img src="MIJOPAY_logo.png" onerror="this.style.display='none'" alt="Logo MIJO PAY" class="logo">
       <h2>Konekte</h2>
 
       <div id="successCredentials" class="credentials-box">
@@ -272,7 +287,7 @@ input[type="checkbox"] { width: auto; padding: 0; margin: 3px 0 0; accent-color:
 
     <!-- INSCRIPTION FORM (Caché par défaut) -->
     <div class="container" id="inscriptionForm" style="display:none;">
-      <img src="MIJOPAY_logo.jpeg" alt="Logo MIJO PAY" class="logo">
+      <img src="MIJOPAY_logo.png" onerror="this.style.display='none'" alt="Logo MIJO PAY" class="logo">
       <h2>Kreye yon kont</h2>
 
       <input type="text" id="nomcomplet" placeholder="Non konplè" autocomplete="name">
