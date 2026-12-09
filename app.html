@@ -331,7 +331,7 @@ function addActivity(t){
   li.querySelector('small').textContent = termine ? date : `${date} · ${t.statut || 'En cours'}`;
   li.querySelector('.amt').textContent = (Number(t.montant) || 0).toLocaleString('fr-FR') + ' ' + (t.devise || 'G');
   li.onclick = () => go('transaction.html');
-  list.appendChild(li);
+  document.getElementById('activity').appendChild(li);
 }
 
 // ══════════ SESSION ══════════
