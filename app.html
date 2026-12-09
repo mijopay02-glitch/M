@@ -280,23 +280,55 @@ function toggleBusiness(){ businessMode = !businessMode; showBalance(); }
 // Bouton central : scanner (personnel) ou QR du commerçant (Biznis)
 function payAction(){ go(businessMode ? 'qr-business.html' : 'marchand.html'); }
 
-// Dernières opérations enregistrées sur l'appareil (transferts faits depuis l'app)
-function renderActivity(){
+// Dernières opérations, depuis le même Worker que transaction.html
+const TX_URL = "https://transactions.mijocomplexe.workers.dev/";
+let txRequest = 0;
+
+async function renderActivity(){
   const list = document.getElementById('activity');
-  let items = [];
-  try { items = JSON.parse(localStorage.getItem(`transactions_${user.userId}`)) || []; } catch(e) {}
-  items = items.slice(-3).reverse();
-  if (!items.length){ list.innerHTML = '<li class="empty">Poko gen aktivite.</li>'; return; }
-  list.innerHTML = '';
-  items.forEach(t => {
-    const li = document.createElement('li'); li.className = 'tx';
-    const label = t.type === 'Transfert' ? 'Transfè' : (t.type || 'Operasyon');
-    li.innerHTML = '<div class="tx-ico out"><svg class="i"><use href="#i-send"/></svg></div><div class="tx-txt"><b></b><small></small></div><span class="amt"></span>';
-    li.querySelector('b').textContent = t.recipient ? `${label} bay ${t.recipient}` : label;
-    li.querySelector('small').textContent = t.date || '';
-    li.querySelector('.amt').textContent = '−' + fmt(t.amount);
-    list.appendChild(li);
-  });
+  const current = ++txRequest;
+  try {
+    const res = await fetch(TX_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "get_transactions", userId: user.userId })
+    });
+    const data = await res.json();
+    if (current !== txRequest) return; // une requête plus récente existe
+    if (!data.success) throw new Error(data.error);
+
+    const items = (data.transactions || [])
+      .slice()
+      .sort((a, b) => new Date(b.date) - new Date(a.date))
+      .slice(0, 3);
+
+    if (!items.length){ list.innerHTML = '<li class="empty">Poko gen aktivite.</li>'; return; }
+    list.innerHTML = '';
+    items.forEach(addActivity);
+  } catch (e) {
+    console.error("Erreur transactions:", e);
+    if (current === txRequest && !list.querySelector('.tx'))
+      list.innerHTML = '<li class="empty">Nou pa ka chaje aktivite yo. Rafrechi paj la.</li>';
+  }
+}
+
+function addActivity(t){
+  const type = t.type || t.typeTransaction || 'Operasyon';
+  const entree = /^(Dépôt|Bonus|Transfert reçu|Commission|Revenu|Encaissement|AJUSTEMENT_CREDIT)/.test(type);
+  const statut = (t.statut || '').toLowerCase();
+  const termine = ["complété","payé","réussi","reçu"].includes(statut);
+
+  const li = document.createElement('li');
+  li.className = 'tx';
+  li.innerHTML = `<div class="tx-ico ${entree ? 'in' : 'out'}"><svg class="i"><use href="#i-${entree ? 'down' : 'send'}"/></svg></div>
+    <div class="tx-txt"><b></b><small></small></div><span class="amt"></span>`;
+
+  const date = new Date(t.date).toLocaleString('fr-FR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
+  li.querySelector('b').textContent = t.label || type;
+  li.querySelector('small').textContent = termine ? date : `${date} · ${t.statut || 'En cours'}`;
+  li.querySelector('.amt').textContent = (Number(t.montant) || 0).toLocaleString('fr-FR') + ' ' + (t.devise || 'G');
+  li.onclick = () => go('transaction.html');
+  list.appendChild(li);
 }
 
 // ══════════ SESSION ══════════
