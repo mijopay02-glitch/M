@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1A6FE8">
+<title>MIJO PAY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F6FB;--ink:#111827;--muted:#6B7280;--blue:#1A6FE8;--blue-d:#1255C0;--green:#0E9F6E;--line:#EEF1F6;--shadow:0 4px 16px rgba(0,0,0,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;transition:all .2s ease;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.95)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:12px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.app{max-width:520px;margin:0 auto}
+
+/* Carte de solde */
+.top{background:linear-gradient(150deg,#1A6FE8 0%,#1255C0 100%);color:#fff;border-radius:0 0 32px 32px;padding:calc(18px + env(safe-area-inset-top,0px)) 20px 24px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#5FA8FF;opacity:.35;filter:blur(60px);right:-90px;top:-90px;pointer-events:none}
+.top>*{position:relative;z-index:1}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.who{display:flex;align-items:center;gap:12px;min-width:0}
+.avatar{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;font-weight:700;font-size:16px;flex:none}
+.who small{display:block;font-size:13px;opacity:.8}
+.who b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;align-items:center;gap:8px;flex:none}
+.switch{display:none;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);font-size:13px;font-weight:600}
+.switch.biz{background:#fff;color:var(--blue-d)}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2)}
+.icon-btn svg.i{width:19px;height:19px}
+.label{margin-top:28px;font-size:14px;opacity:.85;font-weight:500}
+.bal{display:flex;align-items:center;gap:10px;margin-top:4px}
+.bal h1{font-size:clamp(36px,11vw,46px);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.refresh{width:34px;height:34px}
+.refresh.spin svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pills{display:flex;gap:10px;margin-top:22px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:14px;font-weight:600}
+.pill:hover{background:rgba(255,255,255,.25)}
+.pill.more{margin-left:auto;padding:10px 14px}
+
+/* Actions rapides */
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:22px 16px 6px}
+.q{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink)}
+.q span{width:58px;height:58px;border-radius:50%;background:#fff;box-shadow:var(--shadow);display:grid;place-items:center;color:var(--blue);transition:all .2s ease}
+.q:active span{background:var(--blue);color:#fff}
+
+/* Activité */
+.sec{padding:20px 16px 0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.sec-h h2{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.sec-h button{color:var(--blue);font-weight:600;font-size:14px}
+.list{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:6px;list-style:none}
+.tx{display:flex;align-items:center;gap:12px;padding:12px 10px;border-radius:16px}
+.tx+.tx{border-top:1px solid var(--line)}
+.tx-ico{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none}
+.tx-ico.in{background:#DCFCE7;color:var(--green)}
+.tx-ico.out{background:#F1F3F7;color:#4B5563}
+.tx-ico.pay{background:#FEE2E2;color:#DC2626}
+.tx-txt{flex:1;min-width:0}
+.tx-txt b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-txt small{color:var(--muted);font-size:13px}
+.amt{font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.amt.pos{color:var(--green)}
+
+/* Barre du bas */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;box-shadow:0 -6px 24px rgba(17,24,39,.08);border-radius:24px 24px 0 0;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+.nav-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);align-items:end}
+.nv{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;font-size:12px;font-weight:500;color:var(--muted)}
+.nv.on{color:var(--blue);font-weight:600}
+.pay{margin-top:-30px}
+.pay em{font-style:normal}
+.pay span{width:62px;height:62px;border-radius:50%;background:linear-gradient(150deg,#1A6FE8,#1255C0);color:#fff;display:grid;place-items:center;box-shadow:0 10px 22px -6px rgba(26,111,232,.6);border:4px solid #fff}
+.pay span svg.i{width:26px;height:26px}
+.nav-in{grid-template-columns:repeat(4,1fr)}
+
+/* Modale */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(17,24,39,.45)}
+.modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:28px 28px 0 0;padding:28px 24px calc(24px + env(safe-area-inset-bottom,0px));text-align:center;animation:rise .25s ease}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+.sheet h3{font-size:20px;font-weight:700;margin-bottom:8px}
+.sheet p{color:var(--muted);margin-bottom:22px}
+.sheet button{width:100%;padding:14px;border-radius:14px;background:var(--blue);color:#fff;font-weight:600}
+@media(min-width:521px){.modal{align-items:center}.sheet{border-radius:28px;max-width:400px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M17 7 7 17M16 17H7V8"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8M18 2v4h-4M6 22v-4h4"/></symbol>
+</svg>
+
+<div class="app">
+  <!-- 1. Carte de solde -->
+  <header class="top">
+    <div class="bar">
+      <div class="who">
+        <div class="avatar" id="avatar">M</div>
+        <div><small>Bonjou</small><b id="user-name">Chajman...</b></div>
+      </div>
+      <div class="tools">
+        <button class="switch" id="switch-btn" onclick="toggleBusiness()">Biznis</button>
+        <button class="icon-btn" onclick="logout()" aria-label="Dekonekte"><svg class="i"><use href="#i-out"/></svg></button>
+      </div>
+    </div>
+    <p class="label" id="balance-label">Kont Pèsonèl</p>
+    <div class="bal">
+      <h1 id="main-balance">0.00 G</h1>
+      <button class="icon-btn refresh" id="refresh-btn" onclick="refreshBalance()" aria-label="Rafrechi balans"><svg class="i"><use href="#i-sync"/></svg></button>
+    </div>
+    <div class="pills">
+      <button class="pill" onclick="showModal('Depoze')"><svg class="i"><use href="#i-plus"/></svg>Depoze</button>
+      <button class="pill" onclick="showModal('Kat')"><svg class="i"><use href="#i-card"/></svg>Kat</button>
+      <button class="pill more" onclick="showModal('Plis opsyon')" aria-label="Plis opsyon"><svg class="i"><use href="#i-dots"/></svg></button>
+    </div>
+  </header>
+
+  <!-- 2. Actions rapides -->
+  <nav class="quick" aria-label="Aksyon rapid">
+    <button class="q" onclick="showModal('Transfere')"><span><svg class="i"><use href="#i-send"/></svg></span>Transfere</button>
+    <button class="q" onclick="showModal('Retre')"><span><svg class="i"><use href="#i-cash"/></svg></span>Retre</button>
+    <button class="q" onclick="showModal('QR Code')"><span><svg class="i"><use href="#i-qr"/></svg></span>QR Code</button>
+    <button class="q" onclick="showModal('Istorik')"><span><svg class="i"><use href="#i-clock"/></svg></span>Istorik</button>
+  </nav>
+
+  <!-- 3. Activité -->
+  <section class="sec">
+    <div class="sec-h"><h2>Aktivite</h2><button onclick="showModal('Istorik')">Wè tout</button></div>
+    <ul class="list">
+      <li class="tx"><div class="tx-ico in"><svg class="i"><use href="#i-down"/></svg></div><div class="tx-txt"><b>Depo MonCash</b><small>Jodi a, 09:42</small></div><span class="amt pos">+5 000 G</span></li>
+      <li class="tx"><div class="tx-ico out"><svg class="i"><use href="#i-send"/></svg></div><div class="tx-txt"><b>Transfè bay Jean P.</b><small>Yè, 18:15</small></div><span class="amt">−1 250 G</span></li>
+      <li class="tx"><div class="tx-ico pay"><svg class="i"><use href="#i-qr"/></svg></div><div class="tx-txt"><b>Peman Market Delmas</b><small>7 des, 12:03</small></div><span class="amt">−640 G</span></li>
+    </ul>
+  </section>
+</div>
+
+<!-- 4. Barre du bas -->
+<nav class="nav" aria-label="Navigasyon">
+  <div class="nav-in">
+    <button class="nv on" aria-current="page"><svg class="i"><use href="#i-home"/></svg>Akèy</button>
+    <button class="nv" onclick="showModal('Tranzaksyon')"><svg class="i"><use href="#i-swap"/></svg>Tranzaksyon</button>
+    <button class="nv pay" id="pay-btn" onclick="payAction()"><span><svg class="i"><use href="#i-qr"/></svg></span><em id="pay-label">Peye</em></button>
+    <button class="nv" onclick="showModal('Kont')"><svg class="i"><use href="#i-user"/></svg>Kont</button>
+  </div>
+</nav>
+
+<!-- Modale -->
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h3 id="modal-title">Fonksyon</h3>
+    <p>Fonksyon an devlopman. L ap disponib byento.</p>
+    <button onclick="closeModal()">Mwen konprann</button>
+  </div>
+</div>
+
+<script>
+const API_URL = "https://mijopayv2.mijocomplexe.workers.dev/";
+let user = null, businessMode = false;
+
+function fmt(v){ const n = parseFloat(v) || 0; return n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}) + " G"; }
+// Type de compte lu depuis Supabase (colonne Type_de_compte).
+// null, vide ou toute autre valeur => compte "utilisateur".
+function accountType(u){
+  const t = u && u.Type_de_compte ? String(u.Type_de_compte).trim().toLowerCase() : "";
+  return t === "entreprise" ? "entreprise" : "utilisateur";
+}
+function isBusiness(u){ return accountType(u) === "entreprise"; }
+
+function render(){
+  const name = user.NomUtilisateur || user.nom || "Itilizatè";
+  document.getElementById('user-name').innerText = name;
+  document.getElementById('avatar').innerText = name.trim().split(/\s+/).map(w => w[0]).slice(0,2).join('').toUpperCase() || "M";
+  document.getElementById('switch-btn').style.display = isBusiness(user) ? 'inline-flex' : 'none';
+  if (!isBusiness(user)) businessMode = false;
+  showBalance();
+}
+
+function showBalance(){
+  const btn = document.getElementById('switch-btn');
+  document.getElementById('balance-label').innerText = businessMode ? "Kont Biznis" : "Kont Pèsonèl";
+  document.getElementById('main-balance').innerText = businessMode
+    ? (user.SoldeBusiness !== undefined && user.SoldeBusiness !== "" ? fmt(user.SoldeBusiness) : "— G")
+    : fmt(user.Solde);
+  btn.innerText = businessMode ? "Pèsonèl" : "Biznis";
+  btn.classList.toggle('biz', businessMode);
+
+  // Bouton central : "Peye" (scanner) en mode personnel, "QR Kòd" (montrer son code) en mode Biznis
+  document.getElementById('pay-label').innerText = businessMode ? "QR Kòd" : "Peye";
+  document.getElementById('pay-btn').setAttribute('aria-label', businessMode ? "Montre QR kòd mwen" : "Eskane pou peye");
+}
+
+function payAction(){
+  if (businessMode) showModal('QR Kòd mwen');   // à remplacer par l'affichage du QR code du commerçant
+  else showModal('Peye');                        // à remplacer par l'ouverture du scanner
+}
+
+function toggleBusiness(){ businessMode = !businessMode; showBalance(); }
+
+async function refreshBalance(){
+  const token = localStorage.getItem('token');
+  if (!token) return logout();
+  const btn = document.getElementById('refresh-btn');
+  btn.classList.add('spin'); btn.disabled = true;
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+      body: JSON.stringify({ action: "get_user_by_id" })
+    });
+    const data = await res.json();
+    if (data.success && data.user) {
+      user = { ...data.user };
+      localStorage.setItem('user', JSON.stringify(user));
+      if (data.token) localStorage.setItem('token', data.token);
+      render();
+    } else if (data.error && String(data.error).includes("Session")) {
+      return logout();
+    }
+  } catch (e) {
+    console.error("Erreur rafraîchissement:", e);
+  } finally {
+    btn.classList.remove('spin'); btn.disabled = false;
+  }
+}
+
+function logout(){
+  localStorage.removeItem('user');
+  localStorage.removeItem('token');
+  window.location.href = 'login.html';
+}
+
+function showModal(title){
+  document.getElementById('modal-title').innerText = title;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+document.addEventListener('DOMContentLoaded', () => {
+  const token = localStorage.getItem('token');
+  try { user = JSON.parse(localStorage.getItem('user')); } catch (e) { user = null; }
+  if (!user || !token) { window.location.href = 'login.html'; return; }
+  render();
+});
+</script>
+</body>
+</html>
