@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1A6FE8">
 <title>MIJO PAY</title>
+<link rel="manifest" href="/manifest.json">
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) { await OneSignal.init({ appId: "92add420-4ef4-428a-8998-e42524f1d3de" }); });
+</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-K43FXR4W');</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -88,10 +96,32 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .sheet p{color:var(--muted);margin-bottom:22px}
 .sheet button{width:100%;padding:14px;border-radius:14px;background:var(--blue);color:#fff;font-weight:600}
 @media(min-width:521px){.modal{align-items:center}.sheet{border-radius:28px;max-width:400px}}
+/* Flash du solde (Realtime) */
+.bal h1{transition:color .3s ease,transform .3s ease;transform-origin:left center}
+.bal h1.flash-up{color:#6EE7B7;transform:scale(1.06)}
+.bal h1.flash-down{color:#FCA5A5}
+.bal h1.status-text{font-size:18px;font-weight:500;letter-spacing:0;opacity:.9}
+/* Formulaires dans les feuilles */
+.sheet.form{text-align:left}
+.sheet .x{position:absolute;right:16px;top:16px;width:34px;height:34px;padding:0;border-radius:50%;background:#F1F3F7;color:var(--muted);font-size:16px}
+.sheet{position:relative}
+.field{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 6px}
+.input{width:100%;padding:14px 16px;border:1px solid #E3E8F0;border-radius:14px;font:inherit;font-size:16px;color:var(--ink);background:#fff;transition:border-color .2s,box-shadow .2s}
+.input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,111,232,.15)}
+.fees{display:none;background:var(--bg);border-radius:12px;padding:10px 14px;margin-top:10px;font-size:13px;color:var(--muted)}
+.fees div{display:flex;justify-content:space-between}
+.fees div+div{color:var(--ink);font-weight:700;margin-top:4px}
+.sheet.form button.go{margin-top:20px}
+.msg{min-height:20px;margin-top:12px;font-size:14px;font-weight:500;text-align:center}
+.pass{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:14px;padding:14px 16px;margin:18px 0 6px;font-size:13px;color:var(--muted)}
+.pass b{font-size:16px;color:var(--ink);letter-spacing:.05em}
+.note{font-size:12px;color:var(--muted);margin:12px 0 0!important}
+.empty{padding:22px 12px;text-align:center;color:var(--muted);font-size:14px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K43FXR4W" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></symbol>
@@ -127,27 +157,25 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
       <button class="icon-btn refresh" id="refresh-btn" onclick="refreshBalance()" aria-label="Rafrechi balans"><svg class="i"><use href="#i-sync"/></svg></button>
     </div>
     <div class="pills">
-      <button class="pill" onclick="showModal('Depoze')"><svg class="i"><use href="#i-plus"/></svg>Depoze</button>
-      <button class="pill" onclick="showModal('Kat')"><svg class="i"><use href="#i-card"/></svg>Kat</button>
+      <button class="pill" onclick="go('depot.html')"><svg class="i"><use href="#i-plus"/></svg>Depoze</button>
+      <button class="pill" onclick="go('profil.html')"><svg class="i"><use href="#i-card"/></svg>Kat</button>
       <button class="pill more" onclick="showModal('Plis opsyon')" aria-label="Plis opsyon"><svg class="i"><use href="#i-dots"/></svg></button>
     </div>
   </header>
 
   <!-- 2. Actions rapides -->
   <nav class="quick" aria-label="Aksyon rapid">
-    <button class="q" onclick="showModal('Transfere')"><span><svg class="i"><use href="#i-send"/></svg></span>Transfere</button>
-    <button class="q" onclick="showModal('Retre')"><span><svg class="i"><use href="#i-cash"/></svg></span>Retre</button>
-    <button class="q" onclick="showModal('QR Code')"><span><svg class="i"><use href="#i-qr"/></svg></span>QR Code</button>
-    <button class="q" onclick="showModal('Istorik')"><span><svg class="i"><use href="#i-clock"/></svg></span>Istorik</button>
+    <button class="q" onclick="showTransferModal()"><span><svg class="i"><use href="#i-send"/></svg></span>Transfere</button>
+    <button class="q" onclick="go('menuretrai.html')"><span><svg class="i"><use href="#i-cash"/></svg></span>Retre</button>
+    <button class="q" onclick="go('marchand.html')"><span><svg class="i"><use href="#i-qr"/></svg></span>QR Code</button>
+    <button class="q" onclick="go('transaction.html')"><span><svg class="i"><use href="#i-clock"/></svg></span>Istorik</button>
   </nav>
 
   <!-- 3. Activité -->
   <section class="sec">
-    <div class="sec-h"><h2>Aktivite</h2><button onclick="showModal('Istorik')">Wè tout</button></div>
-    <ul class="list">
-      <li class="tx"><div class="tx-ico in"><svg class="i"><use href="#i-down"/></svg></div><div class="tx-txt"><b>Depo MonCash</b><small>Jodi a, 09:42</small></div><span class="amt pos">+5 000 G</span></li>
-      <li class="tx"><div class="tx-ico out"><svg class="i"><use href="#i-send"/></svg></div><div class="tx-txt"><b>Transfè bay Jean P.</b><small>Yè, 18:15</small></div><span class="amt">−1 250 G</span></li>
-      <li class="tx"><div class="tx-ico pay"><svg class="i"><use href="#i-qr"/></svg></div><div class="tx-txt"><b>Peman Market Delmas</b><small>7 des, 12:03</small></div><span class="amt">−640 G</span></li>
+    <div class="sec-h"><h2>Aktivite</h2><button onclick="go('transaction.html')">Wè tout</button></div>
+    <ul class="list" id="activity">
+      <li class="empty">Poko gen aktivite.</li>
     </ul>
   </section>
 </div>
@@ -156,9 +184,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <nav class="nav" aria-label="Navigasyon">
   <div class="nav-in">
     <button class="nv on" aria-current="page"><svg class="i"><use href="#i-home"/></svg>Akèy</button>
-    <button class="nv" onclick="showModal('Tranzaksyon')"><svg class="i"><use href="#i-swap"/></svg>Tranzaksyon</button>
+    <button class="nv" onclick="go('transaction.html')"><svg class="i"><use href="#i-swap"/></svg>Tranzaksyon</button>
     <button class="nv pay" id="pay-btn" onclick="payAction()"><span><svg class="i"><use href="#i-qr"/></svg></span><em id="pay-label">Peye</em></button>
-    <button class="nv" onclick="showModal('Kont')"><svg class="i"><use href="#i-user"/></svg>Kont</button>
+    <button class="nv" onclick="go('profil.html')"><svg class="i"><use href="#i-user"/></svg>Kont</button>
   </div>
 </nav>
 
@@ -171,19 +199,58 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   </div>
 </div>
 
-<script>
-const API_URL = "https://mijopayv2.mijocomplexe.workers.dev/";
-let user = null, businessMode = false;
+<!-- Modale transfert -->
+<div class="modal" id="transferModal" onclick="if(event.target===this)hideTransferModal()">
+  <div class="sheet form" role="dialog" aria-modal="true" aria-labelledby="tr-title">
+    <button class="x" onclick="hideTransferModal()" aria-label="Fèmen">✕</button>
+    <h3 id="tr-title">Transfere lajan</h3>
+    <label class="field" for="transferAmount">Montan (goud)</label>
+    <input class="input" type="number" inputmode="decimal" id="transferAmount" placeholder="Egz: 500">
+    <div class="fees" id="feePreview">
+      <div><span>Frè MIJO (2%)</span><span id="feeAmountPreview">0 G</span></div>
+      <div><span>Moun nan ap resevwa</span><span id="netAmountPreview">0 G</span></div>
+    </div>
+    <label class="field" for="recipientEmail">Imèl moun k ap resevwa a</label>
+    <input class="input" type="email" id="recipientEmail" placeholder="non@imel.com" autocomplete="email">
+    <button class="go" id="transferBtn" onclick="handleTransfer()">Konfime transfè a</button>
+    <div class="msg" id="transferMessage"></div>
+  </div>
+</div>
 
+<!-- Modale bienvenue : changement de mot de passe obligatoire -->
+<div class="modal" id="welcomeModal">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="wl-title">
+    <h3 id="wl-title">Byenveni sou MIJO PAY 🎉</h3>
+    <p style="margin-bottom:0">Kont ou kreye. Anvan ou kòmanse, chanje modpas tanporè ou a pou sekirize kont ou.</p>
+    <div class="pass"><span>Modpas tanporè (voye pa imèl)</span><b id="tempPassValue">•••</b></div>
+    <button onclick="goToChangePassword()">Chanje modpas mwen</button>
+    <p class="note">Etap sa a obligatwa.</p>
+  </div>
+</div>
+
+<script>
+// ══════════ CONFIGURATION ══════════
+const API_URL        = "https://mijopayv2.mijocomplexe.workers.dev/";
+const TRANSFER_URL   = "https://transfert.mijocomplexe.workers.dev/";
+const CHECK_STATUS   = "https://moncash-connect-webhook.mijocomplexe.workers.dev/check-status";
+const SUPABASE_URL   = "https://ytkjalhgdkjbl.supabase.co";
+const SUPABASE_ANON  = "sb_publishable_pJFFVlQUHJ_eDMw_OANkJ6lT";
+
+let user = null, businessMode = false;
+let supabaseClient = null, realtimeChannel = null;
+
+function go(url){ window.location.href = url; }
 function fmt(v){ const n = parseFloat(v) || 0; return n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}) + " G"; }
-// Type de compte lu depuis Supabase (colonne Type_de_compte).
-// null, vide ou toute autre valeur => compte "utilisateur".
+function getStored(){ try { return JSON.parse(localStorage.getItem('user')); } catch(e){ return null; } }
+
+// Type_de_compte : null, vide ou autre valeur => "utilisateur"
 function accountType(u){
   const t = u && u.Type_de_compte ? String(u.Type_de_compte).trim().toLowerCase() : "";
   return t === "entreprise" ? "entreprise" : "utilisateur";
 }
 function isBusiness(u){ return accountType(u) === "entreprise"; }
 
+// ══════════ AFFICHAGE ══════════
 function render(){
   const name = user.NomUtilisateur || user.nom || "Itilizatè";
   document.getElementById('user-name').innerText = name;
@@ -191,28 +258,70 @@ function render(){
   document.getElementById('switch-btn').style.display = isBusiness(user) ? 'inline-flex' : 'none';
   if (!isBusiness(user)) businessMode = false;
   showBalance();
+  renderActivity();
 }
 
 function showBalance(){
   const btn = document.getElementById('switch-btn');
+  const bal = document.getElementById('main-balance');
+  if (bal.classList.contains('status-text')) return; // confirmation de dépôt en cours
   document.getElementById('balance-label').innerText = businessMode ? "Kont Biznis" : "Kont Pèsonèl";
-  document.getElementById('main-balance').innerText = businessMode
-    ? (user.SoldeBusiness !== undefined && user.SoldeBusiness !== "" ? fmt(user.SoldeBusiness) : "— G")
+  bal.innerText = businessMode
+    ? (user.SoldeBusiness !== undefined && user.SoldeBusiness !== null && user.SoldeBusiness !== "" ? fmt(user.SoldeBusiness) : "— G")
     : fmt(user.Solde);
   btn.innerText = businessMode ? "Pèsonèl" : "Biznis";
   btn.classList.toggle('biz', businessMode);
-
-  // Bouton central : "Peye" (scanner) en mode personnel, "QR Kòd" (montrer son code) en mode Biznis
   document.getElementById('pay-label').innerText = businessMode ? "QR Kòd" : "Peye";
   document.getElementById('pay-btn').setAttribute('aria-label', businessMode ? "Montre QR kòd mwen" : "Eskane pou peye");
 }
 
-function payAction(){
-  if (businessMode) showModal('QR Kòd mwen');   // à remplacer par l'affichage du QR code du commerçant
-  else showModal('Peye');                        // à remplacer par l'ouverture du scanner
+function toggleBusiness(){ businessMode = !businessMode; showBalance(); }
+
+// Bouton central : scanner (personnel) ou QR du commerçant (Biznis)
+function payAction(){ go(businessMode ? 'qr-business.html' : 'marchand.html'); }
+
+// Dernières opérations enregistrées sur l'appareil (transferts faits depuis l'app)
+function renderActivity(){
+  const list = document.getElementById('activity');
+  let items = [];
+  try { items = JSON.parse(localStorage.getItem(`transactions_${user.userId}`)) || []; } catch(e) {}
+  items = items.slice(-3).reverse();
+  if (!items.length){ list.innerHTML = '<li class="empty">Poko gen aktivite.</li>'; return; }
+  list.innerHTML = '';
+  items.forEach(t => {
+    const li = document.createElement('li'); li.className = 'tx';
+    const label = t.type === 'Transfert' ? 'Transfè' : (t.type || 'Operasyon');
+    li.innerHTML = '<div class="tx-ico out"><svg class="i"><use href="#i-send"/></svg></div><div class="tx-txt"><b></b><small></small></div><span class="amt"></span>';
+    li.querySelector('b').textContent = t.recipient ? `${label} bay ${t.recipient}` : label;
+    li.querySelector('small').textContent = t.date || '';
+    li.querySelector('.amt').textContent = '−' + fmt(t.amount);
+    list.appendChild(li);
+  });
 }
 
-function toggleBusiness(){ businessMode = !businessMode; showBalance(); }
+// ══════════ SESSION ══════════
+function checkUserSession(){
+  const token = localStorage.getItem('token');
+  user = getStored();
+  if (!user || !token) { go('login.html'); return false; }
+  if (!user.userId) { logout(); return false; }
+  render();
+  checkFirstLogin(user);
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  window.OneSignalDeferred.push(async function(OneSignal){
+    try { await OneSignal.login(user.userId); } catch(err) { console.error("Erreur OneSignal:", err); }
+  });
+  initRealtime(user.userId, token);
+  return true;
+}
+
+function checkFirstLogin(u){
+  const isFirst = u.PremiereConnexion === true || u.PremiereConnexion === "true";
+  if (!isFirst) return;
+  document.getElementById('tempPassValue').innerText = u.CIN || "•••";
+  document.getElementById('welcomeModal').classList.add('open');
+}
+function goToChangePassword(){ go('motdepasse.html'); }
 
 async function refreshBalance(){
   const token = localStorage.getItem('token');
@@ -242,24 +351,173 @@ async function refreshBalance(){
 }
 
 function logout(){
+  stopRealtime();
   localStorage.removeItem('user');
   localStorage.removeItem('token');
-  window.location.href = 'login.html';
+  go('login.html');
 }
 
+// ══════════ SUPABASE REALTIME ══════════
+function initRealtime(userId, token){
+  if (!userId || !token || !window.supabase) return;
+  stopRealtime();
+  try {
+    supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON, {
+      global: { headers: { Authorization: `Bearer ${token}` } }
+    });
+    realtimeChannel = supabaseClient
+      .channel('solde-live-' + userId)
+      .on('postgres_changes',
+        { event: 'UPDATE', schema: 'public', table: 'Utilisateurs', filter: `userId=eq.${userId}` },
+        (payload) => {
+          const nouveau = payload.new || {};
+          const ancienSolde = parseFloat(user.Solde) || 0;
+          const nouveauSolde = parseFloat(nouveau.Solde || 0);
+          user = { ...(getStored() || user), Solde: nouveau.Solde, Solde_USD: nouveau.Solde_USD };
+          if (nouveau.Type_de_compte !== undefined) user.Type_de_compte = nouveau.Type_de_compte;
+          localStorage.setItem('user', JSON.stringify(user));
+          render();
+          if (!businessMode) {
+            const el = document.getElementById('main-balance');
+            el.classList.remove('flash-up', 'flash-down');
+            if (nouveauSolde > ancienSolde) el.classList.add('flash-up');
+            else if (nouveauSolde < ancienSolde) el.classList.add('flash-down');
+            setTimeout(() => el.classList.remove('flash-up', 'flash-down'), 1800);
+          }
+        })
+      .subscribe(status => console.log("Statut Realtime :", status));
+  } catch(e) { console.warn("Erreur Realtime:", e.message); }
+}
+function stopRealtime(){
+  try { if (realtimeChannel && supabaseClient) supabaseClient.removeChannel(realtimeChannel); } catch(e) {}
+  realtimeChannel = null;
+}
+
+// ══════════ CONFIRMATION DE DÉPÔT (retour de depot.html?depot=succes) ══════════
+function pollSoldeApresDepot(){
+  const bal = document.getElementById('main-balance');
+  const refreshBtn = document.getElementById('refresh-btn');
+  const reference = localStorage.getItem('depotReference');
+  const done = () => { bal.classList.remove('status-text'); refreshBtn.style.visibility = 'visible'; showBalance(); };
+
+  bal.classList.add('status-text');
+  bal.innerText = "N ap konfime depo w la…";
+  refreshBtn.style.visibility = 'hidden';
+
+  let essais = 0;
+  if (!reference) {
+    const t = setInterval(async () => {
+      essais++;
+      await refreshBalance();
+      if (essais >= 12) { clearInterval(t); done(); }
+    }, 5000);
+    return;
+  }
+  const MAX = 24; // 24 × 5 s = 2 minutes
+  const timer = setInterval(async () => {
+    essais++;
+    try {
+      const res = await fetch(`${CHECK_STATUS}?reference=${encodeURIComponent(reference)}`);
+      const data = await res.json();
+      if (data.status === 'completed') {
+        clearInterval(timer); localStorage.removeItem('depotReference');
+        bal.classList.remove('status-text'); await refreshBalance(); done(); return;
+      }
+      if (data.status === 'failed') {
+        clearInterval(timer); localStorage.removeItem('depotReference'); done();
+        alert("Depo a echwe. Gade istorik tranzaksyon ou pou plis detay.");
+        return;
+      }
+    } catch (e) { /* réessai au prochain cycle */ }
+    if (essais >= MAX) { clearInterval(timer); done(); }
+  }, 5000);
+}
+
+// ══════════ TRANSFERT ══════════
+function showTransferModal(){ document.getElementById('transferModal').classList.add('open'); document.getElementById('transferAmount').focus(); }
+function hideTransferModal(){
+  document.getElementById('transferModal').classList.remove('open');
+  document.getElementById('transferMessage').innerText = "";
+}
+
+document.getElementById('transferAmount').addEventListener('input', function(){
+  const amount = parseFloat(this.value);
+  const preview = document.getElementById('feePreview');
+  if (!amount || amount <= 0) { preview.style.display = 'none'; return; }
+  const commission = parseFloat((amount * 0.02).toFixed(2));
+  const netRecu = parseFloat((amount - commission).toFixed(2));
+  document.getElementById('feeAmountPreview').textContent = fmt(commission);
+  document.getElementById('netAmountPreview').textContent = fmt(netRecu);
+  preview.style.display = 'block';
+});
+
+async function handleTransfer(){
+  const amount = parseFloat(document.getElementById('transferAmount').value);
+  const recipientEmail = document.getElementById('recipientEmail').value.trim();
+  const msg = document.getElementById('transferMessage');
+  const btn = document.getElementById('transferBtn');
+
+  if (!amount || amount <= 0 || !recipientEmail) {
+    msg.style.color = '#EF4444'; msg.innerText = "Verifye montan an ak imèl la."; return;
+  }
+  const storedToken = localStorage.getItem('token');
+  if (!user || !storedToken) return logout();
+
+  msg.style.color = '#1A6FE8'; msg.innerText = "N ap trete transfè a…";
+  btn.disabled = true;
+  try {
+    const res = await fetch(TRANSFER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${storedToken}` },
+      body: JSON.stringify({ action: "automatic_transfer", recipientEmail, amount })
+    });
+    const data = await res.json();
+    if (data.success) {
+      user = { ...user, Solde: Math.round(parseFloat(data.newBalance) * 100) / 100 };
+      localStorage.setItem('user', JSON.stringify(user));
+      saveToHistory('Transfert', amount, 'Envoyé', recipientEmail, user.userId);
+      render();
+      msg.style.color = '#10B981'; msg.innerText = "✅ Transfè a reyisi !";
+      document.getElementById('transferAmount').value = "";
+      document.getElementById('recipientEmail').value = "";
+      document.getElementById('feePreview').style.display = 'none';
+      setTimeout(hideTransferModal, 2000);
+    } else {
+      msg.style.color = '#EF4444'; msg.innerText = data.error || "Transfè a pa pase.";
+      if (data.error && data.error.toLowerCase().includes('session')) setTimeout(logout, 1500);
+    }
+  } catch (e) {
+    msg.style.color = '#EF4444'; msg.innerText = "Erè koneksyon ak sèvè a.";
+  } finally { btn.disabled = false; }
+}
+
+function saveToHistory(type, amount, status, recipient, userId){
+  const key = `transactions_${userId}`;
+  let history = [];
+  try { history = JSON.parse(localStorage.getItem(key)) || []; } catch(e) {}
+  history.push({ id: Date.now(), type, amount, status, recipient, date: new Date().toLocaleDateString() });
+  localStorage.setItem(key, JSON.stringify(history));
+}
+
+// ══════════ MODALE D'INFO (bouton "...") ══════════
 function showModal(title){
   document.getElementById('modal-title').innerText = title;
   document.getElementById('modal').classList.add('open');
 }
 function closeModal(){ document.getElementById('modal').classList.remove('open'); }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); hideTransferModal(); } });
 
+// ══════════ DÉMARRAGE ══════════
 document.addEventListener('DOMContentLoaded', () => {
-  const token = localStorage.getItem('token');
-  try { user = JSON.parse(localStorage.getItem('user')); } catch (e) { user = null; }
-  if (!user || !token) { window.location.href = 'login.html'; return; }
-  render();
+  if (!checkUserSession()) return;
+  if (new URLSearchParams(location.search).get('depot') === 'succes') {
+    history.replaceState(null, '', 'app.html');
+    pollSoldeApresDepot();
+  }
 });
+// Retour arrière vers la page (cache du navigateur) : on revérifie la session et on relit les données
+window.addEventListener('pageshow', e => { if (e.persisted) checkUserSession(); });
+window.addEventListener('pagehide', stopRealtime);
 </script>
 </body>
 </html>
