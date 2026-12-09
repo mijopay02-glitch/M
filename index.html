@@ -1,575 +1,508 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="ht">
 <head>
-    <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#1255C0">
-    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-<script>
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
-  OneSignalDeferred.push(async function(OneSignal) {
-    await OneSignal.init({
-      appId: "92add420-4ef4-428a-8998-e42524f1d3de",
-    });
-  });
-</script>
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-K43FXR4W');</script>
-    <meta property="og:image" content="https://i.postimg.cc/wMd7xQMX/a-digital-illustration-of-a-stylized.jpg">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="500">
-    <meta property="og:image:height" content="500">
-    <meta name="image" content="https://i.postimg.cc/wMd7xQMX/a-digital-illustration-of-a-stylized.jpg">
-    <link rel="image_src" href="https://i.postimg.cc/wMd7xQMX/a-digital-illustration-of-a-stylized.jpg">
-    <meta name="author" content="MIJO COMPLEXE">
-    <meta name="publisher" content="MIJO COMPLEXE">
-    <meta name="keywords" content="MIJO PAY, application financière Haïti, dépôt, retrait, carte numérique, argent en ligne, programme d’affiliation, fintech haïtienne">
-    <meta name="robots" content="index, follow">
-    <link rel="me" href="https://www.facebook.com/mijocomplexe">
-    <link rel="me" href="https://www.instagram.com/mijocomplexe">
-    <link rel="me" href="https://www.youtube.com/@mijocomplexe">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIJO PAY — Lajan nan menw, sekirite nan kè w</title>
+<meta name="description" content="Depoze, retre, transfere ak peye ak MIJO PAY depi MonCash, NatCash oswa kat entènasyonal.">
+<link rel="icon" href="MIJOPAY_logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A2540; --muted:#425466; --line:#E3EAF3;
+  --blue:#2F6FE4; --blue-d:#1F55BD; --teal:#3CC4D6; --orange:#FF7A45;
+  --tint:#F3F7FD; --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Inter,system-ui,sans-serif;font-optical-sizing:auto;color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:300;line-height:1.08;letter-spacing:-.03em}
+h3{font-weight:400;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:image" content="https://i.postimg.cc/wMd7xQMX/a-digital-illustration-of-a-stylized.jpg">
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid rgba(227,234,243,.8)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:20px;letter-spacing:-.02em}
+.brand span{font-weight:600;font-size:20px;letter-spacing:-.015em;color:var(--ink);line-height:1;white-space:nowrap}
+.brand img{height:44px;width:44px;object-fit:cover;border-radius:10px}
+.links{display:flex;gap:28px;font-weight:500;font-size:15px;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.actions{display:flex;align-items:center;gap:18px;font-weight:600;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:999px;font-weight:500;font-size:15px;border:1.5px solid transparent;transition:background .2s,border-color .2s,transform .2s}
+.btn-p{background:var(--blue);color:#fff}
+.btn-p:hover{background:var(--blue-d)}
+.btn-o{border-color:#C5D3E6;color:var(--ink);background:#fff}
+.btn-o:hover{border-color:var(--ink)}
+.btn-l{padding:16px 30px;font-size:16px}
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MIJO PAY - La plateforme haïtienne de paiement digital sécurisé</title>
-    <meta name="description" content="Connectez-vous à MIJO PAY, votre plateforme sécurisée pour toutes vos transactions et gestions de compte en ligne.">
-    <link rel="icon" type="image/png" href="https://i.postimg.cc/wMd7xQMX/a-digital-illustration-of-a-stylized-sma-e-Nct-Kg2v-RGmg-UPTRI4-Zs-UA-3q5o-P2yu-Q4yup5-Nnqd9-D-g.jpg" sizes="32x32">
+/* Hero */
+.hero{position:relative;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
+.hero .wrap{position:relative;z-index:2;padding-top:104px;padding-bottom:112px}
+.hero h1,.hero p.sub{font-size:clamp(34px,5vw,62px);max-width:880px}
+.hero h1{font-weight:300}
+.hero p.sub{font-family:Inter,system-ui,sans-serif;font-weight:300;letter-spacing:-.03em;line-height:1.1;color:#3F6384;margin:.15em 0 36px;max-width:720px}
+.hero .anim{animation:up .9s cubic-bezier(.2,.7,.2,1) backwards}
+.hero h1.anim{animation-delay:.1s}.hero .sub.anim{animation-delay:.3s}.hero .cta-row.anim{animation-delay:.5s}.hero .trust.anim{animation-delay:.65s}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+.flowbox{position:absolute;inset:0;z-index:1;pointer-events:none}
+.flowbox canvas{position:absolute;left:-8px;top:-8px;width:calc(100% + 16px);height:calc(100% + 16px);filter:blur(.8px)}
+.flowbox.fb{overflow:hidden}.flowbox.fb canvas{display:none}
+.blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:.85;will-change:transform;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:60vw;height:60vw;max-width:520px;max-height:520px;background:#FFB020;right:-10%;top:-20%}
+.b2{width:55vw;height:55vw;max-width:480px;max-height:480px;background:#FF5FA8;right:-18%;top:30%;animation-delay:-6s}
+.b3{width:50vw;height:50vw;max-width:440px;max-height:440px;background:#8C70FF;right:20%;top:-10%;animation-delay:-12s}
+@keyframes drift{to{transform:translate(-12%,10%) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.blob{animation:none}}
+.final .flowbox{opacity:.9}
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+/* Ruban animé (fond du hero) */
+.fan{position:absolute;top:-170px;right:11%;width:0;height:0;z-index:1;animation:hue 16s ease-in-out infinite alternate;pointer-events:none}
+.fan i{position:absolute;left:-125px;top:0;width:250px;height:1600px;transform-origin:50% 0;transform:rotate(var(--a));border-radius:0 0 125px 125px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,transparent 1px 6px),linear-gradient(180deg,var(--c1) 0%,var(--c2) 75%);
+  opacity:.88;filter:blur(1.5px);animation:sway var(--t) ease-in-out infinite,enter 2s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:0s,var(--e)}
+@keyframes sway{0%,100%{transform:rotate(var(--a))}50%{transform:rotate(calc(var(--a) + var(--d)))}}
+@keyframes enter{from{opacity:0;translate:0 -80px}}
+@keyframes hue{to{filter:hue-rotate(-28deg) saturate(1.15)}}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;font-size:14px;color:var(--muted);font-weight:500}
+.trust span{display:flex;align-items:center;gap:7px}
+.trust svg{width:18px;height:18px;color:var(--blue)}
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f5f5;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-        }
-        .container {
-            background: white;
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-            width: 90%;
-            max-width: 380px;
-            text-align: center;
-        }
-        img {
-            max-width: 120px;
-            margin-bottom: 20px;
-        }
-        input {
-            box-sizing: border-box;
-            width: 100%;
-            padding: 10px;
-            margin: 8px 0;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-        }
-        button {
-            width: 100%;
-            padding: 10px;
-            margin-top: 10px;
-            background: #2196F3;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background-color 0.3s, opacity 0.3s;
-            font-weight: bold;
-        }
-        button:hover {
-            background: #0b7dda;
-        }
-        button:disabled {
-            background: #cccccc;
-            cursor: not-allowed;
-            opacity: 0.7;
-        }
-        .link-btn {
-            background: #4CAF50;
-        }
-        .link-btn:hover {
-            background: #45a049;
-        }
-        #message, #inscriptionMessage {
-            margin-top: 15px;
-            font-weight: bold;
-        }
-        .credentials-box {
-            background: #e8f5e9;
-            border: 1px solid #4CAF50;
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 15px;
-            display: none;
-            color: #2e7d32;
-        }
+.amt{font-variant-numeric:tabular-nums;font-family:Inter,system-ui,sans-serif;font-size:32px;font-weight:300}
+/* Sections */
+section{padding:96px 0}
+.head{max-width:640px;margin-bottom:48px}
+.head h2{font-size:clamp(30px,4vw,46px);font-weight:300}
+.head p{color:var(--muted);margin-top:14px;font-size:18px;font-weight:400}
+.center{text-align:center;margin-left:auto;margin-right:auto}
 
-        /* Bouton WhatsApp */
-        .whatsapp-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 25px;
-            background-color: #25D366;
-            color: white;
-            padding: 12px 20px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 0.95rem;
-            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
-            transition: transform 0.3s, box-shadow 0.3s;
-            width: 100%;
-            box-sizing: border-box;
-        }
-        .whatsapp-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
-            color: white;
-        }
+.partners{padding:36px 0;border-bottom:1px solid var(--line)}
+.partners .wrap{display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap}
+.partners p{font-size:14px;color:var(--muted);font-weight:500}
+.partners .wrap{gap:18px}
+.partners p{font-size:15px;font-weight:500}
+.partners img{height:64px;width:auto;display:block}
 
-        @keyframes mijoPopIn {
-            0% { transform: scale(0.85); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-        @keyframes mijoFloat {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
-            100% { transform: translateY(0px); }
-        }
+.g1{background:linear-gradient(135deg,#FFB347 0%,#FF6F91 45%,#9B5CF6 100%)}
+.g2{background:linear-gradient(165deg,#6F5BFF 0%,#C06CF0 55%,#FFA0B8 100%)}
+.g3{background:linear-gradient(135deg,#3CC4D6 0%,#2F6FE4 55%,#7B61FF 100%)}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pan{position:relative;border-radius:24px;overflow:hidden;padding:36px 36px 0;min-height:540px;display:flex;flex-direction:column}
+.pan.w{grid-column:span 2}
+.pan h3{font-size:28px;color:#fff}
+.pan p{color:rgba(255,255,255,.92);max-width:420px;margin-top:8px}
+.pan::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:#fff;opacity:.18;filter:blur(70px);right:-80px;top:-80px;animation:float 9s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(-60px,50px) scale(1.2)}}
+.ui{position:relative;z-index:1;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 40px 80px -24px rgba(10,37,64,.62),0 12px 24px -12px rgba(10,37,64,.3);padding:22px;font-size:14px;margin:auto auto 0;width:100%;max-width:440px;margin-top:32px;animation:bob 6s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-10px)}}
+.ui-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.ui-h span{color:var(--muted);font-size:12px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opt{border:1.5px solid var(--line);border-radius:12px;padding:12px 0;text-align:center;font-weight:600;color:var(--muted);animation:pick 9s infinite}
+.opt:nth-child(2){animation-delay:3s}.opt:nth-child(3){animation-delay:6s}
+@keyframes pick{0%,30%{border-color:var(--blue);background:var(--blue);color:#fff;box-shadow:0 6px 14px -6px rgba(47,111,228,.7)}34%,100%{border-color:var(--line);background:#fff;color:var(--muted)}}
+.amtline{font-family:Inter,system-ui,sans-serif;font-size:38px;font-weight:300;margin:18px 0 6px}
+.amtline small{font-size:16px;color:var(--muted)}
+.btnui{background:var(--blue);color:#fff;text-align:center;border-radius:12px;padding:13px;font-weight:600;margin:10px 0 24px}
+.toast{position:absolute;left:22px;right:22px;bottom:-0px;top:auto;background:#0E9F6E;color:#fff;border-radius:12px;padding:10px 14px;font-weight:600;bottom:12px;animation:toast 9s infinite}
+@keyframes toast{0%,62%{opacity:0;transform:translateY(14px)}70%,92%{opacity:1;transform:none}100%{opacity:0}}
+.bars{display:flex;align-items:flex-end;gap:5px;height:130px;margin-top:14px}
+.bars i{flex:1;height:var(--h);background:linear-gradient(#7B61FF,#D17BF3);border-radius:3px 3px 0 0;transform-origin:bottom;animation:grow 3s ease-in-out infinite alternate}
+@keyframes grow{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+.meter{height:10px;border-radius:6px;background:#F0ECFB;overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;width:78%;border-radius:6px;background:linear-gradient(90deg,#7B61FF,#F26BE8,#FFB347);animation:fill 5s ease-in-out infinite alternate}
+@keyframes fill{from{width:25%}to{width:82%}}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.tile{position:relative;display:block;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;transition:box-shadow .3s,transform .3s}
+.tile:hover{box-shadow:0 24px 50px -18px rgba(91,70,230,.35);transform:translateY(-4px)}
+.tile h3{font-size:22px;margin:16px 0 8px}
+.tile p{color:var(--muted)}
+.tile .go{position:absolute;right:22px;top:22px;width:38px;height:38px;border-radius:10px;background:#F1EEFF;color:#5B46E6;display:grid;place-items:center;transition:background .2s,color .2s}
+.tile:hover .go{background:#5B46E6;color:#fff}
+.ico{width:48px;height:48px;border-radius:14px;color:#fff;display:grid;place-items:center}
+.ico.a{background:linear-gradient(135deg,#FFB347,#FF6F91)}.ico.b{background:linear-gradient(135deg,#C06CF0,#6F5BFF)}.ico.c{background:linear-gradient(135deg,#3CC4D6,#2F6FE4)}
 
-        /* ===== Ecran de chargement animé (chaque élément du logo bouge séparément) ===== */
-        #loadingOverlay {
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            animation: mijoPopIn 0.4s ease-out;
-        }
-        #loadingOverlay svg {
-            width: 190px;
-            height: auto;
-            margin-bottom: 10px;
-            overflow: visible;
-        }
-        #loadingOverlay p {
-            font-weight: bold;
-            color: #2196F3;
-            letter-spacing: 0.3px;
-            margin-top: 6px;
-        }
-        .mijo-dots span {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            margin: 0 3px;
-            border-radius: 50%;
-            background: #2196F3;
-            animation: mijoDotPulse 1.2s infinite ease-in-out;
-        }
-        .mijo-dots span:nth-child(2) { animation-delay: 0.2s; }
-        .mijo-dots span:nth-child(3) { animation-delay: 0.4s; }
-        @keyframes mijoDotPulse {
-            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
-            40% { transform: scale(1); opacity: 1; }
-        }
+.how{background:linear-gradient(180deg,#fff 0%,#F1EEFF 55%,#FFF1EA 100%)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.step{position:relative}
+.step .n{width:52px;height:52px;border-radius:50%;color:#fff;font-family:Inter,system-ui,sans-serif;font-weight:500;font-size:20px;display:grid;place-items:center;margin-bottom:20px;animation:ring 3.6s infinite}
+.step:nth-child(1) .n{background:linear-gradient(135deg,#FFB347,#FF6F91)}
+.step:nth-child(2) .n{background:linear-gradient(135deg,#FF6F91,#9B5CF6);animation-delay:1.2s}
+.step:nth-child(3) .n{background:linear-gradient(135deg,#9B5CF6,#2F6FE4);animation-delay:2.4s}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(155,92,246,.5)}40%,100%{box-shadow:0 0 0 22px rgba(155,92,246,0)}}
+.step:not(:last-child)::after{content:"";position:absolute;top:25px;left:72px;right:-28px;height:2px;background:repeating-linear-gradient(90deg,#B9A8F5 0 8px,transparent 8px 16px);background-size:16px 2px;animation:dash 1s linear infinite}
+@keyframes dash{to{background-position:16px 0}}
+.step h3{font-size:22px;margin-bottom:8px}
+.step p{color:var(--muted)}
 
-        /* Chaque partie du logo a sa propre animation, indépendante des autres, avec un easing plus physique */
-        #mijoLogoAnim .part {
-            transform-box: fill-box;
-            transform-origin: center;
-        }
-        #mijoLogoAnim .shadow {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: mijoShadowPulse 2.4s cubic-bezier(.45,0,.55,1) infinite;
-        }
-        #mijoLogoAnim .phone {
-            animation: mijoPhoneBounce 2.4s cubic-bezier(.45,0,.55,1) infinite;
-        }
-        #mijoLogoAnim .coin1 {
-            animation: mijoCoinFloat 2s cubic-bezier(.37,0,.63,1) infinite;
-        }
-        #mijoLogoAnim .coin2 {
-            animation: mijoCoinFloat 2s cubic-bezier(.37,0,.63,1) infinite;
-            animation-delay: 0.35s;
-        }
-        #mijoLogoAnim .coin3 {
-            animation: mijoCoinFloat 2s cubic-bezier(.37,0,.63,1) infinite;
-            animation-delay: 0.7s;
-        }
-        #mijoLogoAnim .bill1 {
-            animation: mijoBillWave 2.6s ease-in-out infinite;
-        }
-        #mijoLogoAnim .bill2 {
-            animation: mijoBillWave 2.6s ease-in-out infinite reverse;
-            animation-delay: 0.4s;
-        }
-        #mijoLogoAnim .wordMijo {
-            animation: mijoTextPop 0.7s cubic-bezier(.34,1.56,.64,1) 0.15s both,
-                       mijoTextFloat 2.6s ease-in-out 0.9s infinite;
-        }
-        #mijoLogoAnim .wordPay {
-            animation: mijoTextPop 0.7s cubic-bezier(.34,1.56,.64,1) 0.35s both,
-                       mijoTextFloat 2.6s ease-in-out 1.1s infinite;
-        }
-        @keyframes mijoShadowPulse {
-            0%, 100% { transform: scaleX(1) scaleY(1); opacity: 0.28; }
-            35% { transform: scaleX(0.82) scaleY(0.9); opacity: 0.14; }
-        }
-        @keyframes mijoPhoneBounce {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            35% { transform: translateY(-12px) rotate(-2deg); }
-            65% { transform: translateY(0) rotate(1deg); }
-        }
-        @keyframes mijoCoinFloat {
-            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
-            40% { transform: translateY(-14px) rotate(140deg) scale(1.06); }
-            70% { transform: translateY(-4px) rotate(220deg) scale(0.98); }
-        }
-        @keyframes mijoBillWave {
-            0%, 100% { transform: rotate(-16deg) skewX(0deg); }
-            50% { transform: rotate(-24deg) skewX(-6deg); }
-        }
-        @keyframes mijoTextPop {
-            0% { opacity: 0; transform: translateY(14px) scale(0.85); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        @keyframes mijoTextFloat {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-4px); }
-        }
-    </style>
-    <style>
-        #mijoLogoAnim { filter: drop-shadow(0 6px 10px rgba(15, 27, 61, 0.18)); }
-        #mijoLogoAnim .coin-shine { pointer-events: none; }
-    </style>
+.dark{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.dark .head h2{color:#fff}
+.dark::before,.dark::after{content:"";position:absolute;border-radius:50%;filter:blur(110px);opacity:.5;animation:float 11s ease-in-out infinite alternate}
+.dark::before{width:420px;height:420px;background:#7B61FF;left:-120px;top:-100px}
+.dark::after{width:380px;height:380px;background:#FF6F91;right:-100px;bottom:-120px;animation-delay:-4s}
+.dark .wrap{position:relative;z-index:1}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.glass{background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-radius:20px;padding:30px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 24px 48px -24px rgba(0,0,0,.55)}
+.glass h3{font-size:22px;margin:20px 0 8px}
+.glass p{color:#D3DEEC;font-weight:400}
+.glass .ico{animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.1) rotate(-4deg)}}
+
+.pan.flat{min-height:0;padding:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;position:relative;z-index:1;padding:64px}
+.split h2{font-size:clamp(30px,4vw,46px);font-weight:300;color:#fff;margin-bottom:16px}
+.split p{color:rgba(255,255,255,.92);font-size:18px;margin-bottom:28px;max-width:460px}
+.btn-w{background:#fff;color:var(--ink)}.btn-w:hover{background:#EAF2FF}
+.stage{position:relative;display:grid;place-items:center;min-height:320px}
+.qrcard{position:relative;background:#fff;border-radius:22px;padding:22px;box-shadow:0 30px 70px -20px rgba(10,37,64,.5);text-align:center;font-weight:600;font-size:14px;animation:bob 5s ease-in-out infinite alternate}
+.qrcard svg{width:190px;height:190px;display:block;margin-bottom:10px;fill:var(--ink)}
+.qrbox{position:relative;overflow:hidden;border-radius:6px}
+.scan{position:absolute;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,#FF7A45,transparent);box-shadow:0 0 16px #FF7A45;animation:scan 2.6s ease-in-out infinite alternate}
+@keyframes scan{from{top:0}to{top:calc(100% - 4px)}}
+.notif{position:absolute;right:-30px;bottom:30px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 20px 40px -12px rgba(10,37,64,.5);display:flex;gap:10px;align-items:center;font-size:13px;animation:toast 6s infinite}
+.notif b{display:block;color:#0E9F6E;font-size:15px}
+.notif svg{width:30px;height:30px;padding:6px;background:#E6F7F0;border-radius:50%;color:#0E9F6E}
+.route{width:100%;max-width:420px;height:auto;overflow:visible}
+.route .arc{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:3 10;stroke-linecap:round;animation:dash2 1.4s linear infinite}
+@keyframes dash2{to{stroke-dashoffset:-26}}
+.chip{position:absolute;background:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:13px;box-shadow:0 14px 30px -10px rgba(10,37,64,.4)}
+.recv{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);background:#fff;border-radius:18px;padding:16px 24px;box-shadow:0 24px 50px -14px rgba(10,37,64,.5);text-align:center;white-space:nowrap;animation:bob 4s ease-in-out infinite alternate}
+.recv small{color:var(--muted);font-weight:500}
+.recv .amt{font-size:30px;color:#0E9F6E;line-height:1.2}
+
+.faq{max-width:760px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--blue);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:12px}
+details a{color:var(--blue);font-weight:600}
+
+.final{background:var(--ink);color:#fff;text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;left:50%;top:-140px;width:520px;height:320px;transform:translateX(-50%);background:var(--blue);opacity:.45;filter:blur(110px)}
+.final .wrap{position:relative;z-index:2}
+.final .fan{right:6%;opacity:.85}
+.final h2{font-size:clamp(34px,5vw,56px);font-weight:300}
+.final p{color:#B9C8DC;font-size:18px;margin:16px auto 32px;max-width:520px}
+.final .btn-p{background:#fff;color:var(--ink)}
+.final .btn-p:hover{background:#EAF2FF}
+
+footer{padding:64px 0 32px;background:#fff;border-top:1px solid var(--line)}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.fcols h4{font-size:14px;margin-bottom:14px}
+.fcols ul{list-style:none;display:grid;gap:10px;font-size:15px;font-weight:500;color:var(--muted)}
+.fcols a:hover{color:var(--blue)}
+.fcols .brand{margin-bottom:12px}
+.fcols p{font-size:15px;font-weight:400;color:var(--muted);max-width:280px}
+.legal{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;font-weight:500;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media(max-width:900px){
+  .split{grid-template-columns:1fr}
+  .hero .wrap{padding-top:56px;padding-bottom:72px}
+  .fan{right:-12%;opacity:.5}
+  .flowbox{opacity:.55}.flowbox canvas{filter:blur(.8px)}
+  .links{display:none}
+  .bento,.tiles,.steps,.cols3{grid-template-columns:1fr}
+  .pan.w{grid-column:auto}
+  .step:not(:last-child)::after{display:none}
+  .split{padding:36px 26px}
+  .qrcard svg{width:150px;height:150px}
+  .notif{right:-6px}
+  .fcols{grid-template-columns:1fr 1fr}
+  section{padding:64px 0}
+  .split{gap:36px}
+}
+@media(max-width:520px){
+  .actions .login{display:none}
+  .fcols{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="in" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M12 20V8M7 13l5-5 5 5M5 4h14"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"/></symbol>
+  <symbol id="qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v6h-4M14 18h2"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+  <symbol id="id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.5-1.5 1.5-2 2.5-2s2 .5 2.5 2M14 10h4M14 14h3"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+</svg>
 
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K43FXR4W" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-
-    <div class="container" id="loginContainer">
-        <img src="https://i.postimg.cc/yYCsdY18/remove.png" alt="MIJO PAY Logo">
-        <h2>Connexion</h2>
-
-        <div id="successCredentials" class="credentials-box">
-            <h4>Inscription Réussie ! 🎉</h4>
-            <p>Num MIJO : <strong id="displayCard"></strong></p>
-            <p style="font-size: 12px;">veuillez Vérifier votre email.</p>
-        </div>
-
-        <input type="text" id="cardNumber" placeholder="Numéro MIJO ou numéro téléphone">
-        <input type="password" id="cin" placeholder="Mot de passe ">
-        <button id="loginButton" onclick="login()">Se connecter</button>
-        <button class="link-btn" onclick="showInscription()">Créer un compte</button>
-        <div id="message"></div>
-
-        <a href="https://wa.me/50944990203?text=Bonjour,%20j'ai%20besoin%20d'aide%20avec%20mon%20compte%20MIJO%20PAY." class="whatsapp-btn" target="_blank">
-            <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i> Assistance WhatsApp
-        </a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="MIJO PAY, akèy">
+      <img src="MIJOPAY_logo.jpeg" alt="Logo MIJO PAY"><span>MIJO PAY</span>
+    </a>
+    <nav class="links" aria-label="Navigasyon prensipal">
+      <a href="#fonctionnalites">Fonksyonalite</a>
+      <a href="tarifs.html">Tarif</a>
+      <a href="#business">Biznis</a>
+      <a href="#support">Sipò</a>
+    </nav>
+    <div class="actions">
+      <a class="login" href="login.html">Konekte</a>
+      <a class="btn btn-p" href="login.html?mode=register">Kreye yon kont</a>
     </div>
+  </div>
+</header>
 
-    <div class="container" id="inscriptionForm" style="display:none;">
-        <h2>Créer un compte</h2>
-        <input type="text" id="nomcomplet" placeholder="Nom complet">
-        <input type="text" id="pays" placeholder="Pays">
-        <input type="email" id="adresseemail" placeholder="Adresse email">
-        <input type="tel" id="telephone" placeholder="Numéro téléphone">
-        <div style="display:flex; align-items:flex-start; gap:8px; margin:14px 0; text-align:left;">
-    <input type="checkbox" id="acceptCGU" style="margin-top:3px; width:auto;">
-    <label for="acceptCGU" style="font-size:.8em; color:#555; font-weight:normal;">
-        J'ai lu et j'accepte les
-        <a href="conditions.html" target="_blank" style="color:#2196F3; font-weight:600;">Conditions Générales d'Utilisation</a>
-        de MIJO PAY.
-    </label>
+<main>
+<!-- Hero -->
+<div class="hero">
+  <div class="flowbox" aria-hidden="true"><canvas class="flow"></canvas></div>
+  <div class="wrap">
+    <h1 class="anim">Lajan nan menw, sekirite nan kè w.</h1>
+    <p class="sub anim">Depoze, transfere ak peye ak MIJO PAY. Senp, rapid, epi sekirize.</p>
+    <div class="cta-row anim">
+      <a class="btn btn-p btn-l" href="login.html">Komanse kounya</a>
+    </div>
+    <div class="trust anim">
+      <span><svg class="i"><use href="#check"/></svg>Peman sekirize</span>
+      <span><svg class="i"><use href="#check"/></svg>Verifikasyon KYC</span>
+      <span><svg class="i"><use href="#check"/></svg>Sipò 7j/7</span>
+    </div>
+  </div>
 </div>
 
-        <button id="inscriptionButton" onclick="inscrire()">Valider et Générer mon compte</button>
-        <button onclick="hideInscription()" style="background: #f44336;">Annuler</button>
-        <div id="inscriptionMessage"></div>
+<!-- Partenaires : ajoutez MonCash / NatCash / Visa / Mastercard seulement avec autorisation -->
+<div class="partners">
+  <div class="wrap">
+    <p>Un produit de</p>
+    <img src="logomijo.jpg" alt="MIJO Complexe">
+  </div>
+</div>
+
+<!-- Fonctionnalités -->
+<section id="fonctionnalites">
+  <div class="wrap">
+    <div class="head"><h2>Tout sa w bezwen nan yon sèl aplikasyon</h2></div>
+    <div class="bento">
+      <article class="pan w g1">
+        <h3>Depo</h3><p>Depoze lajan w ak MonCash, NatCash oswa kat entènasyonal.</p>
+        <div class="ui" aria-hidden="true">
+          <div class="ui-h"><b>Depoze lajan</b><span>MIJO PAY</span></div>
+          <div class="opts"><span class="opt">MonCash</span><span class="opt">NatCash</span><span class="opt">Kat</span></div>
+          <div class="amtline">5 000 <small>HTG</small></div>
+          <div class="btnui">Depoze kounye a</div>
+          <div class="toast">✓ Depo konfime</div>
+        </div>
+      </article>
+      <article class="pan g2">
+        <h3>Transfere</h3><p>Voye lajan bay lòt moun MIJO PAY rapid.</p>
+        <div class="ui" aria-hidden="true">
+          <div class="ui-h"><b>Mwa sa a</b><span>Tranzaksyon</span></div>
+          <div class="amtline" style="font-size:28px;margin:0">24 800 <small>HTG</small></div>
+          <div class="bars" id="bars"></div>
+          <div class="meter"><i></i></div>
+        </div>
+      </article>
     </div>
-
-    <!-- Ecran de chargement : chaque élément du logo (téléphone, billets, pièces, texte) anime séparément -->
-    <div class="container" id="loadingOverlay">
-        <svg id="mijoLogoAnim" viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <linearGradient id="phoneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#4FC3E8"/>
-                    <stop offset="100%" stop-color="#2196F3"/>
-                </linearGradient>
-                <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#1B2A56"/>
-                    <stop offset="100%" stop-color="#0B1330"/>
-                </linearGradient>
-                <linearGradient id="billGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#63D982"/>
-                    <stop offset="100%" stop-color="#2A9448"/>
-                </linearGradient>
-                <linearGradient id="coinGrad" x1="20%" y1="10%" x2="90%" y2="100%">
-                    <stop offset="0%" stop-color="#FFE29A"/>
-                    <stop offset="55%" stop-color="#F7C24C"/>
-                    <stop offset="100%" stop-color="#DE9A24"/>
-                </linearGradient>
-                <linearGradient id="mijoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#3A8DDE"/>
-                    <stop offset="100%" stop-color="#3FC6C6"/>
-                </linearGradient>
-                <linearGradient id="payGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#F0733E"/>
-                    <stop offset="100%" stop-color="#E85B4A"/>
-                </linearGradient>
-                <radialGradient id="shineGrad" cx="35%" cy="30%" r="65%">
-                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
-                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-                </radialGradient>
-            </defs>
-
-            <!-- Ombre au sol : se contracte quand le téléphone "monte", comme un vrai objet qui saute -->
-            <ellipse class="part shadow" cx="95" cy="252" rx="52" ry="10" fill="#0F1B3D"/>
-
-            <!-- Téléphone : léger rebond avec un soupçon de rotation -->
-            <g class="part phone">
-                <rect x="35" y="40" width="120" height="190" rx="24" fill="url(#phoneGrad)"/>
-                <rect x="35" y="40" width="120" height="190" rx="24" fill="none" stroke="#1668b8" stroke-width="1.5" opacity="0.5"/>
-                <rect x="47" y="58" width="96" height="140" rx="10" fill="url(#screenGrad)"/>
-                <path d="M 50 62 Q 55 58 62 60 L 90 90 Q 82 100 70 96 Z" fill="#ffffff" opacity="0.06"/>
-                <circle cx="95" cy="50" r="2.6" fill="#0b1330" opacity="0.7"/>
-                <rect x="80" y="212" width="30" height="5" rx="2.5" fill="#0b1330" opacity="0.55"/>
-            </g>
-
-            <!-- Billets : effet tissu (rotation + inclinaison), chacun avec un délai différent -->
-            <g class="part bill1">
-                <g transform="rotate(-18 130 56)">
-                    <rect x="95" y="35" width="70" height="42" rx="6" fill="url(#billGrad)" stroke="#1F7A38" stroke-width="2"/>
-                    <rect x="100" y="40" width="60" height="32" rx="4" fill="none" stroke="#eafff0" stroke-width="1" opacity="0.5"/>
-                    <path d="M 95 35 L 109 35 L 95 49 Z" fill="#1F7A38" opacity="0.35"/>
-                    <circle cx="130" cy="56" r="11" fill="#eafff0"/>
-                    <text x="130" y="61" font-size="13" font-weight="bold" fill="#2E9E4F" text-anchor="middle">$</text>
-                </g>
-            </g>
-            <g class="part bill2">
-                <g transform="rotate(14 153 81)">
-                    <rect x="118" y="60" width="70" height="42" rx="6" fill="url(#billGrad)" stroke="#1F7A38" stroke-width="2"/>
-                    <rect x="123" y="65" width="60" height="32" rx="4" fill="none" stroke="#eafff0" stroke-width="1" opacity="0.5"/>
-                    <path d="M 188 60 L 174 60 L 188 74 Z" fill="#1F7A38" opacity="0.35"/>
-                    <circle cx="153" cy="81" r="11" fill="#eafff0"/>
-                    <text x="153" y="86" font-size="13" font-weight="bold" fill="#2E9E4F" text-anchor="middle">$</text>
-                </g>
-            </g>
-
-            <!-- Pièces : flottent, tournent et brillent, chacune à son propre rythme -->
-            <g class="part coin1">
-                <circle cx="98" cy="80" r="15" fill="url(#coinGrad)" stroke="#C9821F" stroke-width="2"/>
-                <circle cx="98" cy="80" r="15" fill="url(#shineGrad)" class="coin-shine"/>
-                <text x="98" y="86" font-size="14" font-weight="bold" fill="#8a5a12" text-anchor="middle">$</text>
-            </g>
-            <g class="part coin2">
-                <circle cx="168" cy="118" r="17" fill="url(#coinGrad)" stroke="#C9821F" stroke-width="2"/>
-                <circle cx="168" cy="118" r="17" fill="url(#shineGrad)" class="coin-shine"/>
-                <text x="168" y="125" font-size="16" font-weight="bold" fill="#8a5a12" text-anchor="middle">$</text>
-            </g>
-            <g class="part coin3">
-                <circle cx="120" cy="150" r="13" fill="url(#coinGrad)" stroke="#C9821F" stroke-width="2"/>
-                <circle cx="120" cy="150" r="13" fill="url(#shineGrad)" class="coin-shine"/>
-                <text x="120" y="155" font-size="12" font-weight="bold" fill="#8a5a12" text-anchor="middle">$</text>
-            </g>
-
-            <!-- Texte : apparait avec un léger rebond puis flotte doucement, "Mijo" et "Pay" indépendants -->
-            <text class="part wordMijo" x="210" y="115" font-family="Arial, sans-serif" font-size="52" font-weight="800" fill="url(#mijoGrad)">Mijo</text>
-            <text class="part wordPay" x="210" y="175" font-family="Arial, sans-serif" font-size="52" font-weight="800" fill="url(#payGrad)">Pay</text>
-        </svg>
-        <p>Connexion en cours <span class="mijo-dots"><span></span><span></span><span></span></span></p>
+    <div class="tiles">
+      <a class="tile" href="#fonctionnalites"><div class="ico a"><svg class="i"><use href="#out"/></svg></div><span class="go"><svg class="i"><use href="#send"/></svg></span><h3>Retre</h3><p>Retire lajan w nenpòt ki lè, san pwoblèm.</p></a>
+      <a class="tile" href="#business"><div class="ico b"><svg class="i"><use href="#qr"/></svg></div><span class="go"><svg class="i"><use href="#send"/></svg></span><h3>QR Business</h3><p>Kreye yon QR pou kliyan w peye w fasil.</p></a>
+      <a class="tile" href="#entenasyonal"><div class="ico c"><svg class="i"><use href="#globe"/></svg></div><span class="go"><svg class="i"><use href="#send"/></svg></span><h3>Resepsyon entènasyonal</h3><p>Resevwa lajan soti aletranje sou kont ou.</p></a>
     </div>
+  </div>
+</section>
 
-    <script>
-        window.addEventListener("DOMContentLoaded", () => {
-            const savedUser = JSON.parse(localStorage.getItem("user"));
-            if (savedUser && savedUser.NumeroCarte) {
-                document.getElementById("cardNumber").value = savedUser.NumeroCarte;
-            }
+<!-- Comment ça marche -->
+<section id="kijan" class="how">
+  <div class="wrap">
+    <div class="head"><h2>Kijan sa mache</h2></div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Kreye kont ou</h3><p>Enskri ak non, imèl ak nimewo telefòn ou.</p></div>
+      <div class="step"><div class="n">2</div><h3>Depoze lajan</h3><p>Itilize MonCash, NatCash oswa kat pou depoze.</p></div>
+      <div class="step"><div class="n">3</div><h3>Peye oswa transfere</h3><p>Peye ak QR, transfere bay lòt moun, oswa retre.</p></div>
+    </div>
+  </div>
+</section>
 
-            const urlParams = new URLSearchParams(window.location.search);
-            const cardNumberFromQr = urlParams.get('cardNumber');
-            if (cardNumberFromQr) {
-                document.getElementById("cardNumber").value = cardNumberFromQr.trim();
-                document.getElementById("message").style.color = "blue";
-                document.getElementById("message").innerText = "Carte scannée. Entrez votre CIN.";
-                document.getElementById("cin").focus();
-            }
-        });
+<!-- Sécurité -->
+<section id="sekirite" class="dark">
+  <div class="wrap">
+    <div class="head"><h2>Sekirite nan kè w</h2></div>
+    <div class="cols3">
+      <div class="glass"><div class="ico a"><svg class="i"><use href="#lock"/></svg></div><h3>Chifreman</h3><p>Tout transfè yo chifre .</p></div>
+      <div class="glass"><div class="ico b"><svg class="i"><use href="#id"/></svg></div><h3>Verifikasyon KYC</h3><p>Nou verifye idantite chak itilizatè pou pwoteje kont ou.</p></div>
+      <div class="glass"><div class="ico c"><svg class="i"><use href="#chat"/></svg></div><h3>Sipò 7j/7</h3><p>Ekip nou disponib sou WhatsApp pou ede w.</p></div>
+    </div>
+  </div>
+</section>
 
-        const workerUrl = "https://newuser.mijocomplexe.workers.dev/";
-        const loginBtn = document.getElementById('loginButton');
-        const inscriptionBtn = document.getElementById('inscriptionButton');
-        const messageDiv = document.getElementById('message');
-        const inscriptionMessageDiv = document.getElementById('inscriptionMessage');
-        const loginContainer = document.getElementById('loginContainer');
-        const loadingOverlay = document.getElementById('loadingOverlay');
+<!-- Business -->
+<section id="business" class="band">
+  <div class="wrap">
+    <div class="pan flat g1">
+      <div class="split">
+        <div>
+          <h2>Aksepte peman ak yon QR code</h2>
+          <p>Kreye yon kont biznis, jwenn yon QR code pèsonèl, epi kliyan w yo ka peye w dirèkteman ak MIJO PAY.</p>
+          <a class="btn btn-w btn-l" href="login.html?mode=register&type=business">Kreye kont biznis</a>
+        </div>
+        <div class="stage" aria-hidden="true">
+          <div class="qrcard"><div class="qrbox"><svg id="qrsvg" viewBox="0 0 25 25"></svg><i class="scan"></i></div>Eskane pou peye</div>
+          <div class="notif"><svg class="i"><use href="#check"/></svg><div><small>Peman resevwa</small><b>+1 500 HTG</b></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // Affiche l'écran avec le logo animé à la place du formulaire
-        function showLoadingOverlay() {
-            loginContainer.style.display = "none";
-            loadingOverlay.style.display = "flex";
-        }
+<!-- Réception internationale -->
+<section id="entenasyonal" style="padding-top:0">
+  <div class="wrap">
+    <div class="pan flat g3">
+      <div class="split">
+        <div class="stage" aria-hidden="true" style="min-height:300px">
+          <svg class="route" viewBox="0 0 400 200"><path class="arc" d="M40 160 Q200 -40 360 150"/><circle r="7" fill="#fff"><animateMotion dur="3.6s" repeatCount="indefinite" path="M40 160 Q200 -40 360 150"/></circle></svg>
+          <span class="chip" style="left:0;top:34px">Miami</span>
+          <span class="chip" style="right:0;top:26px">Pétion-Ville</span>
+          <div class="recv"><small>Lajan rive sou kont ou</small><div class="amt">+ 8 500 HTG</div></div>
+        </div>
+        <div>
+          <h2>Resevwa lajan soti aletranje</h2>
+          <p>Fanmi ou oswa kliyan ou yo ka voye lajan ba ou soti aletranje. Lajan an rive sou kont MIJO PAY ou, san kontak fizik.</p>
+          <a class="btn btn-w btn-l" href="#support">Aprann plis</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        function hideLoadingOverlay() {
-            loadingOverlay.style.display = "none";
-            loginContainer.style.display = "block";
-        }
+<!-- FAQ -->
+<section id="support" style="background:var(--tint)">
+  <div class="wrap">
+    <div class="head center" style="text-align:center"><h2>Kesyon yo poze souvan</h2></div>
+    <div class="faq">
+      <details><summary>Kijan mwen ka depoze lajan?</summary><p>Ou ka depoze ak MonCash, NatCash oswa yon kat entènasyonal, dirèkteman nan aplikasyon an.</p></details>
+      <details><summary>Ki lè lajan mwen rive?</summary><p>Transfè ant kont MIJO PAY rive an sekond. Depo ak resepsyon entènasyonal ka pran yon ti tan selon metòd la.</p></details>
+      <details><summary>Kijan mwen ka pwoteje kont mwen?</summary><p>Chwazi yon modpas solid, pa pataje li ak pèsonn, epi kontakte sipò nou sou WhatsApp si ou wè yon bagay ki pa nòmal.</p></details>
+      <details><summary>Ki frè yo?</summary><p>Gade tout frè yo sou paj <a href="tarifs.html">Tarif</a>.</p></details>
+    </div>
+  </div>
+</section>
 
-        // --- FONCTION DE CONNEXION MODIFIÉE ---
-        async function login() {
-            const cardNumber = document.getElementById("cardNumber").value.trim();
-            const cin = document.getElementById("cin").value.trim();
+<!-- CTA final -->
+<section class="final">
+  <div class="flowbox" aria-hidden="true"><canvas class="flow"></canvas></div>
+  <div class="wrap">
+    <h2>Pare pou kòmanse?</h2>
+    <p>Kreye kont ou jodi a, epi kòmanse depoze, transfere ak peye ak MIJO PAY.</p>
+    <a class="btn btn-p btn-l" href="login.html?mode=register">Kreye kont ou</a>
+  </div>
+</section>
+</main>
 
-            if (!cardNumber || !cin) {
-                messageDiv.style.color = "red";
-                messageDiv.innerText = "Veuillez remplir tous les champs.";
-                return;
-            }
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <a class="brand" href="index.html"><img src="MIJOPAY_logo.jpeg" alt=""><span>MIJO PAY</span></a>
+        <p>Lajan nan menw, sekirite nan kè w. Peman senp ak sekirize pou Ayiti.</p>
+      </div>
+      <div><h4>Pwodwi</h4><ul>
+        <li><a href="#fonctionnalites">Depo</a></li><li><a href="#fonctionnalites">Retre</a></li><li><a href="#fonctionnalites">Transfere</a></li><li><a href="#business">QR Business</a></li><li><a href="#entenasyonal">Resepsyon entènasyonal</a></li></ul></div>
+      <div><h4>Konpayi</h4><ul>
+        <li><a href="apropos.html">Konsènan nou</a></li><li><a href="tarifs.html">Tarif</a></li><li><a href="#support">Sipò</a></li><li><a href="cgu.html">CGU</a></li><li><a href="confidentialite.html">Politik konfidansyalite</a></li></ul></div>
+      <div><h4>Kontakte nou</h4><ul>
+        <li><a href="https://wa.me/">WhatsApp</a></li><li><a href="mailto:contact@mijopay.com">contact@mijopay.com</a></li><li><a href="#">Facebook</a></li><li><a href="#">Instagram</a></li><li><a href="#">YouTube</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 MIJO PAY. Tout dwa rezève.</span>
+      <span>Rue Chavannes Prolongé, Madioro, Pétion-Ville, Haïti</span>
+    </div>
+  </div>
+</footer>
 
-            loginBtn.disabled = true;
-            loginBtn.innerText = "Connexion en cours...";
-            messageDiv.innerText = "";
-
-            try {
-                const response = await fetch("https://mijopayv2.mijocomplexe.workers.dev/", {
-                    method: "POST",
-                    mode: "cors",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Accept": "application/json"
-                    },
-                    body: JSON.stringify({
-                        action: "login_user_by_card",
-                        cardNumber: cardNumber,
-                        password: cin
-                    })
-                });
-
-                const data = await response.json();
-
-                if (data.success) {
-                    const echecs = data.user && data.user.Nombre_Echecs ? parseInt(data.user.Nombre_Echecs) : 0;
-
-                    if (echecs >= 5) {
-                        messageDiv.style.color = "#e74c3c";
-                        messageDiv.innerHTML = `<i class="fa-solid fa-lock"></i> Accès refusé. Compte suspendu.`;
-                        loginBtn.disabled = false;
-                        loginBtn.innerText = "Se connecter";
-                        return;
-                    }
-
-                    localStorage.setItem("user", JSON.stringify(data.user));
-                    localStorage.setItem('token', data.token);
-
-                    // Au lieu du texte "Redirection...", on montre le logo qui anime
-                    showLoadingOverlay();
-                    setTimeout(() => { window.location.href = "home.html"; }, 2800);
-                } else {
-                    messageDiv.style.color = "red";
-                    messageDiv.innerText = data.details ? `Erreur: ${data.error}` : (data.error || "Identifiants incorrects.");
-                    loginBtn.disabled = false;
-                    loginBtn.innerText = "Se connecter";
-                }
-            } catch (err) {
-                console.error("Erreur Fetch:", err);
-                messageDiv.style.color = "red";
-                messageDiv.innerText = "Le serveur ne répond pas. Vérifiez votre connexion.";
-                loginBtn.disabled = false;
-                loginBtn.innerText = "Se connecter";
-            }
-        }
-
-        async function inscrire() {
-    const nom = document.getElementById("nomcomplet").value.trim();
-    const pays = document.getElementById("pays").value.trim();
-    const email = document.getElementById("adresseemail").value.trim();
-    const telephone = document.getElementById("telephone").value.trim();
-    const cguAcceptee = document.getElementById("acceptCGU").checked;
-
-    if (!cguAcceptee) {
-        inscriptionMessageDiv.style.color = "red";
-        inscriptionMessageDiv.innerText = "Vous devez accepter les Conditions Générales d'Utilisation pour continuer.";
-        return;
-    }
-    if (!nom || !pays || !email || !telephone) {
-        inscriptionMessageDiv.style.color = "red";
-        inscriptionMessageDiv.innerText = "Veuillez remplir tous les champs.";
-        return;
-    }
-
-    inscriptionBtn.disabled = true;
-    inscriptionBtn.innerText = "Création de votre carte en cours...";
-    inscriptionMessageDiv.innerText = "";
-
-    try {
-        const response = await fetch(workerUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "auto_register", nom, pays, email, telephone })
-        });
-
-        const data = await response.json();
-
-        if (response.ok && data.status === 'success') {
-            // ── succès : le code existant reste ici ──
-            const newUserCredentials = { NumeroCarte: data.card, CIN: data.cin };
-            localStorage.setItem("user", JSON.stringify(newUserCredentials));
-
-            document.getElementById("cardNumber").value = data.card;
-            document.getElementById("cin").value = data.cin;
-            document.getElementById("displayCard").innerText = data.card;
-            document.getElementById("successCredentials").style.display = "block";
-
-            document.getElementById("nomcomplet").value = "";
-            document.getElementById("pays").value = "";
-            document.getElementById("adresseemail").value = "";
-            document.getElementById("telephone").value = "";
-
-            hideInscription();
-
-           
-
-        } else {
-            // ── erreur métier connue (email/téléphone déjà pris, champs invalides...) ──
-            inscriptionMessageDiv.style.color = "red";
-            inscriptionMessageDiv.innerText = data.message || "Erreur lors de la création du compte.";
-        }
-
-    } catch (err) {
-        // ── erreur réseau/technique uniquement ──
-        console.error("Erreur Inscription:", err);
-        inscriptionMessageDiv.style.color = "red";
-        inscriptionMessageDiv.innerText = "Erreur de connexion. Vérifiez votre réseau et réessayez.";
-    } finally {
-        inscriptionBtn.disabled = false;
-        inscriptionBtn.innerText = "Valider et Générer ma carte";
-    }
-}
-        function showInscription() {
-            document.getElementById("loginContainer").style.display = "none";
-            document.getElementById("inscriptionForm").style.display = "block";
-            document.getElementById("successCredentials").style.display = "none";
-        }
-
-        function hideInscription() {
-            document.getElementById("loginContainer").style.display = "block";
-            document.getElementById("inscriptionForm").style.display = "none";
-        }
-    </script>
+<script>
+(function(){
+  var b=document.getElementById('bars');
+  if(b)[22,38,28,52,42,66,46,82,62,96,72,56,86,100,76,60,90,70,52,66].forEach(function(h,i){var e=document.createElement('i');e.style.setProperty('--h',h+'%');e.style.animationDelay=(i*0.12)+'s';b.appendChild(e)});
+  var q=document.getElementById('qrsvg');
+  if(q){var n=25,seed=7,out='';function r(){seed=seed*16807%2147483647;return seed/2147483647}
+    function fin(x,y){return(x<7&&y<7)||(x>17&&y<7)||(x<7&&y>17)}
+    function on(x,y){var X=x>17?x-18:x,Y=y>17?y-18:y;var e=X==0||X==6||Y==0||Y==6,c=X>=2&&X<=4&&Y>=2&&Y<=4;return e||c}
+    for(var y=0;y<n;y++)for(var x=0;x<n;x++){var f=fin(x,y);if((f&&on(x,y))||(!f&&r()>.52))out+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'}
+    q.innerHTML=out}
+})();
+</script>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  var els=document.querySelectorAll('.head,.pan,.tile,.step,.glass,.faq,.final .wrap');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.15});
+  els.forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%5)*70+'ms';io.observe(el)});
+})();
+</script>
+<script>
+/* Dégradé façon Stripe : grand ruban de fibres (bleu clair > violet > rose > orange), animé */
+(function(){
+  var cs=document.querySelectorAll('canvas.flow');if(!cs.length)return;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var light=matchMedia('(max-width: 900px), (pointer: coarse)').matches||(navigator.hardwareConcurrency||8)<4;
+  function css(box){box.classList.add('fb');box.insertAdjacentHTML('beforeend','<span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>')}
+  if(light){cs.forEach(function(c){css(c.parentNode)});return}
+  var V='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  var F=[
+  '#ifdef GL_FRAGMENT_PRECISION_HIGH','precision highp float;','#else','precision mediump float;','#endif',
+  'uniform vec2 r;uniform float t;',
+  'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+  'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}',
+  /* palette : bleu clair > violet > magenta > rose > orange > jaune */
+  'vec3 pal(float x){x=clamp(x,0.,1.);',
+  ' vec3 a=vec3(.66,.78,1.),b=vec3(.52,.46,1.),c=vec3(.76,.34,.95),d=vec3(1.,.38,.76),e=vec3(1.,.50,.22),g=vec3(1.,.76,.24);',
+  ' vec3 o=mix(a,b,smoothstep(0.,.2,x));o=mix(o,c,smoothstep(.2,.38,x));o=mix(o,d,smoothstep(.38,.55,x));',
+  ' o=mix(o,e,smoothstep(.55,.76,x));return mix(o,g,smoothstep(.76,1.,x));}',
+  'void main(){vec2 uv=gl_FragCoord.xy/r;float y=1.-uv.y;',
+  ' float w1=n(vec2(uv.x*2.2+t*.05,y*2.6-t*.04))-.5,w2=n(vec2(uv.x*3.+7.-t*.06,y*3.4+t*.05))-.5;',
+  /* bord gauche du ruban : courbe du haut-milieu vers le bas-droite, qui ondule */
+  ' float eb=.36+.60*pow(y,1.3)+.06*sin(y*3.+t*.28)+.09*w1;',
+  ' float d0=uv.x-eb;',
+  /* fibres : chaque bande fine a sa propre luminosité, elles glissent lentement */
+  ' float id=floor(d0*170.-t*.35);float jit=h(vec2(id,4.));',
+  ' float m=smoothstep(0.,.07,d0+.05*(jit-.5));',
+  /* position dans la palette : bleu au bord gauche, orange en haut à droite, rose en bas */
+  ' float dn=clamp(d0/.62,0.,1.);',
+  ' float s=clamp(.78*dn+.28*y+.07*w2+.05*sin(t*.35+y*2.5+dn*3.),0.,1.);',
+  ' vec3 c=pal(s);',
+  ' c*=.90+.18*h(vec2(id,9.));',
+  ' c=mix(c,vec3(1.),.14*h(vec2(id,2.))*(1.-dn*.5));',
+  ' c=mix(vec3(.90,.94,1.),c,smoothstep(0.,.10,d0));',
+  ' c*=.95+.05*sin(gl_FragCoord.x*1.8+w1*20.);',
+  ' gl_FragColor=vec4(clamp(c,0.,1.)*m,m);}'].join('\n');
+  cs.forEach(function(c){
+    var gl=c.getContext('webgl',{antialias:false,powerPreference:'low-power'}),box=c.parentNode;
+    if(!gl){css(box);return}
+    function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o}
+    var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,V));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,F));gl.linkProgram(pr);
+    if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){css(box);return}
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    var l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+    var ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t'),t0=performance.now(),on=false;
+    function draw(now){
+      var w=Math.max(2,c.clientWidth*.75|0),h=Math.max(2,c.clientHeight*.75|0);
+      if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h)}
+      gl.uniform2f(ur,w,h);gl.uniform1f(ut,(now-t0)/1000+8);gl.drawArrays(gl.TRIANGLES,0,3)}
+    function loop(now){draw(now);if(on&&!still)requestAnimationFrame(loop)}
+    new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(loop)}else if(!v)on=false},{rootMargin:'120px'}).observe(c);
+  });
+})();
+</script>
 </body>
 </html>
