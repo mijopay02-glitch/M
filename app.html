@@ -147,7 +147,6 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
         <div><small>Bonjou</small><b id="user-name">Chajman...</b></div>
       </div>
       <div class="tools">
-        <button class="switch" id="switch-btn" onclick="toggleBusiness()">Biznis</button>
         <button class="icon-btn" onclick="logout()" aria-label="Dekonekte"><svg class="i"><use href="#i-out"/></svg></button>
       </div>
     </div>
@@ -167,7 +166,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   <nav class="quick" aria-label="Aksyon rapid">
     <button class="q" onclick="showTransferModal()"><span><svg class="i"><use href="#i-send"/></svg></span>Transfere</button>
     <button class="q" onclick="go('menuretrai.html')"><span><svg class="i"><use href="#i-cash"/></svg></span>Retre</button>
-    <button class="q" onclick="go('marchand.html')"><span><svg class="i"><use href="#i-qr"/></svg></span>QR Code</button>
+    <button class="q" onclick="payAction()"><span><svg class="i"><use href="#i-qr"/></svg></span>QR Code</button>
     <button class="q" onclick="go('transaction.html')"><span><svg class="i"><use href="#i-clock"/></svg></span>Istorik</button>
   </nav>
 
@@ -255,30 +254,25 @@ function render(){
   const name = user.NomUtilisateur || user.nom || "Itilizatè";
   document.getElementById('user-name').innerText = name;
   document.getElementById('avatar').innerText = name.trim().split(/\s+/).map(w => w[0]).slice(0,2).join('').toUpperCase() || "M";
-  document.getElementById('switch-btn').style.display = isBusiness(user) ? 'inline-flex' : 'none';
-  if (!isBusiness(user)) businessMode = false;
+  businessMode = isBusiness(user); // le type de compte décide, sans bascule
   showBalance();
   renderActivity();
 }
 
 function showBalance(){
-  const btn = document.getElementById('switch-btn');
   const bal = document.getElementById('main-balance');
   if (bal.classList.contains('status-text')) return; // confirmation de dépôt en cours
   document.getElementById('balance-label').innerText = businessMode ? "Kont Biznis" : "Kont Pèsonèl";
   bal.innerText = businessMode
     ? (user.SoldeBusiness !== undefined && user.SoldeBusiness !== null && user.SoldeBusiness !== "" ? fmt(user.SoldeBusiness) : "— G")
     : fmt(user.Solde);
-  btn.innerText = businessMode ? "Pèsonèl" : "Biznis";
-  btn.classList.toggle('biz', businessMode);
   document.getElementById('pay-label').innerText = businessMode ? "QR Kòd" : "Peye";
   document.getElementById('pay-btn').setAttribute('aria-label', businessMode ? "Montre QR kòd mwen" : "Eskane pou peye");
 }
 
-function toggleBusiness(){ businessMode = !businessMode; showBalance(); }
 
 // Bouton central : scanner (personnel) ou QR du commerçant (Biznis)
-function payAction(){ go(businessMode ? 'qr-business.html' : 'marchand.html'); }
+function payAction(){ go(businessMode ? 'qr.html' : 'marchand.html'); }
 
 // Dernières opérations, depuis le même Worker que transaction.html
 const TX_URL = "https://transactions.mijocomplexe.workers.dev/";
@@ -406,13 +400,15 @@ function initRealtime(userId, token){
         { event: 'UPDATE', schema: 'public', table: 'Utilisateurs', filter: `userId=eq.${userId}` },
         (payload) => {
           const nouveau = payload.new || {};
-          const ancienSolde = parseFloat(user.Solde) || 0;
-          const nouveauSolde = parseFloat(nouveau.Solde || 0);
+          const champ = isBusiness(user) ? 'SoldeBusiness' : 'Solde';
+          const ancienSolde = parseFloat(user[champ]) || 0;
+          const nouveauSolde = parseFloat(nouveau[champ] ?? ancienSolde);
           user = { ...(getStored() || user), Solde: nouveau.Solde, Solde_USD: nouveau.Solde_USD };
+          if (nouveau.SoldeBusiness !== undefined) user.SoldeBusiness = nouveau.SoldeBusiness;
           if (nouveau.Type_de_compte !== undefined) user.Type_de_compte = nouveau.Type_de_compte;
           localStorage.setItem('user', JSON.stringify(user));
           render();
-          if (!businessMode) {
+          {
             const el = document.getElementById('main-balance');
             el.classList.remove('flash-up', 'flash-down');
             if (nouveauSolde > ancienSolde) el.classList.add('flash-up');
