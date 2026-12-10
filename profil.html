@@ -2,510 +2,193 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
   <title>MIJO PAY — Mon Profil</title>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg:        #F8FAFC; /* Fond clair, doux et moderne */
-      --bg2:       #FFFFFF; /* Blanc pur pour les cartes */
-      --bg3:       #F1F5F9; /* Gris clair pour les boutons et hovers */
-      --border:    rgba(0, 0, 0, 0.05);  /* Frontières très subtiles */
-      --border2:   rgba(0, 0, 0, 0.09);
-      --blue:      #2E7CF6;
-      --blue-dim:  rgba(46, 124, 246, 0.08); /* Plus doux en mode clair */
-      --gold:      #D9A714; /* Or légèrement plus soutenu pour le contraste */
-      --gold-dim:  rgba(217, 167, 20, 0.1);
-      --green:     #0D9488;
-      --green-dim: rgba(13, 148, 136, 0.08);
-      --text:      #0F172A; /* Texte principal sombre et pro */
-      --text2:     #475569; /* Sous-titres */
-      --text3:     #94A3B8; /* Labels et indications */
-      --radius:    20px;
-      --radius2:   14px;
+      --bg: #F3F6FB;
+      --card: #FFFFFF;
+      --text: #111827;
+      --text2: #6B7280;
+      --line: #EEF1F6;
+      --soft: #F1F3F7;
+      --soft-hv: #E7EAF1;
+      --blue: #1A6FE8;
+      --green: #0E9F6E;
+      --green-soft: #E5F5EF;
+      --red: #D93F56;
+      --red-soft: #FDE9EC;
+      --shadow: 0 1px 2px rgba(17,24,39,.04), 0 4px 14px rgba(17,24,39,.04);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    html, body { background: var(--bg); }
     body {
-      background: var(--bg);
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
       color: var(--text);
       min-height: 100vh;
-      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
     }
+    button { font: inherit; cursor: pointer; border: 0; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 55% 35% at 15% 0%, rgba(46,124,246,0.04) 0%, transparent 60%),
-        radial-gradient(ellipse 45% 30% at 90% 90%, rgba(217,167,20,0.03) 0%, transparent 60%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* ── Header ── */
+    /* ── En-tête ── */
     .header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 20px;
+      position: sticky; top: 0; z-index: 10;
+      background: var(--card); border-bottom: 1px solid var(--line);
+      padding: env(safe-area-inset-top, 0px) 16px 0;
     }
-    .header-inner {
-      max-width: 480px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      height: 58px;
-    }
+    .header-inner { max-width: 480px; margin: 0 auto; height: 60px; display: flex; align-items: center; gap: 12px; }
     .back-btn {
-      width: 36px; height: 36px;
-      border-radius: 11px;
-      background: var(--bg2);
-      border: 1px solid var(--border2);
-      color: var(--text);
-      font-size: 17px;
-      cursor: pointer;
+      width: 40px; height: 40px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      transition: all .2s;
-      text-decoration: none;
-      flex-shrink: 0;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+      color: var(--text); text-decoration: none;
     }
-    .back-btn:hover { background: var(--bg3); transform: translateX(-1px); }
-    .header-title {
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
-      font-size: 18px;
-    }
+    .back-btn:hover { background: var(--soft); }
+    h1 { font-size: 18px; font-weight: 700; letter-spacing: -.2px; }
 
-    /* ── Content ── */
-    .content {
-      position: relative;
-      z-index: 1;
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 24px 16px 60px;
-    }
+    main { max-width: 480px; margin: 0 auto; padding: 32px 20px calc(40px + env(safe-area-inset-bottom, 0px)); }
 
-    /* ── Profile hero ── */
-    .profile-hero {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 16px 0 24px;
-      animation: fadeUp .5s ease both;
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
+    /* ── Identité ── */
+    .identity { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 32px; }
     .avatar {
-      width: 88px; height: 88px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--blue), #1A5FD4);
+      width: 84px; height: 84px; border-radius: 50%;
+      background: #E4E8EF; color: var(--text);
       display: flex; align-items: center; justify-content: center;
-      font-family: 'Syne', sans-serif;
-      font-size: 32px;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 25px rgba(46,124,246,0.2);
-      position: relative;
+      font-size: 28px; font-weight: 600; margin-bottom: 14px;
     }
-    .avatar.premium {
-      background: linear-gradient(135deg, #F5C842, #D9A714);
-      box-shadow: 0 10px 25px rgba(217,167,20,0.25);
-    }
-    .avatar-crown {
-      position: absolute;
-      top: -8px; right: -4px;
-      font-size: 22px;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
-      display: none;
-    }
-    .avatar-crown.show { display: block; }
+    .profile-name { font-size: 22px; font-weight: 700; letter-spacing: -.4px; overflow-wrap: anywhere; }
 
-    .profile-name {
-      font-family: 'Syne', sans-serif;
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .profile-badges {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px 12px;
-      border-radius: 20px;
-      font-size: 11.5px;
-      font-weight: 600;
-    }
-    .badge.gold  { background: var(--gold-dim); color: #B48406; border: 1px solid rgba(217,167,20,0.2); }
-    .badge.blue  { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(46,124,246,0.15); }
-    .badge.green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(13, 148, 136, 0.15); }
-    .badge.dim   { background: var(--bg3); color: var(--text2); border: 1px solid var(--border2); }
-
-    /* ── Section label ── */
-    .section-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: var(--text2);
-      margin: 24px 4px 10px;
-    }
-    .section-label:first-of-type { margin-top: 0; }
-
-    /* ── Info card ── */
-    .info-card {
-      background: var(--bg2);
-      border: 1px solid var(--border2);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.03);
-      animation: fadeUp .5s .05s ease both;
-    }
-
-    .info-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 16px 16px;
-      border-bottom: 1px solid var(--border);
-      position: relative;
-    }
-    .info-row:last-child { border-bottom: none; }
-
-    .info-icon {
-      width: 40px; height: 40px;
-      border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
-    .info-icon.blue  { background: var(--blue-dim); }
-    .info-icon.gold  { background: var(--gold-dim); }
-    .info-icon.green { background: var(--green-dim); }
-    .info-icon.dim   { background: var(--bg3); }
-
+    /* ── Cartes ── */
+    .info-card, .security-card { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); }
+    .info-card { padding: 4px 16px; margin-bottom: 16px; }
+    .info-row { display: flex; align-items: center; gap: 12px; padding: 16px 0; }
+    .info-row + .info-row { border-top: 1px solid var(--line); }
+    .info-row > svg { color: var(--text2); }
     .info-body { flex: 1; min-width: 0; }
-    .info-label {
-      font-size: 11px;
-      color: var(--text3);
-      text-transform: uppercase;
-      letter-spacing: .5px;
-      margin-bottom: 3px;
-      font-weight: 600;
-    }
-    .info-value {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .info-value.mono {
-      font-family: 'SF Mono', 'Courier New', monospace;
-      letter-spacing: .5px;
-      color: #1E293B;
-    }
-    .info-value.dimmed { color: var(--text2); font-weight: 500; }
+    .info-label { font-size: 12.5px; color: var(--text2); margin-bottom: 3px; }
+    .info-value { font-size: 15px; font-weight: 500; overflow-wrap: anywhere; }
+    .info-value.primary { font-size: clamp(13px, 4.2vw, 17px); font-weight: 700; font-variant-numeric: tabular-nums; }
 
-    /* ── Action buttons inline ── */
-    .icon-btn {
-      width: 36px; height: 36px;
-      border-radius: 10px;
-      background: var(--bg3);
-      border: 1px solid var(--border2);
-      color: var(--text2);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 15px;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: all .2s;
+    .copy-btn {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      min-width: 74px; padding: 9px 12px; border-radius: 999px;
+      background: var(--soft); color: var(--text); font-size: 13px; font-weight: 600;
+      flex-shrink: 0; transition: background .2s, color .2s;
     }
-    .icon-btn:hover { background: var(--border2); color: var(--text); }
-    .icon-btn.copied {
-      background: var(--green-dim);
-      border-color: rgba(13, 148, 136, 0.2);
-      color: var(--green);
-    }
+    .copy-btn:hover { background: var(--soft-hv); }
+    .copy-btn.copied { background: var(--green-soft); color: var(--green); }
+    .copy-btn:disabled { opacity: .4; cursor: default; }
 
-    /* ── Toggle pill ── */
-    .toggle-pill {
-      padding: 5px 12px;
-      border-radius: 16px;
-      font-size: 12px;
-      font-weight: 700;
-      flex-shrink: 0;
+    /* ── Sécurité et déconnexion ── */
+    .security-card { padding: 16px; }
+    .action-btn, .logout-btn {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 15px; border-radius: 999px; font-size: 15px; font-weight: 600;
+      text-decoration: none; transition: background .2s, filter .2s, transform .1s;
     }
-    .toggle-pill.on  { background: var(--green-dim); color: var(--green); }
-    .toggle-pill.off { background: var(--bg3); color: var(--text2); }
-
-    /* ── Affiliate CTA card (Mode clair rafraîchissant) ── */
-    .affiliate-cta {
-      background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
-      border: 1px solid rgba(46,124,246,0.15);
-      border-radius: var(--radius);
-      padding: 24px 20px;
-      text-align: center;
-      box-shadow: 0 4px 15px rgba(46,124,246,0.05);
-      animation: fadeUp .5s .1s ease both;
-    }
-    .affiliate-cta .emoji { font-size: 32px; margin-bottom: 10px; }
-    .affiliate-cta h3 {
-      font-family: 'Syne', sans-serif;
-      font-size: 17px;
-      font-weight: 700;
-      color: #1E3A8A;
-      margin-bottom: 6px;
-    }
-    .affiliate-cta p {
-      font-size: 13.5px;
-      color: #1E40AF;
-      line-height: 1.5;
-      margin-bottom: 18px;
-    }
-    .affiliate-cta a {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 26px;
-      background: var(--blue);
-      color: #fff;
-      text-decoration: none;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      transition: all .2s;
-      box-shadow: 0 4px 12px rgba(46,124,246,0.2);
-    }
-    .affiliate-cta a:hover { background: #1A5FD4; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(46,124,246,0.3); }
-
-    /* ── Affiliate share box ── */
-    .share-box {
-      background: var(--bg2);
-      border: 1px solid var(--border2);
-      border-radius: var(--radius2);
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.01);
-    }
-    .share-code {
-      flex: 1;
-      font-family: 'SF Mono', 'Courier New', monospace;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--blue);
-      letter-spacing: .5px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .share-actions { display: flex; gap: 8px; }
-
-    /* ── Password card ── */
-    .password-card {
-      background: var(--bg2);
-      border: 1px solid var(--border2);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.03);
-      animation: fadeUp .5s .15s ease both;
-    }
-    /* ── Password Button ── */
-    .change-pwd-btn {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 16px;
-      background: var(--bg3);
-      color: var(--text);
-      border: 1px solid var(--border2);
-      text-decoration: none;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      flex-shrink: 0;
-      transition: all .2s;
-      white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
-    }
-    .change-pwd-btn:hover { 
-      background: var(--border2); 
-      transform: translateY(-1px); 
-    }
-    .logout-btn {
-      width: 100%;
-      margin-top: 28px;
-      padding: 15px;
-      background: rgba(239, 68, 68, 0.05);
-      border: 1px solid rgba(239, 68, 68, 0.15);
-      color: #DC2626;
-      border-radius: var(--radius2);
-      font-size: 14.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all .2s;
-    }
-    .logout-btn:hover { background: rgba(239, 68, 68, 0.09); }
+    .action-btn { background: var(--soft); color: var(--text); }
+    .action-btn:hover { background: var(--soft-hv); }
+    .logout-btn { margin-top: 32px; background: var(--red-soft); color: var(--red); }
+    .logout-btn:hover { filter: brightness(.97); }
+    .action-btn:active, .logout-btn:active { transform: scale(.98); }
 
     /* ── Toast ── */
     .toast {
-      position: fixed;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%) translateY(70px);
-      background: #1E293B;
-      border-radius: 14px;
-      padding: 12px 24px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: #FFFFFF;
-      z-index: 500;
-      transition: transform .4s cubic-bezier(.34,1.56,.64,1);
-      white-space: nowrap;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+      position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 20;
+      width: max-content; max-width: calc(100% - 32px);
+      background: var(--text); color: #fff; text-align: center;
+      padding: 12px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 500;
+      transform: translate(-50%, 12px); opacity: 0; visibility: hidden;
+      transition: opacity .2s, transform .2s, visibility .2s;
     }
-    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+
+    @media (max-width: 350px) {
+      .info-row > svg { display: none; }
+      .action-btn { font-size: 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
 
-<!-- ── Header ── -->
-<div class="header">
+<header class="header">
   <div class="header-inner">
-    <a href="home.html" class="back-btn">&#8592;</a>
-    <div class="header-title">Mon Profil</div>
+    <a href="app.html" class="back-btn" aria-label="Retour">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </a>
+    <h1>Mon Profil</h1>
   </div>
-</div>
+</header>
 
-<!-- ── Content ── -->
-<div class="content">
+<main>
 
-  <!-- Profile hero -->
-  <div class="profile-hero">
-    <div class="avatar" id="avatar">
-      <span id="avatarInitials">--</span>
-      <span class="avatar-crown" id="avatarCrown">👑</span>
-    </div>
-    <div class="profile-name" id="profileName">—</div>
-    <div class="profile-badges" id="profileBadges"></div>
-  </div>
+  <section class="identity">
+    <div class="avatar" id="avatar" aria-hidden="true"></div>
+    <h2 class="profile-name" id="profileName"></h2>
+  </section>
 
-  <!-- Infos personnelles -->
-  <div class="section-label">Informations Personnelles</div>
-  <div class="info-card">
-
+  <section class="info-card" aria-label="Mes informations">
     <div class="info-row">
-      <div class="info-icon blue">💳</div>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
       <div class="info-body">
-        <div class="info-label">Numéro de carte</div>
-        <div class="info-value mono" id="numeroCarte">—</div>
+        <div class="info-label">Numéro MIJO</div>
+        <div class="info-value primary" id="numeroCarte">—</div>
       </div>
-      <button class="icon-btn" id="copyCarteBtn" onclick="copierValeur('numeroCarte', this)">📋</button>
-      <button class="icon-btn" id="shareCarteBtn" onclick="partagerCarte()">↗</button>
+      <button type="button" class="copy-btn" id="copyBtn">
+        <span>Copier</span>
+      </button>
     </div>
 
     <div class="info-row">
-      <div class="info-icon blue">✉️</div>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
       <div class="info-body">
-        <div class="info-label">Adresse email</div>
+        <div class="info-label">Email</div>
         <div class="info-value" id="email">—</div>
       </div>
     </div>
 
     <div class="info-row">
-      <div class="info-icon blue">👤</div>
-      <div class="info-body">
-        <div class="info-label">Nom complet</div>
-        <div class="info-value" id="nom">—</div>
-      </div>
-    </div>
-
-    <div class="info-row">
-      <div class="info-icon blue">📱</div>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
       <div class="info-body">
         <div class="info-label">Numéro de téléphone</div>
         <div class="info-value" id="telephone">—</div>
       </div>
     </div>
+  </section>
 
-  </div>
-
-  <!-- Affiliation -->
-  <div class="section-label">Affiliation</div>
-  <div id="affiliationZone"></div>
-
-  <!-- Statut compte -->
-  <div class="section-label">Statut du Compte</div>
-  <div class="info-card">
-    <div class="info-row">
-      <div class="info-icon gold">👑</div>
-      <div class="info-body">
-        <div class="info-label">Abonnement Premium</div>
-        <div class="info-value" id="premiumStatusText">—</div>
-      </div>
-      <span class="toggle-pill" id="premiumPill">—</span>
-    </div>
-  </div>
-
-  <!-- Sécurité -->
- 
-  <div class="section-label">Sécurité</div>
-  <div class="password-card">
-    <div class="info-icon dim">🔒</div>
-    <div class="info-body">
-      <div class="info-label">Mot de passe</div>
-      <div class="info-value mono">••••••</div>
-    </div>
-    <!-- Redirection vers la page motdepasse.html -->
-    <a href="motdepasse.html" class="change-pwd-btn">
-      ✏️ Changer
+  <section class="security-card" aria-label="Sécurité">
+    <a href="motdepasse.html" class="action-btn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      Changer mon mot de passe
     </a>
-  </div>
+  </section>
 
-  <!-- Déconnexion -->
-  <button class="logout-btn" onclick="deconnexion()">Se déconnecter</button>
+  <button type="button" class="logout-btn" id="logoutBtn">Se déconnecter</button>
 
-</div>
+</main>
 
-<!-- ── Toast ── -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-// Le script reste 100% inchangé pour garantir la compatibilité
 document.addEventListener("DOMContentLoaded", () => {
   const user = getUser();
   if (!user || !user.userId) {
-    window.location.href = "index.html";
+    window.location.replace("login.html");
     return;
   }
   renderProfile(user);
+
+  document.getElementById("copyBtn").addEventListener("click", e => copierValeur("numeroCarte", e.currentTarget));
+  document.getElementById("logoutBtn").addEventListener("click", deconnexion);
 });
 
 function getUser() {
@@ -514,161 +197,50 @@ function getUser() {
 }
 
 function renderProfile(user) {
-  const nom        = user.NomUtilisateur || "Utilisateur MIJO";
-  const isPremium  = user.EstPremium === true;
-  const isAffilie  = user.Estafilia === true;
+  const nom = String(user.NomUtilisateur || "").trim() || "Utilisateur MIJO";
 
-  const initiales = nom.trim().split(" ").slice(0, 2)
-    .map(w => w[0]?.toUpperCase()).join("");
-  document.getElementById("avatarInitials").textContent = initiales || "MJ";
+  const initiales = nom.split(/\s+/).slice(0, 2)
+    .map(mot => [...mot][0].toUpperCase()).join("");
 
-  const avatar = document.getElementById("avatar");
-  const crown  = document.getElementById("avatarCrown");
-  if (isPremium) {
-    avatar.classList.add("premium");
-    crown.classList.add("show");
-  }
-
+  document.getElementById("avatar").textContent      = initiales;
   document.getElementById("profileName").textContent = nom;
-
-  const badges = [];
-  if (isPremium) badges.push(`<span class="badge gold">👑 Premium</span>`);
-  if (isAffilie) badges.push(`<span class="badge blue">🤝 Affilié</span>`);
-  if (user.Compte_US_Actif) badges.push(`<span class="badge green">🌐 Compte USD actif</span>`);
-  if (badges.length === 0) badges.push(`<span class="badge dim">Membre MIJO PAY</span>`);
-  document.getElementById("profileBadges").innerHTML = badges.join("");
-
   document.getElementById("numeroCarte").textContent = formatCarte(user.NumeroCarte);
-  document.getElementById("email").textContent        = user.Email || "—";
-  document.getElementById("nom").textContent           = nom;
-  document.getElementById("telephone").textContent     = user.NumeroTelephone || "—";
+  document.getElementById("email").textContent       = user.Email || "—";
+  document.getElementById("telephone").textContent   = user.NumeroTelephone || "—";
 
-  const affiliationZone = document.getElementById("affiliationZone");
-  
-  if (isAffilie && user.LienAffiliation) {
-    // 1. On injecte la structure HTML SANS les données utilisateur
-    affiliationZone.innerHTML = `
-      <div class="info-card">
-        <div class="info-row">
-          <div class="info-icon blue">🔗</div>
-          <div class="info-body">
-            <div class="info-label">Ton lien de parrainage</div>
-            <div class="info-value mono" style="color:var(--blue)" id="affiliateDisplay"></div>
-          </div>
-        </div>
-      </div>
-      <div class="share-box">
-        <span class="share-code" id="lienAffiliationVal"></span>
-        <div class="share-actions">
-          <button class="icon-btn" onclick="copierValeur('lienAffiliationVal', this)">📋</button>
-          <!-- Appel sécurisé : plus aucun argument passé en ligne -->
-          <button class="icon-btn" onclick="partagerAffiliation()">↗</button>
-        </div>
-      </div>
-      <div id="statsZone"></div>
-    `;
-
-    // 2. CORRECTION DOM-XSS : Injection sécurisée via textContent
-    document.getElementById("affiliateDisplay").textContent = user.LienAffiliation;
-    document.getElementById("lienAffiliationVal").textContent = user.LienAffiliation;
-
-    // Gestion sécurisée des statistiques d'affiliation
-    if (user.nbreaffilie) {
-      document.getElementById("statsZone").innerHTML = `
-        <div class="info-card" style="margin-top:10px">
-          <div class="info-row">
-            <div class="info-icon green">👥</div>
-            <div class="info-body">
-              <div class="info-label">Affiliés recrutés</div>
-              <div class="info-value" id="affiliatesCount"></div>
-            </div>
-          </div>
-        </div>
-      `;
-      document.getElementById("affiliatesCount").textContent = `${user.nbreaffilie} personne${user.nbreaffilie > 1 ? "s" : ""}`;
-    }
-  } else {
-    // Le bloc CTA d'affiliation d'origine reste inchangé
-    affiliationZone.innerHTML = `
-      <div class="affiliate-cta">
-        <div class="emoji">🚀</div>
-        <h3>Active ton affiliation</h3>
-        <p>Invite tes proches et gagne une commission sur chacune de leurs transactions.</p>
-        <a href="mijo-affiliate-inscription.html">Activer maintenant →</a>
-      </div>
-    `;
-  }
-
-  const premiumPill = document.getElementById("premiumPill");
-  const premiumText = document.getElementById("premiumStatusText");
-
-  if (isPremium) {
-    premiumPill.textContent = "Actif";
-    premiumPill.className   = "toggle-pill on";
-    if (user.DateExpirationPremium) {
-      const exp = new Date(user.DateExpirationPremium);
-      premiumText.textContent = "Expire le " + exp.toLocaleDateString("fr-FR", {
-        day: "2-digit", month: "long", year: "numeric"
-      });
-    } else {
-      premiumText.textContent = "Abonnement actif";
-    }
-  } else {
-    premiumPill.textContent = "Inactif";
-    premiumPill.className   = "toggle-pill off";
-    premiumText.textContent = "Pas encore abonné";
-  }
+  document.getElementById("copyBtn").disabled = !user.NumeroCarte;
 }
 
 function formatCarte(carte) {
   if (!carte) return "—";
-  const str = String(carte);
-  return str.replace(/(.{4})/g, "$1 ").trim();
+  return String(carte).replace(/\s+/g, "").replace(/(.{4})/g, "$1 ").trim();
 }
 
+let copyTimer;
 function copierValeur(elementId, btn) {
-  const el = document.getElementById(elementId);
-  const valeur = el.textContent.replace(/\s+/g, "");
+  const valeur = document.getElementById(elementId).textContent.replace(/\s+/g, "");
+  const label  = btn.querySelector("span");
+  const echec  = () => showToast("Copie impossible. Notez le numéro manuellement.");
+
+  if (!navigator.clipboard) { echec(); return; }
+
   navigator.clipboard.writeText(valeur).then(() => {
-    btn.textContent = "✓";
+    label.textContent = "Copié";
     btn.classList.add("copied");
-    showToast("Copié dans le presse-papiers !");
-    setTimeout(() => {
-      btn.textContent = "📋";
+    showToast("Numéro MIJO copié");
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      label.textContent = "Copier";
       btn.classList.remove("copied");
     }, 1800);
-  });
-}
-
-function partagerCarte() {
-  const carte = document.getElementById("numeroCarte").textContent;
-  const texte = `Mon numéro de carte MIJO PAY : ${carte}`;
-  if (navigator.share) {
-    navigator.share({ text: texte });
-  } else {
-    navigator.clipboard.writeText(texte);
-    showToast("Copié ! Colle-le où tu veux.");
-  }
-}
-
-function partagerAffiliation() {
-  // Récupération sécurisée depuis le DOM au lieu des paramètres de la fonction
-  const lien = document.getElementById("lienAffiliationVal").textContent;
-  const texte = `Rejoins MIJO PAY avec mon code de parrainage : ${lien} 🚀`;
-  
-  if (navigator.share) {
-    navigator.share({ text: texte });
-  } else {
-    navigator.clipboard.writeText(texte);
-    showToast("Lien copié, partage-le !");
-  }
+  }).catch(echec);
 }
 
 function deconnexion() {
-  if (confirm("Voulez-vous vraiment vous déconnecter ?")) {
-    localStorage.removeItem("user");
-    window.location.href = "index.html";
-  }
+  if (!confirm("Voulez-vous vraiment vous déconnecter ?")) return;
+  localStorage.removeItem("user");
+  localStorage.removeItem("token");
+  window.location.href = "index.html";
 }
 
 let toastTimer;
@@ -677,7 +249,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
 }
 </script>
 </body>
