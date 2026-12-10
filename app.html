@@ -176,7 +176,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
     </div>
     <div class="pills">
       <button class="pill" onclick="showDepositModal()"><svg class="i"><use href="#i-plus"/></svg>Depoze</button>
-      <button class="pill" onclick="go('profil.html')"><svg class="i"><use href="#i-card"/></svg>Kat</button>
+      <button class="pill" onclick="showInternationalModal()"><svg class="i"><use href="#i-globe"/></svg>Resevwa</button>
       <button class="pill more" onclick="showModal('Plis opsyon')" aria-label="Plis opsyon"><svg class="i"><use href="#i-dots"/></svg></button>
     </div>
   </header>
@@ -249,6 +249,29 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
         <span class="dep-go"><svg class="i"><use href="#i-chev"/></svg></span>
       </button>
     </div>
+  </div>
+</div>
+
+<!-- Modale Réception Internationale -->
+<div class="modal" id="internationalModal" onclick="if(event.target===this)closeInternationalModal()">
+  <div class="sheet form" role="dialog" aria-modal="true" aria-labelledby="int-title">
+    <button class="x" onclick="closeInternationalModal()" aria-label="Fèmen">✕</button>
+    <h3 id="int-title">Resevwa lajan soti aletranje 🌍</h3>
+    <p style="text-align:left; margin-bottom:20px; font-size:14px; color:var(--muted);">
+      Kreye yon lyen peman san danje epi pataje l ak fanmi w oswa kliyan w yo. Yo ka peye w ak kat Visa oswa Mastercard.
+    </p>
+
+    <div style="background:var(--bg); border-radius:14px; padding:16px; margin-bottom:20px; text-align:left;">
+      <div style="font-weight:600; margin-bottom:8px; font-size:14px;">Kijan sa mache :</div>
+      <ol style="padding-left:18px; font-size:13px; color:var(--muted); line-height:1.6; margin:0;">
+        <li>Kreye yon lyen peman.</li>
+        <li>Pataje l ak moun k ap voye a.</li>
+        <li>Lè w fin peye, lajan an rive sou kont ou.</li>
+      </ol>
+    </div>
+
+    <button class="go" onclick="generatePaymentLink()">Kreye lyen peman mwen</button>
+    <div class="msg" id="internationalMessage"></div>
   </div>
 </div>
 
@@ -518,6 +541,27 @@ function pollSoldeApresDepot(){
 function showDepositModal(){ document.getElementById('depositModal').classList.add('open'); }
 function hideDepositModal(){ document.getElementById('depositModal').classList.remove('open'); }
 
+// ══════════ RÉCEPTION INTERNATIONALE (lien de paiement) ══════════
+function showInternationalModal() {
+  document.getElementById('internationalModal').classList.add('open');
+}
+
+function closeInternationalModal() {
+  document.getElementById('internationalModal').classList.remove('open');
+}
+
+function generatePaymentLink() {
+  const msg = document.getElementById('internationalMessage');
+  msg.style.color = '#1A6FE8';
+  msg.innerText = "N ap prepare lyen peman w...";
+
+  // Simulation pour le moment. Plus tard, appel du Worker Kobara.
+  setTimeout(() => {
+    msg.style.color = '#10B981';
+    msg.innerHTML = "✅ Lyen peman w pare !<br><br><a href='#' style='color:var(--blue); font-weight:bold; word-break:break-all;'>https://mijopay.com/pay/user-123</a><br><br><button onclick='navigator.clipboard.writeText(\"https://mijopay.com/pay/user-123\")' style='width:auto; background:var(--blue); color:#fff; border:none; padding:8px 12px; border-radius:8px; font-size:12px; cursor:pointer;'>Kopye lyen an</button>";
+  }, 1500);
+}
+
 // ══════════ TRANSFERT ══════════
 function showTransferModal(){ document.getElementById('transferModal').classList.add('open'); document.getElementById('transferAmount').focus(); }
 function hideTransferModal(){
@@ -590,7 +634,7 @@ function showModal(title){
   document.getElementById('modal').classList.add('open');
 }
 function closeModal(){ document.getElementById('modal').classList.remove('open'); }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); hideTransferModal(); hideDepositModal(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); hideTransferModal(); hideDepositModal(); closeInternationalModal(); } });
 
 // ══════════ DÉMARRAGE ══════════
 document.addEventListener('DOMContentLoaded', () => {
