@@ -2497,7 +2497,7 @@ var qrcode = function() {
   // CONFIGURATION — à ajuster selon vos noms réels
   // ────────────────────────────────────────────────────────────
   const CONFIG = {
-    API_URL: "https://entreprises.mijocomplexe.workers.dev/", // même Worker business-request, route GET /me
+    API_URL: "https://mijopayv2.mijocomplexe.workers.dev/", // table Utilisateurs
     // Page où le client atterrit en scannant, saisit son montant et paie.
     // Ajustez si le vrai nom de cette page diffère — le "*" ci-dessous est un
     // repère à remplacer, il ne doit pas rester dans l'URL finale.
@@ -2521,7 +2521,7 @@ var qrcode = function() {
       <div class="state-msg">
         <div class="icon">🔒</div>
         Connectez-vous à votre compte Business pour voir votre QR code.
-        <a class="action-link" href="index.html">Se connecter</a>
+        <a class="action-link" href="login.html">Se connecter</a>
       </div>`;
   }
 
@@ -2942,52 +2942,40 @@ var qrcode = function() {
     }
 
     try {
+      // Même appel que app.html : l'utilisateur est identifié par son token
       const res = await fetch(CONFIG.API_URL, {
-        method: "GET",
-        headers: { "Authorization": `Bearer ${token}` }
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+        body: JSON.stringify({ action: "get_user_by_id" })
       });
+      const data = await res.json();
 
-      let data;
-      try {
-        data = await res.json();
-      } catch (parseErr) {
-        // la réponse n'est pas du JSON valide (page d'erreur HTML, blocage
-        // en amont du Worker, etc.) — on le signale explicitement plutôt
-        // que de laisser planter silencieusement.
-        renderServerError(new Error(`Réponse invalide du serveur (statut ${res.status}).`));
-        return;
-      }
-
-      if (!res.ok || !data.success) {
-        if (res.status === 401) {
+      if (!data.success || !data.user) {
+        if (res.status === 401 || String(data.error || "").includes("Session")) {
           localStorage.removeItem("token");
           localStorage.removeItem("user");
           renderLoginGate();
           return;
         }
-        if (res.status === 404) {
-          renderNoBusiness();
-        } else {
-          card.innerHTML = `<div class="state-msg"><div class="icon">⚠️</div>${escapeHtml(data.error || "Erreur de chargement.")}</div>`;
-        }
+        renderServerError(new Error(data.error || "Erreur de chargement."));
         return;
       }
 
-      const entreprise = data.entreprise;
-      if (entreprise.Statut === "approuve") {
-        renderQR(entreprise);
-      } else if (entreprise.Statut === "en_attente") {
-        renderPending();
-      } else if (entreprise.Statut === "rejete") {
-        renderRejected();
-      } else {
+      localStorage.setItem("user", JSON.stringify(data.user));
+      if (data.token) localStorage.setItem("token", data.token);
+
+      // Seuls les comptes de type "entreprise" ont un QR
+      const type = String(data.user.Type_de_compte || "").trim().toLowerCase();
+      if (type !== "entreprise") {
         renderNoBusiness();
+        return;
       }
 
+      renderQR({
+        businessId: data.user.userId || user.userId,
+        NomCommercial: data.user.NomUtilisateur || "Commerce"
+      });
     } catch (err) {
-      // fetch a rejeté avant même d'obtenir une réponse : le plus souvent
-      // CORS, DNS, ou le Worker injoignable. Le détail ci-dessous aide à
-      // distinguer les trois cas sans rouvrir les devtools.
       renderServerError(err);
     }
   }
