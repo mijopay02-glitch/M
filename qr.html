@@ -2498,10 +2498,8 @@ var qrcode = function() {
   // ────────────────────────────────────────────────────────────
   const CONFIG = {
     API_URL: "https://mijopayv2.mijocomplexe.workers.dev/", // table Utilisateurs
-    // Page où le client atterrit en scannant, saisit son montant et paie.
-    // Ajustez si le vrai nom de cette page diffère — le "*" ci-dessous est un
-    // repère à remplacer, il ne doit pas rester dans l'URL finale.
-    PAY_PAGE_URL: "https://mijopay.com/pay",
+    // Le lien de paiement n'est plus statique : il est construit pour chaque
+    // marchand par buildPayUrl(), à partir de son userId.
     // Logo MIJO PAY intégré en base64 (au lieu d'une URL externe) : il reste
     // au centre du QR à côté du canvas, donc aucune requête cross-origine
     // n'entre en jeu et le canvas n'est jamais "taché" (export PDF fiable).
@@ -2516,13 +2514,16 @@ var qrcode = function() {
     catch (e) { return null; }
   }
 
-  function renderLoginGate() {
-    card.innerHTML = `
-      <div class="state-msg">
-        <div class="icon">🔒</div>
-        Connectez-vous à votre compte Business pour voir votre QR code.
-        <a class="action-link" href="login.html">Se connecter</a>
-      </div>`;
+  // Redirection immédiate vers la page de connexion (replace : la page
+  // protégée ne reste pas dans l'historique du navigateur).
+  function redirectToLogin() {
+    window.location.replace("login.html");
+  }
+
+  // Lien de paiement dynamique, propre à chaque marchand :
+  // https://mijopay.com/pay?merchantId=<userId>
+  function buildPayUrl(merchantId) {
+    return "https://mijopay.com/pay?merchantId=" + encodeURIComponent(merchantId);
   }
 
   function renderNoBusiness() {
@@ -2597,7 +2598,7 @@ var qrcode = function() {
   }
 
   function renderQR(entreprise) {
-    const payUrl = `${CONFIG.PAY_PAGE_URL}?businessId=${encodeURIComponent(entreprise.businessId)}`;
+    const payUrl = buildPayUrl(entreprise.businessId);
 
     card.innerHTML = `
       <div class="card-body">
@@ -2616,7 +2617,7 @@ var qrcode = function() {
 
         <div class="btn-row">
           <button class="btn btn-primary" id="downloadBtn">⬇ Télécharger (PDF)</button>
-          <button class="btn btn-secondary" id="printBtn">🖨 Imprimer</button>
+          <button class="btn btn-secondary" id="printBtn">🖨 Télécharger / Imprimer</button>
         </div>
 
         <p class="hint">Le client scanne avec l'app MIJO PAY, saisit le montant et paie — reçu directement sur votre compte.</p>
@@ -2642,7 +2643,7 @@ var qrcode = function() {
     const qrImg = document.querySelector("#qrcode img");
     const qrSource = qrCanvas || qrImg;
     if (!qrSource) return;
-    const payUrl = `${CONFIG.PAY_PAGE_URL}?businessId=${encodeURIComponent(entreprise.businessId)}`;
+    const payUrl = buildPayUrl(entreprise.businessId);
 
     try {
       const W = 640, H = 860;
@@ -2936,8 +2937,9 @@ var qrcode = function() {
     const token = getToken();
     const user = getUser();
 
+    // 1. Sécurité : sans utilisateur ET token en localStorage → login.html
     if (!user || !user.userId || !token) {
-      renderLoginGate();
+      redirectToLogin();
       return;
     }
 
@@ -2954,7 +2956,7 @@ var qrcode = function() {
         if (res.status === 401 || String(data.error || "").includes("Session")) {
           localStorage.removeItem("token");
           localStorage.removeItem("user");
-          renderLoginGate();
+          redirectToLogin();
           return;
         }
         renderServerError(new Error(data.error || "Erreur de chargement."));
@@ -2971,16 +2973,18 @@ var qrcode = function() {
         return;
       }
 
+      // 2 & 3. userId → lien dynamique ; nom affiché au client avant le scan
       renderQR({
         businessId: data.user.userId || user.userId,
-        NomCommercial: data.user.NomUtilisateur || "Commerce"
+        NomCommercial: data.user.NomEntreprise || data.user.NomUtilisateur
+                    || user.NomEntreprise || user.NomUtilisateur || "Commerce"
       });
     } catch (err) {
       renderServerError(err);
     }
   }
 
-  init();
+  document.addEventListener("DOMContentLoaded", init);
 
 </script>
 </body>
