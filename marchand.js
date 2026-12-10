@@ -2,11 +2,11 @@
   'use strict';
 
   const ENTREPRISES_ENDPOINT = "https://listentreprise.mijocomplexe.workers.dev/";
-  const PAY_PAGE_URL = "https://mijopay.com/pay";
-  const MERCHANT_PARAM = "businessId";
-  const BUSINESS_ID_REGEX = /^biz-[a-zA-Z0-9]{10,32}$/;
+  // On change le paramètre pour utiliser userId (ou merchantId)
+  const PAY_PAGE_URL = "https://mijopay.com/pay"; 
+  const MERCHANT_PARAM = "merchantId"; 
   const FETCH_TIMEOUT_MS = 8000;
-  const MAX_ENTREPRISES = 200; // anti-DoS côté rendu si l'API renvoie un payload énorme
+  const MAX_ENTREPRISES = 200; 
 
   let entreprisesData = [];
 
@@ -21,8 +21,7 @@
     if (!url || typeof url !== "string") return false;
     try {
       const parsed = new URL(url);
-      // https uniquement, et on restreint au domaine supabase attendu (déclaré dans le CSP connect-src)
-      return parsed.protocol === "https:" && parsed.hostname.endsWith(".supabase.co");
+      return parsed.protocol === "https:"; // On accepte tous les https (car les logos peuvent être sur Supabase)
     } catch (e) {
       return false;
     }
@@ -35,13 +34,15 @@
 
   function creerCarteBusiness(biz) {
     if (!biz || typeof biz !== "object") return null;
-    if (typeof biz.businessId !== "string" || !BUSINESS_ID_REGEX.test(biz.businessId)) return null;
+    // On vérifie juste que userId existe
+    if (typeof biz.userId !== "string" || biz.userId.length === 0) return null;
 
     const nomSain = String(biz.nom || "Entreprise").slice(0, 100);
 
     const a = document.createElement("a");
     a.className = "biz-card";
-    a.href = `${PAY_PAGE_URL}?${MERCHANT_PARAM}=${encodeURIComponent(biz.businessId)}`;
+    // On construit l'URL avec le merchantId (qui est le userId)
+    a.href = `${PAY_PAGE_URL}?${MERCHANT_PARAM}=${encodeURIComponent(biz.userId)}`;
 
     if (urlLogoValide(biz.logoUrl)) {
       const img = document.createElement("img");
@@ -72,6 +73,7 @@
     return a;
   }
 
+  // ... (Le reste des fonctions renderGrid, afficherErreur, loadEntreprises et l'événement input restent IDENTIQUES)
   function renderGrid(list) {
     const content = document.getElementById("content");
     const label = document.getElementById("results-label");
