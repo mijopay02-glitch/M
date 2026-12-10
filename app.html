@@ -263,9 +263,7 @@ function showBalance(){
   const bal = document.getElementById('main-balance');
   if (bal.classList.contains('status-text')) return; // confirmation de dépôt en cours
   document.getElementById('balance-label').innerText = businessMode ? "Kont Biznis" : "Kont Pèsonèl";
-  bal.innerText = businessMode
-    ? (user.SoldeBusiness !== undefined && user.SoldeBusiness !== null && user.SoldeBusiness !== "" ? fmt(user.SoldeBusiness) : "— G")
-    : fmt(user.Solde);
+  bal.innerText = fmt(user.Solde);
   document.getElementById('pay-label').innerText = businessMode ? "QR Kòd" : "Peye";
   document.getElementById('pay-btn').setAttribute('aria-label', businessMode ? "Montre QR kòd mwen" : "Eskane pou peye");
 }
@@ -400,11 +398,9 @@ function initRealtime(userId, token){
         { event: 'UPDATE', schema: 'public', table: 'Utilisateurs', filter: `userId=eq.${userId}` },
         (payload) => {
           const nouveau = payload.new || {};
-          const champ = isBusiness(user) ? 'SoldeBusiness' : 'Solde';
-          const ancienSolde = parseFloat(user[champ]) || 0;
-          const nouveauSolde = parseFloat(nouveau[champ] ?? ancienSolde);
+          const ancienSolde = parseFloat(user.Solde) || 0;
+          const nouveauSolde = parseFloat(nouveau.Solde ?? ancienSolde);
           user = { ...(getStored() || user), Solde: nouveau.Solde, Solde_USD: nouveau.Solde_USD };
-          if (nouveau.SoldeBusiness !== undefined) user.SoldeBusiness = nouveau.SoldeBusiness;
           if (nouveau.Type_de_compte !== undefined) user.Type_de_compte = nouveau.Type_de_compte;
           localStorage.setItem('user', JSON.stringify(user));
           render();
