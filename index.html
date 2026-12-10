@@ -561,7 +561,7 @@ footer{padding:64px 0 32px;background:#fff;border-top:1px solid var(--line)}
   ' float d0=uv.x-eb;',
   /* fibres : chaque bande fine a sa propre luminosité, elles glissent lentement */
   ' float id=floor(d0*q.y-t*.35);float jit=h(vec2(id,4.));',
-  ' float m=smoothstep(0.,.07,d0+.05*(jit-.5));',
+  ' float m=smoothstep(0.,.15,d0+.08*(jit-.5));',
   /* position dans la palette : bleu au bord gauche, orange en haut à droite, rose en bas */
   ' float dn=clamp(d0/.62,0.,1.);',
   ' float s=clamp(.78*dn+.28*y+.07*w2+.05*sin(t*.35+y*2.5+dn*3.),0.,1.);',
@@ -584,7 +584,10 @@ footer{padding:64px 0 32px;background:#fff;border-top:1px solid var(--line)}
     var ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t'),uq=gl.getUniformLocation(pr,'q'),t0=performance.now(),on=false;
     c.addEventListener('webglcontextlost',function(e){e.preventDefault();on=false;css(box)});
     function draw(now){
-      var mob=mq.matches,k=mob?.5:.75;
+      var mob=mq.matches;
+      // Vraie densité de pixels de l'écran (Retina), plafonnée à 3 pour la mémoire
+      var dpr=window.devicePixelRatio||1;
+      var k=Math.min(dpr,3);
       var w=Math.max(2,c.clientWidth*k|0),h=Math.max(2,c.clientHeight*k|0);
       if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h)}
       gl.uniform2f(ur,w,h);gl.uniform1f(ut,(now-t0)/1000+8);
