@@ -8,7 +8,7 @@
 <link rel="icon" href="MIJOPAY_logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0A2540; --muted:#425466; --line:#E3EAF3;
@@ -40,6 +40,15 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.78);backdro
 .btn-o{border-color:#C5D3E6;color:var(--ink);background:#fff}
 .btn-o:hover{border-color:var(--ink)}
 .btn-l{padding:16px 30px;font-size:16px}
+
+/* Burger + menu mobile (cachés sur desktop) */
+.burger{display:none;flex:0 0 auto;width:44px;height:44px;padding:0;border-radius:10px;border:1px solid var(--line);background:#fff;box-shadow:0 1px 2px rgba(10,37,64,.06);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:20px;height:2px;border-radius:2px;background:var(--blue);transition:transform .25s,opacity .2s}
+header.menu-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+header.menu-open .burger span:nth-child(2){opacity:0}
+header.menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnav{display:none}
+.btn-login-m{display:none}
 
 /* Hero */
 .hero{position:relative;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
@@ -221,6 +230,63 @@ footer{padding:64px 0 32px;background:#fff;border-top:1px solid var(--line)}
   section{padding:64px 0}
   .split{gap:36px}
 }
+/* ===== MOBILE-FIRST (≤ 900px) ===== */
+@media(max-width:900px){
+  body{overflow-x:clip}
+  .wrap{padding:0 20px}
+
+  /* Header : liens et boutons cachés, burger à droite */
+  .nav{height:64px;gap:12px}
+  .links,.actions{display:none}
+  .burger{display:flex}
+  .brand{min-width:0;gap:10px}
+  .brand img{height:38px;width:38px;max-width:140px;border-radius:9px;flex:0 0 auto}
+  .brand span{font-size:18px}
+  .mnav{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--line);box-shadow:0 24px 32px -20px rgba(10,37,64,.3);padding:6px 20px 20px;max-height:calc(100vh - 64px);overflow:auto}
+  header.menu-open .mnav{display:block;animation:up .25s ease-out}
+  .mnav a.ml{display:block;padding:15px 0;font-size:18px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line)}
+  .mnav .btn{width:100%;margin-top:12px;padding:16px;font-size:16px;border-radius:12px}
+  .mnav .btn-p{margin-top:20px}
+
+  /* Typographie : titres 700, texte 400 */
+  h1,h2{font-weight:700}
+  h3{font-weight:600}
+  .hero p.sub,.head p,.split p,.pan p,.tile p,.step p,.glass p{font-weight:400}
+
+  /* Hero */
+  .hero .wrap{padding-top:40px;padding-bottom:40px}
+  .hero h1{font-size:2.8rem;line-height:1.1;letter-spacing:-.035em;overflow-wrap:break-word}
+  .hero p.sub{font-size:1.15rem;line-height:1.5;letter-spacing:-.01em;color:#2E4A66;margin:18px 0 28px;max-width:none}
+  .cta-row{flex-direction:column;gap:12px}
+  .hero .cta-row .btn-l{margin-top:0}
+  .btn-login-m{display:inline-flex}
+  .trust{margin-top:24px;gap:8px 18px}
+
+  /* Boutons larges */
+  .btn-l{width:100%;margin-top:10px;padding:18px;border-radius:12px;justify-content:center}
+
+  /* Dégradé de secours (blobs) : visible mais doux */
+  .hero .flowbox{opacity:1}
+  .hero .blob{filter:blur(60px);opacity:.5}
+  .hero .b1{width:95vw;height:95vw;max-width:none;max-height:none;right:-38%;top:-8%}
+  .hero .b2{width:90vw;height:90vw;max-width:none;max-height:none;right:-30%;top:32%}
+  .hero .b3{width:85vw;height:85vw;max-width:none;max-height:none;right:auto;left:-38%;top:-6%;background:#8F9BFF}
+
+  /* Sections */
+  section{padding:48px 0}
+  .head{margin-bottom:28px}
+  .head p{font-size:16px}
+  .partners{padding:28px 0}
+  .partners .wrap{flex-direction:column;gap:10px}
+  .partners img{height:40px;max-width:55%;object-fit:contain}
+
+  /* Cartes bento moins hautes */
+  .pan{min-height:0;padding:28px 22px 0;border-radius:20px}
+  .pan h3{font-size:24px}
+  .ui{margin-top:24px}
+  .split p{font-size:16px;margin-bottom:20px}
+  .tile{padding:24px}
+}
 @media(max-width:520px){
   .actions .login{display:none}
   .fcols{grid-template-columns:1fr}
@@ -257,7 +323,16 @@ footer{padding:64px 0 32px;background:#fff;border-top:1px solid var(--line)}
       <a class="login" href="login.html">Konekte</a>
       <a class="btn btn-p" href="login.html?mode=register">Kreye yon kont</a>
     </div>
+    <button class="burger" id="burger" type="button" aria-label="Ouvri meni a" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
   </div>
+  <nav class="mnav" id="mnav" aria-label="Meni mobil">
+    <a class="ml" href="#fonctionnalites">Fonksyonalite</a>
+    <a class="ml" href="tarifs.html">Tarif</a>
+    <a class="ml" href="#business">Biznis</a>
+    <a class="ml" href="#support">Sipò</a>
+    <a class="btn btn-p" href="login.html?mode=register">Kreye yon kont</a>
+    <a class="btn btn-o" href="login.html">Konekte</a>
+  </nav>
 </header>
 
 <main>
@@ -268,7 +343,8 @@ footer{padding:64px 0 32px;background:#fff;border-top:1px solid var(--line)}
     <h1 class="anim">Lajan nan menw, sekirite nan kè w.</h1>
     <p class="sub anim">Depoze, transfere ak peye ak MIJO PAY. Senp, rapid, epi sekirize.</p>
     <div class="cta-row anim">
-      <a class="btn btn-p btn-l" href="login.html">Komanse kounya</a>
+      <a class="btn btn-p btn-l" href="login.html?mode=register">Komanse kounya</a>
+      <a class="btn btn-o btn-l btn-login-m" href="login.html">Se connecter</a>
     </div>
     <div class="trust anim">
       <span><svg class="i"><use href="#check"/></svg>Peman sekirize</span>
@@ -428,6 +504,18 @@ footer{padding:64px 0 32px;background:#fff;border-top:1px solid var(--line)}
   </div>
 </footer>
 
+<script>
+/* Menu burger (mobile) */
+(function(){
+  var h=document.querySelector('header'),b=document.getElementById('burger');if(!h||!b)return;
+  function set(o){h.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Fèmen meni a':'Ouvri meni a')}
+  b.addEventListener('click',function(e){e.stopPropagation();set(!h.classList.contains('menu-open'))});
+  document.getElementById('mnav').addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+  document.addEventListener('click',function(e){if(!h.contains(e.target))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+  window.addEventListener('resize',function(){if(window.innerWidth>900)set(false)});
+})();
+</script>
 <script>
 (function(){
   var b=document.getElementById('bars');
