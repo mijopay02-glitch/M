@@ -306,6 +306,28 @@ input[type="checkbox"] { width: auto; padding: 0; margin: 3px 0 0; accent-color:
   .step-anim { animation: none; }
   .type-card, .type-card:hover { transition: none; transform: none; }
 }
+
+/* --- Business : logo, spinner, mot de passe --- */
+#businessFields { text-align: left; margin-bottom: 4px; }
+.field-label { display: block; font-size: .85rem; font-weight: 500; color: var(--ink); margin-bottom: 8px; }
+#logoInput { padding: 10px; margin-bottom: 12px; font-size: .9rem; color: var(--muted); background: var(--bg); border: 1.5px dashed var(--line); cursor: pointer; }
+#logoInput::file-selector-button { margin-right: 12px; padding: 8px 14px; border: none; border-radius: 6px; background: var(--blue); color: #fff; font-weight: 600; font-family: inherit; cursor: pointer; }
+#logoPreview { display: none; margin-bottom: 10px; }
+#logoPreview.has-image { display: block; }
+#logoPreview img { display: block; width: 80px; height: 80px; max-width: 80px; max-height: 80px; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+.field-help { font-size: .78rem; color: var(--muted); margin-bottom: 16px; }
+
+#inscriptionButton { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.spinner { width: 16px; height: 16px; border: 2px solid rgba(255, 255, 255, .45); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; flex: 0 0 auto; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.password-wrap { position: relative; margin-bottom: 16px; }
+.password-wrap input { margin-bottom: 0; padding-right: 48px; }
+.toggle-password { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; padding: 0; background: transparent; color: var(--muted); border-radius: 8px; font-size: 1rem; display: grid; place-items: center; transition: color .2s, background .2s; }
+.toggle-password:hover { color: var(--blue); background: var(--bg); }
+#goDashboardBtn { margin: 14px 0 0; }
+@media (max-width: 900px) { .password-wrap { margin-bottom: 12px; } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 1.6s; } }
     </style>
 </head>
 <body>
@@ -330,10 +352,14 @@ input[type="checkbox"] { width: auto; padding: 0; margin: 3px 0 0; accent-color:
         <h4>Enskripsyon reyisi ! 🎉</h4>
         <p>Nimewo MIJO : <strong id="displayCard"></strong></p>
         <p style="font-size: 12px;">Tanpri verifye imèl ou.</p>
+        <button type="button" class="btn-primary" id="goDashboardBtn" onclick="window.location.href='app.html'">Aller à mon tableau de bord</button>
       </div>
 
       <input type="text" id="cardNumber" placeholder="Nimewo MIJO oswa telefòn" autocomplete="username">
-      <input type="password" id="cin" placeholder="Modpas" autocomplete="current-password">
+      <div class="password-wrap">
+        <input type="password" id="cin" placeholder="Modpas" autocomplete="current-password">
+        <button type="button" class="toggle-password" id="togglePassword" onclick="togglePasswordVisibility()" aria-label="Afficher le mot de passe" aria-pressed="false"><i class="fa-solid fa-eye" id="togglePasswordIcon"></i></button>
+      </div>
       <button class="btn-primary" id="loginButton" onclick="login()">Konekte</button>
       <button class="btn-secondary" onclick="showAccountTypeSelection()">Kreye yon kont</button>
       <div id="message"></div>
@@ -383,6 +409,14 @@ input[type="checkbox"] { width: auto; padding: 0; margin: 3px 0 0; accent-color:
         <label for="acceptCGU" style="font-size:0.8em; color:#555;">
           Mwen aksepte <a href="conditions.html" target="_blank" style="color:var(--blue);">Kondisyon Jeneral</a> yo.
         </label>
+      </div>
+
+      <!-- Champs spécifiques au compte Business (cachés par défaut) -->
+      <div id="businessFields" style="display:none;">
+        <label class="field-label" for="logoInput">Logo de l'entreprise (Optionnel, max 1 Mo)</label>
+        <input type="file" id="logoInput" accept="image/png, image/jpeg, image/webp">
+        <div id="logoPreview" aria-live="polite"></div>
+        <p class="field-help">Format carré recommandé</p>
       </div>
 
       <button class="btn-primary" id="inscriptionButton" onclick="inscrire()">Kreye kont mwen</button>
@@ -586,76 +620,184 @@ input[type="checkbox"] { width: auto; padding: 0; margin: 3px 0 0; accent-color:
             }
         }
 
-        async function inscrire() {
-    const nom = document.getElementById("nomcomplet").value.trim();
-    const pays = document.getElementById("pays").value.trim();
-    const email = document.getElementById("adresseemail").value.trim();
-    const telephone = document.getElementById("telephone").value.trim();
-    const cguAcceptee = document.getElementById("acceptCGU").checked;
+        // ---------- Logo (compte Business) ----------
+        const LOGO_MAX_BYTES = 1048576; // 1 Mo
+        const LOGO_TYPES = ["image/jpeg", "image/png", "image/webp"];
+        let logoPreviewUrl = null;
 
-    if (!cguAcceptee) {
-        inscriptionMessageDiv.style.color = "red";
-        inscriptionMessageDiv.innerText = "Vous devez accepter les Conditions Générales d'Utilisation pour continuer.";
-        return;
-    }
-    if (!nom || !pays || !email || !telephone) {
-        inscriptionMessageDiv.style.color = "red";
-        inscriptionMessageDiv.innerText = "Veuillez remplir tous les champs.";
-        return;
-    }
-    if (!selectedAccountType) {
-        showAccountTypeSelection();
-        return;
-    }
-
-    inscriptionBtn.disabled = true;
-    inscriptionBtn.innerText = "Création de votre carte en cours...";
-    inscriptionMessageDiv.innerText = "";
-
-    try {
-        const response = await fetch(workerUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "auto_register", nom, pays, email, telephone, typeCompte: selectedAccountType })
-        });
-
-        const data = await response.json();
-
-        if (response.ok && data.status === 'success') {
-            // ── succès : le code existant reste ici ──
-            const newUserCredentials = { NumeroCarte: data.card, CIN: data.cin };
-            localStorage.setItem("user", JSON.stringify(newUserCredentials));
-
-            document.getElementById("cardNumber").value = data.card;
-            document.getElementById("cin").value = data.cin;
-            document.getElementById("displayCard").innerText = data.card;
-            document.getElementById("successCredentials").style.display = "block";
-
-            document.getElementById("nomcomplet").value = "";
-            document.getElementById("pays").value = "";
-            document.getElementById("adresseemail").value = "";
-            document.getElementById("telephone").value = "";
-
-            hideInscription();
-
-           
-
-        } else {
-            // ── erreur métier connue (email/téléphone déjà pris, champs invalides...) ──
-            inscriptionMessageDiv.style.color = "red";
-            inscriptionMessageDiv.innerText = data.message || "Erreur lors de la création du compte.";
+        function validateLogoFile(file) {
+            if (!LOGO_TYPES.includes(file.type)) return "Format non accepté. Utilisez une image PNG, JPEG ou WebP.";
+            if (file.size > LOGO_MAX_BYTES) return "Le logo est trop lourd (max 1 Mo).";
+            return null;
         }
 
-    } catch (err) {
-        // ── erreur réseau/technique uniquement ──
-        console.error("Erreur Inscription:", err);
-        inscriptionMessageDiv.style.color = "red";
-        inscriptionMessageDiv.innerText = "Erreur de connexion. Vérifiez votre réseau et réessayez.";
-    } finally {
-        inscriptionBtn.disabled = false;
-        inscriptionBtn.innerText = "Valider et Générer ma carte";
-    }
-}
+        function resetLogo() {
+            const input = document.getElementById("logoInput");
+            const preview = document.getElementById("logoPreview");
+            input.value = "";
+            if (logoPreviewUrl) { URL.revokeObjectURL(logoPreviewUrl); logoPreviewUrl = null; }
+            preview.innerHTML = "";
+            preview.classList.remove("has-image");
+        }
+
+        document.getElementById("logoInput").addEventListener("change", function () {
+            const file = this.files[0];
+            if (!file) { resetLogo(); return; }
+
+            const error = validateLogoFile(file);
+            if (error) {
+                resetLogo();
+                inscriptionMessageDiv.style.color = "red";
+                inscriptionMessageDiv.innerText = error;
+                return;
+            }
+
+            inscriptionMessageDiv.innerText = "";
+            if (logoPreviewUrl) URL.revokeObjectURL(logoPreviewUrl);
+            logoPreviewUrl = URL.createObjectURL(file);
+            const img = document.createElement("img");
+            img.src = logoPreviewUrl;
+            img.alt = "Aperçu du logo";
+            const preview = document.getElementById("logoPreview");
+            preview.innerHTML = "";
+            preview.appendChild(img);
+            preview.classList.add("has-image");
+        });
+
+        // Lit le fichier et renvoie uniquement la partie Base64 (sans le préfixe "data:...;base64,")
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(String(reader.result).split(",")[1]);
+                reader.onerror = () => reject(reader.error);
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Terrain préparé : envoi du logo APRÈS la création du compte (à compléter quand le Worker aura son endpoint dédié).
+        // Pour l'instant le logo part en Base64 dans la requête auto_register (voir inscrire()).
+        async function uploadLogo(userId, file) {
+            // TODO : fetch(workerUrl, { action: "upload_logo", userId, ... }) ou upload direct vers Supabase Storage
+            console.info("uploadLogo() pas encore implémentée", userId, file && file.name);
+            return null;
+        }
+
+        // ---------- Bouton "Kreye kont mwen" avec spinner ----------
+        function setInscriptionLoading(isLoading) {
+            inscriptionBtn.disabled = isLoading;
+            if (isLoading) {
+                inscriptionBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Kreye kont ap fèt...</span>';
+            } else {
+                inscriptionBtn.innerText = "Kreye kont mwen";
+            }
+        }
+
+        // ---------- Mot de passe : afficher / masquer ----------
+        function togglePasswordVisibility() {
+            const input = document.getElementById("cin");
+            const icon = document.getElementById("togglePasswordIcon");
+            const btn = document.getElementById("togglePassword");
+            const show = input.type === "password";
+            input.type = show ? "text" : "password";
+            icon.className = show ? "fa-solid fa-eye-slash" : "fa-solid fa-eye";
+            btn.setAttribute("aria-pressed", String(show));
+            btn.setAttribute("aria-label", show ? "Masquer le mot de passe" : "Afficher le mot de passe");
+        }
+
+        async function inscrire() {
+            const nom = document.getElementById("nomcomplet").value.trim();
+            const pays = document.getElementById("pays").value.trim();
+            const email = document.getElementById("adresseemail").value.trim();
+            const telephone = document.getElementById("telephone").value.trim();
+            const cguAcceptee = document.getElementById("acceptCGU").checked;
+
+            if (!cguAcceptee) {
+                inscriptionMessageDiv.style.color = "red";
+                inscriptionMessageDiv.innerText = "Vous devez accepter les Conditions Générales d'Utilisation pour continuer.";
+                return;
+            }
+            if (!nom || !pays || !email || !telephone) {
+                inscriptionMessageDiv.style.color = "red";
+                inscriptionMessageDiv.innerText = "Veuillez remplir tous les champs.";
+                return;
+            }
+            if (!selectedAccountType) {
+                showAccountTypeSelection();
+                return;
+            }
+
+            // Logo : uniquement pour un compte Business, et revalidé juste avant l'envoi
+            const logoFile = (selectedAccountType === "entreprise") ? document.getElementById("logoInput").files[0] : null;
+            if (logoFile) {
+                const logoError = validateLogoFile(logoFile);
+                if (logoError) {
+                    resetLogo();
+                    inscriptionMessageDiv.style.color = "red";
+                    inscriptionMessageDiv.innerText = logoError;
+                    return;
+                }
+            }
+
+            setInscriptionLoading(true);
+            inscriptionMessageDiv.innerText = "";
+
+            try {
+                const payload = { action: "auto_register", nom, pays, email, telephone, typeCompte: selectedAccountType };
+
+                if (logoFile) {
+                    try {
+                        payload.logoBase64 = await fileToBase64(logoFile);
+                        payload.logoType = logoFile.type;
+                        payload.logoNom = logoFile.name;
+                    } catch (e) {
+                        console.error("Erreur lecture logo:", e);
+                        inscriptionMessageDiv.style.color = "red";
+                        inscriptionMessageDiv.innerText = "Impossible de lire l'image du logo. Choisissez-en une autre.";
+                        return; // le finally remet le bouton à l'état normal
+                    }
+                }
+
+                const response = await fetch(workerUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.status === 'success') {
+                    const newUserCredentials = { NumeroCarte: data.card, CIN: data.cin };
+                    localStorage.setItem("user", JSON.stringify(newUserCredentials));
+                    if (data.token) localStorage.setItem("token", data.token); // seulement si le Worker en renvoie un
+
+                    document.getElementById("cardNumber").value = data.card;
+                    document.getElementById("cin").value = data.cin;
+                    document.getElementById("displayCard").innerText = data.card;
+                    document.getElementById("successCredentials").style.display = "block"; // affiche aussi le bouton "Aller à mon tableau de bord"
+
+                    document.getElementById("nomcomplet").value = "";
+                    document.getElementById("pays").value = "";
+                    document.getElementById("adresseemail").value = "";
+                    document.getElementById("telephone").value = "";
+                    resetLogo();
+
+                    hideInscription();
+                } else {
+                    // erreur métier connue (email/téléphone déjà pris, champs invalides...)
+                    inscriptionMessageDiv.style.color = "red";
+                    inscriptionMessageDiv.innerText = data.message || "Erreur lors de la création du compte.";
+                }
+
+            } catch (err) {
+                // erreur réseau/technique uniquement
+                console.error("Erreur Inscription:", err);
+                inscriptionMessageDiv.style.color = "red";
+                inscriptionMessageDiv.innerText = "Erreur de connexion. Vérifiez votre réseau et réessayez.";
+            } finally {
+                setInscriptionLoading(false);
+            }
+        }
+
         // Affiche un bloc avec l'animation d'apparition (rejouée à chaque affichage)
         function reveal(el) {
             el.style.display = "block";
@@ -674,8 +816,23 @@ input[type="checkbox"] { width: auto; padding: 0; margin: 3px 0 0; accent-color:
 
         function selectAccountType(type) {
             selectedAccountType = type; // "utilisateur" ou "entreprise"
+            const isBusiness = (type === "entreprise");
+
             document.getElementById("accountTypeBadge").textContent =
-                "Création d'un compte : " + (type === "entreprise" ? "Business" : "Personnel");
+                "Création d'un compte : " + (isBusiness ? "Business" : "Personnel");
+
+            const nameInput = document.getElementById("nomcomplet");
+            nameInput.placeholder = isBusiness ? "Nom de l'entreprise" : "Nom complet";
+            nameInput.autocomplete = isBusiness ? "organization" : "name";
+
+            const businessFields = document.getElementById("businessFields");
+            if (isBusiness) {
+                reveal(businessFields);
+            } else {
+                businessFields.style.display = "none";
+                resetLogo(); // un logo choisi plus tôt ne doit jamais partir avec un compte personnel
+            }
+
             document.getElementById("accountTypeSelection").style.display = "none";
             showInscription();
         }
