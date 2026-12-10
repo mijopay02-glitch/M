@@ -3,508 +3,183 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#FFFFFF">
-  <title>MIJO PAY — Mes Transactions</title>
+  <meta name="theme-color" content="#F3F6FB">
+  <title>MIJO PAY — Activité</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Palette alignée sur app.html */
-      --bg:        #F3F6FB;
-      --card:      #FFFFFF;
-      --line:      #EEF1F6;
-      --line2:     #E3E8F0;
-      --blue:      #1A6FE8;
-      --blue-d:    #1255C0;
-      --green:     #0E9F6E;
-      --red:       #D93F56;
-      --gold:      #B45309;   /* ambre foncé : lisible sur fond clair */
-      --text:      #111827;
-      --text2:     #6B7280;
-      --text3:     #7B8494;
-      --shadow:    0 4px 16px rgba(0,0,0,.08);
-      --shadow-hv: 0 10px 26px rgba(17,24,39,.14);
-      --radius:    16px;
-      --radius2:   14px;
+      --bg: #F3F6FB;
+      --card: #FFFFFF;
+      --text: #111827;
+      --text2: #6B7280;
+      --line: #EEF1F6;
+      --soft: #F1F3F7;
+      --blue: #1A6FE8;
+      --blue-d: #1255C0;
+      --green: #0E9F6E;
+      --green-soft: #E5F5EF;
+      --orange: #F59E0B;
+      --red: #D93F56;
+      --shadow: 0 1px 2px rgba(17,24,39,.04), 0 4px 14px rgba(17,24,39,.04);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html, body { background: var(--bg); }
     body {
       font-family: 'Inter', system-ui, sans-serif;
       color: var(--text);
       min-height: 100vh;
-      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
     }
-    button { font: inherit; }
-    :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 12px; }
-    svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-    /* ── Header ── */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: #FFFFFF;
-      border-bottom: 1px solid var(--line);
-      padding: 0 20px;
-    }
-
-    .header-inner {
-      max-width: 480px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      height: 60px;
-    }
-
+    /* ── En-tête ── */
+    .header { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: env(safe-area-inset-top, 0px) 20px 0; }
+    .wrap { max-width: 480px; margin: 0 auto; }
+    .topbar { display: flex; align-items: center; height: 64px; }
     .back-btn {
-      width: 38px; height: 38px;
-      border-radius: 12px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      color: var(--text);
-      cursor: pointer;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--card); box-shadow: var(--shadow);
       display: flex; align-items: center; justify-content: center;
-      transition: background .2s, transform .2s;
-      text-decoration: none;
-      flex-shrink: 0;
+      color: var(--text); text-decoration: none;
     }
-    .back-btn:hover { background: #E8EEF8; }
-    .back-btn:active { transform: scale(.95); }
+    h1 { font-size: 28px; font-weight: 800; letter-spacing: -.6px; padding: 4px 0 16px; }
 
-    .header-title {
-      font-weight: 700;
-      font-size: 18px;
-      color: var(--text);
-      flex: 1;
-    }
-
-    .header-badge {
-      background: #E8F0FD;
-      border: 1px solid #CFE0FA;
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 20px;
-    }
-
-    /* ── Content ── */
-    .content {
-      position: relative;
-      z-index: 1;
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 20px 16px calc(100px + env(safe-area-inset-bottom, 0px));
-    }
-
-    /* ── Filter tabs ── */
-    .filters {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 2px 2px 6px;
-      margin-bottom: 18px;
-      scrollbar-width: none;
-    }
-    .filters::-webkit-scrollbar { display: none; }
-
+    /* ── Filtres ── */
+    .filters { display: flex; gap: 4px; padding: 4px; background: #E7ECF4; border-radius: 14px; margin-bottom: 8px; }
     .filter-btn {
-      flex-shrink: 0;
-      padding: 8px 14px;
-      border-radius: 20px;
-      border: 1px solid var(--line2);
-      background: #FFFFFF;
-      color: var(--text2);
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all .2s;
-      white-space: nowrap;
+      flex: 1; border: 0; background: transparent; border-radius: 11px;
+      padding: 9px 0; font-size: 13.5px; font-weight: 600; color: var(--text2);
+      transition: background .2s, color .2s;
     }
-    .filter-btn.active {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #fff;
-      box-shadow: 0 6px 14px -6px rgba(26,111,232,.6);
-    }
-    .filter-btn:hover:not(.active) {
-      border-color: var(--blue);
-      color: var(--blue);
-    }
-    .filter-btn:active { transform: scale(.96); }
+    .filter-btn.active { background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgba(17,24,39,.08); }
 
-    /* ── Section title ── */
-    .section-title {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: var(--text2);
-      margin: 24px 0 10px;
-    }
-    .section-title:first-of-type { margin-top: 0; }
+    /* ── Liste ── */
+    main { padding: 0 20px calc(48px + env(safe-area-inset-bottom, 0px)); }
+    .month { font-size: 13px; font-weight: 600; color: var(--text2); margin: 24px 4px 12px; }
+    .month::first-letter { text-transform: uppercase; }
 
-    /* ── Transaction card ── */
     .tx-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 16px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      cursor: pointer;
-      transition: transform .2s ease, box-shadow .2s ease;
-      /* "backwards" (et non "forwards") : l'animation d'entrée ne fige pas
-         le transform, sinon le translateY du :hover serait ignoré. */
-      animation: slideUp .3s ease backwards;
+      width: 100%; border: 0; text-align: left;
+      display: flex; align-items: center; gap: 14px;
+      background: var(--card); border-radius: 16px; box-shadow: var(--shadow);
+      padding: 16px; margin-bottom: 10px;
+      transition: transform .18s, box-shadow .18s;
     }
-    .tx-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-hv);
+    @media (hover: hover) {
+      .tx-card:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(17,24,39,.08); }
     }
-    .tx-card:active { transform: translateY(0) scale(.99); }
+    .tx-card:active { transform: scale(.99); }
 
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ── Icon bubble (cercle coloré) ── */
     .tx-icon {
-      width: 44px; height: 44px;
-      border-radius: 50%;
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
-      font-size: 20px;
-      flex-shrink: 0;
+      background: var(--soft); color: var(--text);
     }
-    /* Couleurs pastel — appliquées aussi à l'icône de la modale */
-    .tx-icon.type-store,    .modal-icon.type-store    { background: #E3EEFD; }
-    .tx-icon.type-affil,    .modal-icon.type-affil    { background: #FDF1D3; }
-    .tx-icon.type-usd-buy,  .modal-icon.type-usd-buy  { background: #DDF4EA; }
-    .tx-icon.type-usd-sell, .modal-icon.type-usd-sell { background: #DDF4EA; }
-    .tx-icon.type-usd-activ,.modal-icon.type-usd-activ{ background: #EBE4FC; }
-    .tx-icon.type-transfer, .modal-icon.type-transfer { background: #FFE9D9; }
-    .tx-icon.type-don,      .modal-icon.type-don      { background: #FCE4F0; }
-    .tx-icon.type-premium,  .modal-icon.type-premium  { background: #FDF1D3; }
-    .tx-icon.type-bonus,    .modal-icon.type-bonus    { background: #DDF4EA; } /* entrée */
-    .tx-icon.type-depot,    .modal-icon.type-depot    { background: #DDF4EA; } /* entrée */
-    .tx-icon.type-retrait,  .modal-icon.type-retrait  { background: #FDE3E7; } /* sortie */
-    .tx-icon.type-frais,    .modal-icon.type-frais    { background: #EBE4FC; }
-    .tx-icon.type-ajust,    .modal-icon.type-ajust    { background: #E3EEFD; }
-    .tx-icon.type-paiement, .modal-icon.type-paiement { background: #FFE9D9; }
+    .tx-icon.in { background: var(--green-soft); color: var(--green); }
 
-    /* ── Content ── */
-    .tx-body { flex: 1; min-width: 0; }
+    .tx-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .tx-label { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tx-date { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--text2); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .ok      .dot, .dot.ok      { background: var(--green); }
+    .pending .dot, .dot.pending { background: var(--orange); }
+    .fail    .dot, .dot.fail    { background: var(--red); }
 
-    .tx-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 4px;
-    }
+    .tx-montant { font-size: 15px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .tx-montant.in { color: var(--green); }
+    .tx-card.fail .tx-montant { color: var(--text2); text-decoration: line-through; }
 
-    .tx-label {
-      font-weight: 600;
-      font-size: 14.5px;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-    .tx-montant {
-      font-weight: 700;
-      font-size: 14.5px;
-      color: var(--text);
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-    /* Entrées d'argent (types toujours créditeurs) : montant en vert */
-    .tx-card:has(.type-depot) .tx-montant,
-    .tx-card:has(.type-bonus) .tx-montant { color: var(--green); }
-
-    /* Description complète, sans coupure */
-    .tx-sub {
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--text2);
-      white-space: normal;
-      overflow-wrap: break-word;
-      word-break: break-word;
-    }
-
-    .tx-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .tx-date {
-      font-size: 11.5px;
-      color: var(--text3);
-    }
-
-    /* ── Status badge ── */
-    .tx-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 20px;
-      flex-shrink: 0;
-    }
-    .tx-status.ok      { background: #E3F6EE; color: var(--green); }
-    .tx-status.fail    { background: #FDE9EC; color: var(--red);   }
-    .tx-status.pending { background: #FEF1DC; color: var(--gold);  }
-
-    .status-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    /* ── Empty state ── */
-    .empty {
-      text-align: center;
-      padding: 60px 20px;
-      animation: slideUp .3s ease backwards;
-    }
-    .empty-icon {
-      font-size: 48px;
-      margin-bottom: 16px;
-      opacity: .6;
-    }
-    .empty-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-    .empty-sub { font-size: 14px; color: var(--text2); }
-
-    /* ── Loading ── */
-    .loading {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      padding: 60px 20px;
-    }
-    .spinner {
-      width: 36px; height: 36px;
-      border: 3px solid var(--line2);
-      border-top-color: var(--blue);
-      border-radius: 50%;
-      animation: spin .8s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .loading-text { font-size: 14px; color: var(--text2); }
-
-    /* ── Detail modal (bottom sheet) ── */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(17,24,39,.45);
-      z-index: 200;
-      display: flex;
-      align-items: flex-end;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .3s;
-    }
-    .modal-overlay.open {
-      opacity: 1;
-      pointer-events: all;
-    }
-
-    .modal {
-      background: #FFFFFF;
-      border-radius: 28px 28px 0 0;
-      width: 100%;
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 14px 20px calc(24px + env(safe-area-inset-bottom, 0px));
-      max-height: 88vh;
-      overflow-y: auto;
-      transform: translateY(100%);
-      transition: transform .3s cubic-bezier(.32,.72,0,1);
-      box-shadow: 0 -10px 40px rgba(17,24,39,.15);
-    }
-    .modal-overlay.open .modal {
-      transform: translateY(0);
-    }
-
-    .modal-handle {
-      width: 40px; height: 4px;
-      background: #D8DEE8;
-      border-radius: 2px;
-      margin: 0 auto 20px;
-    }
-
-    .modal-icon {
-      width: 64px; height: 64px;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 30px;
-      margin: 0 auto 16px;
-    }
-
-    .modal-montant {
-      text-align: center;
-      font-size: 32px;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-    .modal-type {
-      text-align: center;
-      font-size: 14px;
-      color: var(--text2);
-      margin-bottom: 24px;
-    }
-
-    .modal-rows { display: flex; flex-direction: column; gap: 10px; }
-
-    .modal-row {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 12px 16px;
-      background: var(--bg);
-      border-radius: var(--radius2);
-    }
-    .modal-row-label {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: .5px;
-      color: var(--text2);
-    }
-    .modal-row-value {
-      font-size: 14px;
-      line-height: 1.5;
-      font-weight: 500;
-      color: var(--text);
-      overflow-wrap: break-word;
-      word-break: break-word;
-    }
-    .modal-row.description .modal-row-value {
-      line-height: 1.6;
-    }
-
-    .modal-close {
-      width: 100%;
-      margin-top: 20px;
-      padding: 14px;
-      background: var(--blue);
-      border: 0;
-      border-radius: var(--radius2);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background .2s, transform .2s;
-    }
-    .modal-close:hover { background: var(--blue-d); }
-    .modal-close:active { transform: scale(.98); }
-
-    /* ── Skeleton ── */
+    /* ── États (chargement, vide, erreur) ── */
     .skeleton {
-      background: linear-gradient(90deg, #E9EEF6 25%, #F6F8FC 50%, #E9EEF6 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite;
-      border-radius: var(--radius);
+      height: 74px; border-radius: 16px; margin-bottom: 10px;
+      background: linear-gradient(90deg, #fff 25%, #F7F9FC 50%, #fff 75%);
+      background-size: 200% 100%; animation: shimmer 1.4s infinite;
     }
-    @keyframes shimmer {
-      0%   { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-    .sk-card {
-      height: 84px;
-      margin-bottom: 10px;
-    }
+    .skeleton:first-child { margin-top: 24px; }
+    @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+    .state { text-align: center; padding: 72px 20px; }
+    .state strong { display: block; font-size: 17px; margin-bottom: 6px; }
+    .state p { font-size: 14px; color: var(--text2); line-height: 1.5; }
+    .retry { margin-top: 20px; border: 0; background: var(--blue); color: #fff; font-weight: 600; padding: 11px 24px; border-radius: 999px; }
 
-    /* ── Error banner ── */
-    .error-banner {
-      background: #FDE9EC;
-      border: 1px solid #F6C6CE;
-      border-radius: var(--radius2);
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14px;
-      color: #B42339;
-      margin-bottom: 20px;
+    /* ── Modale ── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 20;
+      display: flex; align-items: flex-end;
+      background: rgba(17,24,39,.4);
+      opacity: 0; visibility: hidden;
+      transition: opacity .25s, visibility .25s;
     }
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+    .modal {
+      width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; margin: 0 auto;
+      background: var(--card); border-radius: 28px 28px 0 0;
+      padding: 12px 24px calc(24px + env(safe-area-inset-bottom, 0px));
+      transform: translateY(100%); transition: transform .3s cubic-bezier(.32,.72,0,1);
+    }
+    .modal-overlay.open .modal { transform: translateY(0); }
+    .handle { width: 36px; height: 4px; border-radius: 2px; background: #D8DEE8; margin: 0 auto 28px; }
+    .modal .tx-icon { width: 56px; height: 56px; margin: 0 auto 16px; }
+    .modal .tx-icon svg { width: 24px; height: 24px; }
+    .modal-title { text-align: center; font-size: 20px; font-weight: 700; letter-spacing: -.3px; overflow-wrap: anywhere; }
+    .modal-montant { text-align: center; font-size: 38px; font-weight: 800; letter-spacing: -1px; margin: 8px 0 24px; overflow-wrap: anywhere; }
+    .modal-montant.in { color: var(--green); }
+    .modal-montant.fail { color: var(--text2); text-decoration: line-through; }
+
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); font-size: 14px; }
+    .row dt { color: var(--text2); }
+    .row dd { font-weight: 500; text-align: right; }
+    .row.block { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .row.block dd { text-align: left; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+    .pill { display: inline-flex; align-items: center; gap: 7px; background: var(--soft); padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+
+    .modal-close { width: 100%; margin-top: 20px; padding: 15px; border: 0; border-radius: 999px; background: var(--blue); color: #fff; font-size: 15px; font-weight: 600; }
+    .modal-close:hover { background: var(--blue-d); }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
 
-<!-- ── Header ── -->
-<div class="header">
-  <div class="header-inner">
-    <a href="app.html" class="back-btn" aria-label="Retour"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
-    <div class="header-title">Mes Transactions</div>
-    <div class="header-badge" id="txCount">0</div>
+<header class="header">
+  <div class="wrap">
+    <div class="topbar">
+      <a href="app.html" class="back-btn" aria-label="Retour">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </a>
+    </div>
+    <h1>Activité</h1>
+    <div class="filters" id="filtersBar" hidden>
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Tout</button>
+      <button type="button" class="filter-btn" data-filter="in" aria-pressed="false">Reçus</button>
+      <button type="button" class="filter-btn" data-filter="out" aria-pressed="false">Envoyés</button>
+    </div>
   </div>
-</div>
+</header>
 
-<!-- ── Content ── -->
-<div class="content">
+<main>
+  <div class="wrap" id="txList" aria-live="polite"></div>
+</main>
 
-  <!-- Filters -->
-  <div class="filters" id="filtersBar" style="display:none">
-    <button class="filter-btn active" data-filter="all">Tout</button>
-    <button class="filter-btn" data-filter="Achat Store">🛒 Store</button>
-    <button class="filter-btn" data-filter="Transfert">📤 Transferts</button>
-    <button class="filter-btn" data-filter="Affiliation">🤝 Affiliation</button>
-    <button class="filter-btn" data-filter="Dépôt">🏧 Dépôt</button>
-    <button class="filter-btn" data-filter="Retrait">💳 Retrait</button>
-    <button class="filter-btn" data-filter="Bonus">🎉 Bonus</button>
-    <button class="filter-btn" data-filter="Don">🎁 Dons</button>
-    <button class="filter-btn" data-filter="Abonnement Premium">⭐ Premium</button>
-    <button class="filter-btn" data-filter="USD">💵 USD</button>
-  </div>
-
-  <!-- Error -->
-  <div class="error-banner" id="errorBanner" style="display:none">
-    <span>⚠️</span>
-    <span id="errorMsg">Une erreur est survenue.</span>
-  </div>
-
-  <!-- List -->
-  <div id="txList"></div>
-
-</div>
-
-<!-- ── Detail modal ── -->
-<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
-  <div class="modal" id="modal">
-    <div class="modal-handle"></div>
-    <div class="modal-icon" id="mIcon"></div>
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="handle"></div>
+    <div class="tx-icon" id="mIcon"></div>
+    <h2 class="modal-title" id="mTitle"></h2>
     <div class="modal-montant" id="mMontant"></div>
-    <div class="modal-type" id="mType"></div>
-    <div class="modal-rows" id="mRows"></div>
-    <button class="modal-close" onclick="closeModalDirect()">Fermer</button>
+    <dl id="mRows"></dl>
+    <button type="button" class="modal-close" id="modalClose">Fermer</button>
   </div>
 </div>
 
@@ -514,13 +189,36 @@
 // ══════════════════════════════════════════
 const WORKER_URL = "https://transactions.mijocomplexe.workers.dev/";
 
+const ICONS = {
+  in:      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>',
+  out:     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+  other:   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12l-4-4M17 17H5l4 4"/></svg>',
+  adjust:  '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
+};
+
+// Titres plus lisibles pour certains types bruts
+const TITLES = {
+  "ACHAT_STORE": "Achat Store",
+  "Affiliation payée": "Affiliation",
+  "Commission Parrain": "Commission de parrainage",
+  "Achat USD": "Achat de dollars",
+  "Vente USD": "Vente de dollars",
+  "Don": "Don à MIJO PAY",
+  "Abonnement Premium": "Premium",
+  "Renouvellement Premium Auto": "Renouvellement Premium",
+  "Badge Promo Store": "Badge Promo",
+  "Dépôt Agent": "Dépôt via Agent",
+  "Dépôt Carte": "Dépôt par carte"
+};
+
 // ══════════════════════════════════════════
 // STATE
 // ══════════════════════════════════════════
-let allTx    = [];
-let filtered = [];
-let userId   = null;
+let allTx        = [];
+let filtered     = [];
+let userId       = null;
 let activeFilter = "all";
+let lastFocus    = null;
 
 // ══════════════════════════════════════════
 // INIT
@@ -532,8 +230,9 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
   userId = user.userId;
-  loadTransactions();
   initFilters();
+  initModal();
+  loadTransactions();
 });
 
 function getUser() {
@@ -548,7 +247,7 @@ async function loadTransactions() {
   showSkeletons();
 
   try {
-    const res  = await fetch(WORKER_URL, {
+    const res = await fetch(WORKER_URL, {
       method:  "POST",
       headers: { "Content-Type": "application/json" },
       body:    JSON.stringify({ action: "get_transactions", userId })
@@ -558,22 +257,74 @@ async function loadTransactions() {
 
     if (!data.success) {
       showError(data.error || "Impossible de charger les transactions.");
-      document.getElementById("txList").innerHTML = "";
       return;
     }
 
-    allTx    = data.transactions || [];
-    filtered = [...allTx];
+    // Les plus récentes en premier
+    allTx = (data.transactions || []).slice()
+      .sort((a, b) => (new Date(b.date) - new Date(a.date)) || 0);
 
-    document.getElementById("txCount").textContent = allTx.length;
-    renderList();
-
-    document.getElementById("filtersBar").style.display = "flex";
+    document.getElementById("filtersBar").hidden = false;
+    applyFilter();
 
   } catch (err) {
     showError("Erreur de connexion. Vérifiez votre réseau.");
-    document.getElementById("txList").innerHTML = "";
   }
+}
+
+// ══════════════════════════════════════════
+// SENS DE LA TRANSACTION : "in" | "out" | "other"
+// ══════════════════════════════════════════
+function normalize(str) {
+  return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+function getType(tx) {
+  return tx.type || tx.typeTransaction || "";
+}
+
+function getDirection(tx) {
+  const type   = normalize(getType(tx));
+  const statut = normalize(tx.statut);
+
+  // 1. Ajustements : CREDIT = entrée, DEBIT = sortie
+  if (type.startsWith("ajustement")) {
+    if (type.includes("credit")) return "in";
+    if (type.includes("debit"))  return "out";
+    return "other";
+  }
+
+  // 2. Entrées (testées avant les sorties : "Transfert reçu" contient "transfert")
+  if (/depot|bonus|recu|revenu|encaissement|commission|vente usd/.test(type)) return "in";
+  if (statut === "recu") return "in";
+
+  // 3. Sorties
+  if (/retrait|transfert|envoye|achat|paiement|abonnement|renouvellement|activation|affiliation|badge|\bdon\b/.test(type)) return "out";
+
+  // 4. Type inconnu : visible uniquement dans "Tout"
+  return "other";
+}
+
+function getTitle(tx) {
+  const type = getType(tx);
+  if (type === "Transfert") {
+    return getDirection(tx) === "in" ? "Transfert reçu" : "Transfert envoyé";
+  }
+  if (type === "Achat Store" || type === "ACHAT_STORE") {
+    return tx.label || tx.nomProduit || "Achat Store";
+  }
+  if (normalize(type).startsWith("ajustement")) return "Ajustement";
+  return TITLES[type] || type || "Transaction";
+}
+
+function getIcon(tx) {
+  return normalize(getType(tx)).startsWith("ajustement") ? ICONS.adjust : ICONS[getDirection(tx)];
+}
+
+function formatAmount(tx) {
+  const n    = Math.abs(Number(tx.montant) || 0);
+  const sign = getDirection(tx) === "in" ? "+" : "";
+  return `${sign}${n.toLocaleString("fr-FR", { maximumFractionDigits: 2 })} ${tx.devise || "G"}`;
 }
 
 // ══════════════════════════════════════════
@@ -583,120 +334,53 @@ function renderList() {
   const list = document.getElementById("txList");
 
   if (filtered.length === 0) {
-    list.innerHTML = `
-      <div class="empty">
-        <div class="empty-icon">🔍</div>
-        <div class="empty-title">Aucune transaction</div>
-        <div class="empty-sub">Aucun résultat pour ce filtre.</div>
-      </div>`;
+    const msg = {
+      all: "Vos opérations apparaîtront ici.",
+      in:  "Aucun argent reçu pour le moment.",
+      out: "Aucun envoi pour le moment."
+    }[activeFilter];
+    list.innerHTML = `<div class="state"><strong>Aucune transaction</strong><p>${msg}</p></div>`;
     return;
   }
 
-  // Grouper par date
-  const groups = {};
-  filtered.forEach(tx => {
-    const d   = new Date(tx.date);
-    const key = isToday(d) ? "Aujourd'hui"
-              : isYesterday(d) ? "Hier"
-              : d.toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
-    if (!groups[key]) groups[key] = [];
-    groups[key].push(tx);
-  });
-
   let html = "";
-  Object.entries(groups).forEach(([date, txs], gi) => {
-    html += `<div class="section-title">${date}</div>`;
-    txs.forEach((tx, ti) => {
-      const delay  = (gi * 50 + ti * 40) + "ms";
-      const cfg    = getTxConfig(tx);
-      const desc   = buildDescription(tx);
-      const status = getStatusConfig(tx.statut);
+  let currentMonth = null;
 
-      html += `
-        <div class="tx-card" style="animation-delay:${delay}"
-             onclick="openModal(${JSON.stringify(JSON.stringify(tx)).slice(1,-1)})">
-          <div class="tx-icon ${cfg.iconClass}">${cfg.emoji}</div>
-          <div class="tx-body">
-            <div class="tx-top">
-              <div class="tx-label">${cfg.label}</div>
-              <div class="tx-montant">${tx.montant.toLocaleString("fr")} ${tx.devise || "G"}</div>
-            </div>
-            <div class="tx-sub">${desc}</div>
-            <div class="tx-meta">
-              <div class="tx-date">${formatTime(tx.date)}</div>
-              <span class="tx-status ${status.cls}"><span class="status-dot"></span>${status.label}</span>
-            </div>
-          </div>
-        </div>`;
-    });
+  filtered.forEach((tx, index) => {
+    const month = formatMonth(tx.date);
+    if (month !== currentMonth) {
+      currentMonth = month;
+      html += `<h2 class="month">${month}</h2>`;
+    }
+
+    const direction = getDirection(tx);
+    const status    = getStatusConfig(tx.statut);
+
+    html += `
+      <button type="button" class="tx-card ${status.cls}" data-index="${index}">
+        <span class="tx-icon ${direction}">${getIcon(tx)}</span>
+        <span class="tx-body">
+          <span class="tx-label">${escapeHtml(getTitle(tx))}</span>
+          <span class="tx-date">
+            <span class="dot" aria-hidden="true"></span>
+            ${formatDate(tx.date)}
+            <span class="sr-only">, ${escapeHtml(status.label)}</span>
+          </span>
+        </span>
+        <span class="tx-montant ${direction}">${escapeHtml(formatAmount(tx))}</span>
+      </button>`;
   });
 
   list.innerHTML = html;
 }
 
 // ══════════════════════════════════════════
-// TX CONFIG (emoji + label + iconClass)
-// — purement basé sur le TYPE de transaction,
-//   jamais sur crédit/débit —
-// ══════════════════════════════════════════
-function getTxConfig(tx) {
-  const type = tx.type || tx.typeTransaction || "";
-  const map  = {
-    "Achat Store":              { emoji: "🛒", label: tx.label || ("Achat • " + (tx.nomProduit || "Store")), iconClass: "type-store"    },
-    "ACHAT_STORE":               { emoji: "🛒", label: tx.label || ("Achat • " + (tx.nomProduit || "Store")), iconClass: "type-store"    },
-    "Affiliation":               { emoji: "🤝", label: "Affiliation",                                          iconClass: "type-affil"    },
-    "Affiliation payée":         { emoji: "🤝", label: "Affiliation",                                          iconClass: "type-affil"    },
-    "Commission Parrain":        { emoji: "💰", label: "Commission de parrainage",                              iconClass: "type-affil"    },
-    "Commission de parrainage":  { emoji: "💰", label: "Commission de parrainage",                              iconClass: "type-affil"    },
-    "Achat USD":                 { emoji: "💵", label: "Achat de dollars",                                      iconClass: "type-usd-buy"  },
-    "Vente USD":                 { emoji: "💴", label: "Vente de dollars",                                      iconClass: "type-usd-sell" },
-    "Activation Compte USD":     { emoji: "🌐", label: "Activation Compte USD",                                 iconClass: "type-usd-activ"},
-    "Transfert":                 { emoji: "🔁", label: "Transfert",                                             iconClass: "type-transfer" },
-    "Transfert reçu":            { emoji: "🔁", label: "Transfert",                                             iconClass: "type-transfer" },
-    "Transfert envoyé":          { emoji: "🔁", label: "Transfert",                                             iconClass: "type-transfer" },
-    "Don":                       { emoji: "🎁", label: "Don à MIJO PAY",                                        iconClass: "type-don"      },
-    "Abonnement Premium":        { emoji: "⭐", label: "Premium",                                                iconClass: "type-premium"  },
-    "Renouvellement Premium Auto": { emoji: "⭐", label: "Renouvellement Premium",                               iconClass: "type-premium"  },
-    "Badge Promo Store":         { emoji: "🏷️", label: "Badge Promo",                                          iconClass: "type-store"    },
-    "Bonus":                     { emoji: "🎉", label: "Bonus",                                                 iconClass: "type-bonus"    },
-    "Dépôt Agent":                { emoji: "🏧", label: "Dépôt via Agent",                                       iconClass: "type-depot"    },
-    "Dépôt Carte":                { emoji: "💳", label: "Dépôt par carte",                                       iconClass: "type-depot"    },
-    "Dépôt MonCash":              { emoji: "📲", label: "Dépôt MonCash",                                         iconClass: "type-depot"    },
-    "Retrait MonCash":            { emoji: "📤", label: "Retrait MonCash",                                       iconClass: "type-retrait"  },
-    "Retrait Business":          { emoji: "📤", label: "Retrait Business",                                       iconClass: "type-retrait"  },
-    "Revenu de frais":            { emoji: "💰", label: "Revenu de frais",                                       iconClass: "type-frais"    },
-    "Revenu d'affiliation":      { emoji: "💰", label: "Revenu d'affiliation",                                   iconClass: "type-frais"    },
-    "Paiement marchand":          { emoji: "🧾", label: "Paiement marchand",                                     iconClass: "type-paiement" },
-    "Encaissement client":        { emoji: "🧾", label: "Encaissement client",                                   iconClass: "type-paiement" },
-    "AJUSTEMENT_CREDIT":          { emoji: "⚙️", label: "Ajustement",                                           iconClass: "type-ajust"    },
-    "AJUSTEMENT_DEBIT":           { emoji: "⚙️", label: "Ajustement",                                           iconClass: "type-ajust"    },
-    "AJUSTEMENT_CREDIT_MIJO":     { emoji: "⚙️", label: "Ajustement",                                           iconClass: "type-ajust"    },
-    "AJUSTEMENT_DEBIT_MIJO":      { emoji: "⚙️", label: "Ajustement",                                           iconClass: "type-ajust"    },
-  };
-  return map[type] || { emoji: "💳", label: type || "Transaction", iconClass: "type-store" };
-}
-
-// ══════════════════════════════════════════
-// DESCRIPTION — texte complet, sans coupure
-// ══════════════════════════════════════════
-function buildDescription(tx) {
-  return tx.infoSecondaire && tx.infoSecondaire.length > 1
-    ? tx.infoSecondaire
-    : (tx.description || "Détails non disponibles.");
-}
-
-// ══════════════════════════════════════════
-// STATUT — statut réel de la transaction
-// (Complété/Payé/Réussi vs Échoué vs en attente)
+// STATUT
 // ══════════════════════════════════════════
 function getStatusConfig(statut) {
-  const s = (statut || "").toLowerCase();
-  if (["complété", "payé", "réussi", "reçu"].includes(s)) {
-    return { cls: "ok", label: statut };
-  }
-  if (["échoué", "échec", "annulé"].includes(s)) {
-    return { cls: "fail", label: statut };
-  }
+  const s = normalize(statut);
+  if (["complete", "paye", "reussi", "recu"].includes(s)) return { cls: "ok",   label: statut };
+  if (["echoue", "echec", "annule"].includes(s))          return { cls: "fail", label: statut };
   return { cls: "pending", label: statut || "En cours" };
 }
 
@@ -704,118 +388,158 @@ function getStatusConfig(statut) {
 // FILTERS
 // ══════════════════════════════════════════
 function initFilters() {
-  document.querySelectorAll(".filter-btn").forEach(btn => {
+  const buttons = document.querySelectorAll(".filter-btn");
+  buttons.forEach(btn => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
       activeFilter = btn.dataset.filter;
-
-      filtered = activeFilter === "all"
-        ? [...allTx]
-        : allTx.filter(tx =>
-            (tx.type || "").includes(activeFilter) ||
-            (tx.typeTransaction || "").includes(activeFilter)
-          );
-
-      renderList();
+      buttons.forEach(b => {
+        b.classList.toggle("active", b === btn);
+        b.setAttribute("aria-pressed", b === btn);
+      });
+      applyFilter();
     });
   });
+}
+
+function applyFilter() {
+  filtered = activeFilter === "all"
+    ? [...allTx]
+    : allTx.filter(tx => getDirection(tx) === activeFilter);
+  renderList();
 }
 
 // ══════════════════════════════════════════
 // MODAL
 // ══════════════════════════════════════════
-function openModal(txJson) {
-  let tx;
-  try { tx = JSON.parse(txJson); } catch { return; }
+function initModal() {
+  const overlay = document.getElementById("modalOverlay");
 
-  const cfg    = getTxConfig(tx);
-  const status = getStatusConfig(tx.statut);
+  document.getElementById("txList").addEventListener("click", e => {
+    const card = e.target.closest(".tx-card");
+    if (card) openModal(filtered[card.dataset.index]);
+  });
 
-  // Icon
+  overlay.addEventListener("click", e => { if (e.target === overlay) closeModalDirect(); });
+  document.getElementById("modalClose").addEventListener("click", closeModalDirect);
+
+  document.addEventListener("keydown", e => {
+    if (!overlay.classList.contains("open")) return;
+    if (e.key === "Escape") closeModalDirect();
+    // "Fermer" est le seul élément actif : le focus reste dans la modale
+    if (e.key === "Tab") { e.preventDefault(); document.getElementById("modalClose").focus(); }
+  });
+}
+
+function openModal(tx) {
+  if (!tx) return;
+  const direction = getDirection(tx);
+  const status    = getStatusConfig(tx.statut);
+
   const icon = document.getElementById("mIcon");
-  icon.textContent    = cfg.emoji;
-  icon.className      = `modal-icon ${cfg.iconClass}`;
-  icon.style.fontSize = "30px";
+  icon.className = `tx-icon ${direction}`;
+  icon.innerHTML = getIcon(tx);
 
-  // Montant (neutre, sans signe ni couleur crédit/débit)
-  document.getElementById("mMontant").textContent = tx.montant.toLocaleString("fr") + " " + (tx.devise || "G");
-  document.getElementById("mType").textContent     = cfg.label;
+  document.getElementById("mTitle").textContent = getTitle(tx);
 
-  const statusColorMap = { ok: "var(--green)", fail: "var(--red)", pending: "var(--gold)" };
+  const amount = document.getElementById("mMontant");
+  amount.textContent = formatAmount(tx);
+  amount.className   = `modal-montant ${status.cls === "fail" ? "fail" : direction}`;
 
-  const rows = [
-    ["Date",   new Date(tx.date).toLocaleString("fr-FR")],
-    ["Statut", `<span style="color:${statusColorMap[status.cls]}">${status.label}</span>`],
-  ];
+  const description = buildDescription(tx);
 
-  if (tx.type === "Affiliation" && tx.nomParrain) {
-    rows.push(["Parrain", tx.nomParrain]);
-  }
-  if (tx.type === "Commission Parrain" && tx.nomAffilie) {
-    rows.push(["Affilié", tx.nomAffilie]);
-  }
-  if (tx.nomProduit) {
-    rows.push(["Produit", tx.nomProduit]);
-  }
-  if (tx.typePaiement) {
-    rows.push(["Mode de paiement", tx.typePaiement]);
-  }
+  document.getElementById("mRows").innerHTML = `
+    <div class="row">
+      <dt>Date</dt>
+      <dd>${formatFullDate(tx.date)}</dd>
+    </div>
+    <div class="row">
+      <dt>Statut</dt>
+      <dd><span class="pill ${status.cls}"><span class="dot"></span>${escapeHtml(status.label)}</span></dd>
+    </div>
+    ${description ? `
+    <div class="row block">
+      <dt>Description</dt>
+      <dd>${escapeHtml(description)}</dd>
+    </div>` : ""}`;
 
-  document.getElementById("mRows").innerHTML = rows.map(([l, v]) => `
-    <div class="modal-row">
-      <span class="modal-row-label">${l}</span>
-      <span class="modal-row-value">${v}</span>
-    </div>`).join("")
-    + `
-    <div class="modal-row description">
-      <span class="modal-row-label">Description</span>
-      <span class="modal-row-value">${buildDescription(tx)}</span>
-    </div>`;
-
+  lastFocus = document.activeElement;
   document.getElementById("modalOverlay").classList.add("open");
   document.body.style.overflow = "hidden";
+  setTimeout(() => document.getElementById("modalClose").focus(), 50);
 }
 
-function closeModal(e) {
-  if (e.target === document.getElementById("modalOverlay")) closeModalDirect();
-}
 function closeModalDirect() {
   document.getElementById("modalOverlay").classList.remove("open");
   document.body.style.overflow = "";
+  if (lastFocus) lastFocus.focus({ preventScroll: true });
 }
 
 // ══════════════════════════════════════════
 // HELPERS
 // ══════════════════════════════════════════
+function buildDescription(tx) {
+  return tx.infoSecondaire && tx.infoSecondaire.length > 1
+    ? tx.infoSecondaire
+    : (tx.description || "");
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
 function showSkeletons() {
-  let html = "";
-  for (let i = 0; i < 6; i++) {
-    html += `<div class="skeleton sk-card" style="animation-delay:${i * 80}ms"></div>`;
-  }
-  document.getElementById("txList").innerHTML = html;
+  document.getElementById("txList").innerHTML = '<div class="skeleton"></div>'.repeat(5);
 }
 
 function showError(msg) {
-  const el = document.getElementById("errorBanner");
-  document.getElementById("errorMsg").textContent = msg;
-  el.style.display = "flex";
-  setTimeout(() => el.style.display = "none", 6000);
+  const list = document.getElementById("txList");
+  list.innerHTML = `
+    <div class="state">
+      <strong>Un problème est survenu</strong>
+      <p>${escapeHtml(msg)}</p>
+      <button type="button" class="retry">Réessayer</button>
+    </div>`;
+  list.querySelector(".retry").addEventListener("click", loadTransactions);
+}
+
+function isValidDate(d) {
+  return !Number.isNaN(d.getTime());
 }
 
 function formatTime(dateStr) {
+  return new Date(dateStr).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+}
+
+// "Aujourd'hui, 14:30" · "Hier, 09:12" · "3 nov., 18:05"
+function formatDate(dateStr) {
   const d = new Date(dateStr);
-  return d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  if (!isValidDate(d)) return "Date inconnue";
+  const day = isToday(d) ? "Aujourd'hui"
+            : isYesterday(d) ? "Hier"
+            : d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+  return `${day}, ${formatTime(dateStr)}`;
+}
+
+function formatMonth(dateStr) {
+  const d = new Date(dateStr);
+  return isValidDate(d) ? d.toLocaleDateString("fr-FR", { month: "long", year: "numeric" }) : "Autres";
+}
+
+function formatFullDate(dateStr) {
+  const d = new Date(dateStr);
+  if (!isValidDate(d)) return "Date inconnue";
+  return `${d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })} à ${formatTime(dateStr)}`;
 }
 
 function isToday(d) {
-  const t = new Date();
-  return d.getDate()===t.getDate() && d.getMonth()===t.getMonth() && d.getFullYear()===t.getFullYear();
+  return d.toDateString() === new Date().toDateString();
 }
 
 function isYesterday(d) {
-  const t = new Date(); t.setDate(t.getDate()-1);
-  return d.getDate()===t.getDate() && d.getMonth()===t.getMonth() && d.getFullYear()===t.getFullYear();
+  const t = new Date();
+  t.setDate(t.getDate() - 1);
+  return d.toDateString() === t.toDateString();
 }
 </script>
 </body>
