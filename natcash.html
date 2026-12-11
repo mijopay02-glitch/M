@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+    <script>
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      OneSignalDeferred.push(async function(OneSignal) {
+        await OneSignal.init({
+          appId: "92add420-4ef4-428a-8998-e42524f1d3de",
+        });
+      });
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dépôt NatCash | MIJO PAY</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        /* Retire les flèches du champ number */
+        input[type=number]::-webkit-outer-spin-button,
+        input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type=number] { -moz-appearance: textfield; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col items-center justify-center p-4">
+
+    <main class="bg-white rounded-2xl shadow-xl shadow-gray-200/70 max-w-md w-full border border-gray-100 overflow-hidden">
+
+        <!-- Bandeau NatCash -->
+        <div class="bg-[#ea580c] px-8 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-xl bg-white flex items-center justify-center shadow-sm overflow-hidden">
+                    <img src="Natcash.jpeg" alt="NatCash" class="h-full w-full object-contain">
+                </div>
+                <div class="leading-tight">
+                    <p class="text-white text-lg font-extrabold">Dépôt NatCash</p>
+                    <p class="text-orange-100 text-xs font-medium">via MIJO PAY</p>
+                </div>
+            </div>
+            <span class="text-white/90 text-xs font-semibold bg-white/15 px-2.5 py-1 rounded-full">HTG</span>
+        </div>
+
+        <div class="p-8">
+            <h1 class="text-2xl font-bold text-gray-900 mb-2">Recharger mon compte</h1>
+            <p class="text-gray-500 text-sm mb-6">
+                Indiquez le montant à ajouter. Vous finaliserez le paiement sur la page sécurisée suivante.
+            </p>
+
+            <!-- Limites KYC de l'utilisateur -->
+            <div class="mb-6 p-3.5 bg-gray-50 rounded-xl border border-gray-200 text-xs flex flex-col gap-3">
+                <div class="flex justify-between items-center text-gray-600">
+                    <span>Plafond de solde : <strong id="maxSoldeText" class="text-gray-900">… HTG</strong></span>
+                    <span id="kycStatusTag" class="px-2 py-0.5 rounded-full font-bold bg-gray-200 text-gray-700">KYC …</span>
+                </div>
+                <a id="upgradeKycPromoBtn" href="KYC1.html" class="hidden text-center w-full py-2 bg-white border border-gray-300 text-gray-700 hover:text-[#ea580c] hover:border-[#ea580c]/40 font-semibold rounded-lg transition-colors">
+                    Augmenter mon plafond via KYC
+                </a>
+            </div>
+
+            <form id="paymentForm" class="space-y-5" novalidate>
+                <div>
+                    <label for="amountInput" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Montant à déposer
+                    </label>
+                    <div class="relative">
+                        <input
+                            id="amountInput"
+                            type="number"
+                            inputmode="decimal"
+                            placeholder="Ex : 250"
+                            class="w-full p-4 pr-16 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#ea580c] focus:border-[#ea580c] text-lg font-semibold text-gray-900 transition-shadow"
+                            min="100"
+                            required
+                            aria-describedby="depositLimitsText"
+                        />
+                        <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
+                            <span class="text-gray-400 font-bold text-sm">HTG</span>
+                        </div>
+                    </div>
+                    <p id="depositLimitsText" class="text-xs text-gray-500 mt-2">Dépôt minimum : 100 HTG | Max par dépôt : … HTG</p>
+                </div>
+
+                <button
+                    type="submit"
+                    id="submitBtn"
+                    class="w-full bg-[#ea580c] hover:bg-[#c2410c] active:bg-[#c2410c] text-white font-bold py-4 px-4 rounded-xl shadow-lg shadow-orange-200 transition-colors duration-200 flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-300 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-[#ea580c]"
+                >
+                    <svg id="submitSpinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                    </svg>
+                    <span id="submitBtnText">Continuer vers le paiement</span>
+                </button>
+            </form>
+
+            <!-- Erreurs -->
+            <div id="errorContainer" class="hidden mt-5 p-4 rounded-xl bg-red-50 border border-red-200 space-y-3" role="alert" aria-live="assertive">
+                <div class="flex items-start gap-2.5">
+                    <svg class="h-5 w-5 text-red-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path>
+                    </svg>
+                    <p id="statusMessage" class="text-sm font-medium text-red-700 leading-snug"></p>
+                </div>
+                <a id="kycBtn" href="KYC1.html" class="hidden flex items-center justify-center w-full py-2.5 px-4 bg-[#ea580c] hover:bg-[#c2410c] text-white font-bold text-sm rounded-lg transition-colors">
+                    Passer la vérification KYC (niveau 1)
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Mention de sécurité -->
+    <p class="mt-5 flex items-center gap-1.5 text-xs text-gray-500">
+        <svg class="h-4 w-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+        </svg>
+        Paiement sécurisé par Kobara
+    </p>
+
+    <script>
+        const WORKER_DEPOT_URL = 'https://depot-moncash-connect.mijocomplexe.workers.dev';
+        const LOGIN_URL = 'login.html';
+        const MIN_DEPOT = 100;
+
+        const paymentForm        = document.getElementById('paymentForm');
+        const amountInput        = document.getElementById('amountInput');
+        const submitBtn          = document.getElementById('submitBtn');
+        const submitBtnText      = document.getElementById('submitBtnText');
+        const submitSpinner      = document.getElementById('submitSpinner');
+        const errorContainer     = document.getElementById('errorContainer');
+        const statusMessageEl    = document.getElementById('statusMessage');
+        const kycBtn             = document.getElementById('kycBtn');
+        const maxSoldeText       = document.getElementById('maxSoldeText');
+        const kycStatusTag       = document.getElementById('kycStatusTag');
+        const upgradeKycPromoBtn = document.getElementById('upgradeKycPromoBtn');
+        const depositLimitsText  = document.getElementById('depositLimitsText');
+
+        // ---------- Session ----------
+        function lireUtilisateur() {
+            try {
+                const raw = localStorage.getItem('user');
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        const user = lireUtilisateur();
+        let isLoading = false;
+        let redirectionSession = false;
+
+        function sessionValide() {
+            return Boolean(user && user.userId && localStorage.getItem('token'));
+        }
+
+        function expirerSession(message) {
+            if (redirectionSession) return;
+            redirectionSession = true;
+            showError((message || 'Votre session a expiré.') + ' Redirection vers la connexion…');
+            submitBtn.disabled = true;
+            setTimeout(() => window.location.replace(LOGIN_URL), 2000);
+        }
+
+        // ---------- Plafonds KYC ----------
+        const isKycVerified        = Boolean(user && user.kyc_status === 'verifier');
+        const maxSoldeAutorise     = isKycVerified ? 100000 : 10000;
+        const limiteParTransaction = isKycVerified ? 100000 : Number(user?.limit_per_transaction || 5000);
+        const soldeActuel          = user ? Number(user.Solde || 0) : 0;
+
+        const fmt = (n) => Number(n).toLocaleString('fr-FR');
+
+        if (user) {
+            maxSoldeText.textContent = `${fmt(maxSoldeAutorise)} HTG`;
+            depositLimitsText.textContent = `Dépôt minimum : ${fmt(MIN_DEPOT)} HTG | Max par dépôt : ${fmt(limiteParTransaction)} HTG`;
+            kycStatusTag.textContent = isKycVerified ? 'Vérifié' : 'Non vérifié';
+            kycStatusTag.className = isKycVerified
+                ? 'px-2 py-0.5 rounded-full font-bold bg-green-100 text-green-700'
+                : 'px-2 py-0.5 rounded-full font-bold bg-amber-100 text-amber-700';
+            if (!isKycVerified) upgradeKycPromoBtn.classList.remove('hidden');
+        }
+
+        // ---------- Affichage ----------
+        function showError(message, showKycOption = false) {
+            statusMessageEl.textContent = message;
+            errorContainer.classList.remove('hidden');
+            kycBtn.classList.toggle('hidden', !(showKycOption && !isKycVerified));
+        }
+
+        function clearError() {
+            errorContainer.classList.add('hidden');
+            statusMessageEl.textContent = '';
+            kycBtn.classList.add('hidden');
+        }
+
+        function setLoading(state, label) {
+            isLoading = state;
+            submitBtn.disabled = state;
+            amountInput.disabled = state;
+            submitBtn.setAttribute('aria-busy', String(state));
+            submitSpinner.classList.toggle('hidden', !state);
+            if (label) submitBtnText.textContent = label;
+        }
+
+        function labelBouton(amount) {
+            return (!isNaN(amount) && amount > 0) ? `Payer ${fmt(amount)} HTG` : 'Continuer vers le paiement';
+        }
+
+        // Retourne un message d'erreur (ou null si le montant est valide)
+        function validerMontant(amount, strict) {
+            if (isNaN(amount) || amount <= 0) {
+                return strict ? { message: `Le montant minimum de dépôt est de ${fmt(MIN_DEPOT)} HTG.` } : null;
+            }
+            if (strict && amount < MIN_DEPOT) {
+                return { message: `Le montant minimum de dépôt est de ${fmt(MIN_DEPOT)} HTG.` };
+            }
+            if (amount > limiteParTransaction) {
+                return { message: `Le montant maximal par dépôt est de ${fmt(limiteParTransaction)} HTG.` };
+            }
+            if (soldeActuel + amount > maxSoldeAutorise) {
+                const reste = Math.max(0, maxSoldeAutorise - soldeActuel);
+                return {
+                    message: `Ce dépôt dépasserait votre plafond de solde (${fmt(maxSoldeAutorise)} HTG). ` +
+                             `Vous pouvez encore ajouter au maximum ${fmt(reste)} HTG.`,
+                    isKyc: true,
+                    bloquant: true
+                };
+            }
+            return null;
+        }
+
+        // ---------- Validation en temps réel ----------
+        amountInput.addEventListener('input', () => {
+            if (redirectionSession) return;
+            clearError();
+            const amount = parseFloat(amountInput.value);
+            const erreur = validerMontant(amount, false);
+
+            if (erreur) {
+                showError(erreur.message, erreur.isKyc);
+                submitBtn.disabled = true;
+                submitBtnText.textContent = 'Continuer vers le paiement';
+                return;
+            }
+            submitBtn.disabled = false;
+            submitBtnText.textContent = labelBouton(amount);
+        });
+
+        // ---------- Soumission ----------
+        paymentForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (isLoading || redirectionSession) return;
+            clearError();
+
+            if (!sessionValide()) {
+                expirerSession('Votre session a expiré.');
+                return;
+            }
+
+            const baseAmount = parseFloat(amountInput.value);
+            const erreur = validerMontant(baseAmount, true);
+            if (erreur) {
+                showError(erreur.message, erreur.isKyc);
+                return;
+            }
+
+            setLoading(true, 'Connexion sécurisée…');
+
+            try {
+                const response = await fetch(WORKER_DEPOT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify({
+                        amount: baseAmount,
+                        provider: "natcash" // <-- On précise qu'il s'agit d'un dépôt NatCash
+                    })
+                });
+
+                let data = {};
+                try { data = await response.json(); } catch (_) { /* réponse non JSON */ }
+
+                // Token refusé par le serveur
+                const errorText = data.error || '';
+                const lower = errorText.toLowerCase();
+                if (response.status === 401 || response.status === 403 ||
+                    lower.includes('session') || lower.includes('authentification') || lower.includes('token')) {
+                    setLoading(false, labelBouton(baseAmount));
+                    expirerSession('Votre session a expiré.');
+                    return;
+                }
+
+                if (response.ok && data.success && data.paymentUrl) {
+                    const targetUrl = String(data.paymentUrl);
+                    if (!targetUrl.startsWith('https://')) {
+                        throw { message: 'Le lien de paiement reçu est invalide. Réessayez dans un instant.' };
+                    }
+                    localStorage.setItem('depotReference', data.reference);
+                    localStorage.setItem('montantPaiement', baseAmount);
+                    setLoading(true, 'Redirection vers le paiement…');
+                    window.location.assign(targetUrl);
+                    return;
+                }
+
+                throw {
+                    message: errorText || "Le paiement n'a pas pu être initialisé. Réessayez dans un instant.",
+                    isKyc: lower.includes('kyc') || lower.includes('solde')
+                };
+
+            } catch (err) {
+                setLoading(false, labelBouton(baseAmount));
+                const message = (err && err.message && !(err instanceof TypeError))
+                    ? err.message
+                    : 'Connexion au serveur impossible. Vérifiez votre connexion internet puis réessayez.';
+                showError(message, Boolean(err && err.isKyc));
+            }
+        });
+
+        // Si l'utilisateur revient avec le bouton « Retour » depuis Kobara,
+        // on réactive le formulaire (cache bfcache du navigateur).
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted && !redirectionSession) {
+                setLoading(false, labelBouton(parseFloat(amountInput.value)));
+            }
+        });
+    </script>
+</body>
+</html>
