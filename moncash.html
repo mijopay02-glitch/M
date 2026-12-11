@@ -214,10 +214,10 @@
 
             const storedToken = localStorage.getItem('token');
             if (!user || !user.userId || !storedToken) {
-                showError('Session expirée. Veuillez vous reconnecter.');
-                setTimeout(() => window.location.href = 'index.html', 1500);
-                return;
-            }
+    alert("ERREUR : Token manquant ! Il faut se reconnecter.");
+    showError('Session expirée. Veuillez vous reconnecter.');
+    return; // On enlève la redirection temporairement
+}
 
             formContainer.classList.add('hidden');
             redirectingMessage.classList.remove('hidden');
@@ -254,9 +254,9 @@
                     const isKycError = errorText.toLowerCase().includes('kyc') || errorText.toLowerCase().includes('solde');
                     const isSessionError = errorText.toLowerCase().includes('session') || errorText.toLowerCase().includes('authentification');
 
-                    if (isSessionError) {
-                        setTimeout(() => window.location.href = 'index.html', 1500);
-                    }
+                   if (isSessionError) {
+    alert("ERREUR SERVEUR : " + errorText);
+}
 
                     throw { message: errorText, isKyc: isKycError };
                 }
