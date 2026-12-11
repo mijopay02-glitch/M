@@ -12,25 +12,23 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MonCash | MIJO PAY</title>
+    <title>Dépôt | MIJO PAY</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-        } 
+        body { font-family: 'Inter', sans-serif; } 
     </style>
 </head>
 <body class="bg-gray-50 min-h-screen flex items-center justify-center p-4">
 
     <div id="payment-form-container" class="bg-white rounded-2xl shadow-xl p-8 max-w-md w-full border border-gray-100 transition-all duration-300">
         <div class="flex items-center justify-center gap-2 mb-6">
-            <span class="text-2xl font-black tracking-wider text-gray-900">MIJO<span class="text-red-600">PAY</span></span>
+            <span class="text-2xl font-black tracking-wider text-gray-900">MIJO<span class="text-blue-600">PAY</span></span>
         </div>
 
-        <h1 class="text-2xl font-bold text-gray-800 text-center mb-2">Recharge MonCash</h1>
+        <h1 class="text-2xl font-bold text-gray-800 text-center mb-2">Recharger mon compte</h1>
         <p class="text-gray-500 text-sm text-center mb-6">
-            Indiquez le montant en gourdes (HTG) que vous souhaitez ajouter à votre solde.
+            Indiquez le montant que vous souhaitez ajouter. Vous pourrez choisir MonCash ou NatCash sur la page suivante.
         </p>
 
         <!-- Badge récapitulatif des limites KYC de l'utilisateur -->
@@ -40,17 +38,18 @@
                 <span id="kycStatusTag" class="px-2 py-0.5 rounded-full font-bold bg-gray-200 text-gray-700">KYC ...</span>
             </div>
             
-            <!-- NOUVEAU BOUTON : Augmenter le plafond (caché par défaut) -->
-            <a id="upgradeKycPromoBtn" href="KYC1.html" class="hidden text-center w-full py-2 bg-white border border-gray-300 text-gray-700 hover:text-[#cc0000] hover:border-red-200 font-semibold rounded-lg transition-colors shadow-sm">
-                Augmenter mon plafond + Max par dépôt  via KYC
+            <a id="upgradeKycPromoBtn" href="KYC1.html" class="hidden text-center w-full py-2 bg-white border border-gray-300 text-gray-700 hover:text-blue-600 hover:border-blue-300 font-semibold rounded-lg transition-colors shadow-sm">
+                Augmenter mon plafond via KYC
             </a>
         </div>
+
+        <!-- Champ Code Parrain -->
         <div id="parrainField" class="hidden mb-4">
-    <label class="block text-sm font-semibold text-gray-700 mb-2">
-        Code parrain <span class="text-gray-400 font-normal">(optionnel — +250 HTG de bonus)</span>
-    </label>
-    <input id="codeParrainInput" type="text" placeholder="Ex: MIJO123" class="w-full p-3 rounded-xl border border-gray-300 text-sm" maxlength="20">
-</div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                Code parrain <span class="text-gray-400 font-normal">(optionnel)</span>
+            </label>
+            <input id="codeParrainInput" type="text" placeholder="Ex: MIJO123" class="w-full p-3 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" maxlength="20">
+        </div>
 
         <form id="paymentForm" class="space-y-6">
             <div>
@@ -62,7 +61,7 @@
                         id="amountInput"
                         type="number"
                         placeholder="Ex: 250"
-                        class="w-full p-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 text-lg font-medium"
+                        class="w-full p-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-lg font-medium"
                         min="100"
                         required
                     />
@@ -70,23 +69,17 @@
                         <span class="text-gray-500 font-bold text-sm">HTG</span>
                     </div>
                 </div>
-                
-                <!-- Petit récapitulatif dynamique des frais -->
-                <div id="feeDisplay" class="hidden flex justify-between items-center mt-3 px-1 text-sm font-medium text-gray-500">
-                    <span>Frais MonCash (5%) :</span>
-                    <span id="feeAmount" class="text-gray-700">0.00 HTG</span>
-                </div>
 
-                <!-- Texte des limites rendu dynamique -->
+                <!-- Texte des limites dynamique -->
                 <p id="depositLimitsText" class="text-xs text-gray-400 mt-2">Dépôt minimum : 100 HTG | Max par dépôt : ... HTG</p>
             </div>
 
             <button
                 type="submit"
                 id="submitBtn"
-                class="w-full bg-[#cc0000] hover:bg-[#a30000] text-white font-bold py-4 px-4 rounded-xl shadow-lg shadow-red-100 transition-all duration-300 flex items-center justify-center gap-2"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-4 rounded-xl shadow-lg shadow-blue-200 transition-all duration-300 flex items-center justify-center gap-2"
             >
-                <span id="submitBtnText">Continuer vers MonCash</span>
+                <span id="submitBtnText">Continuer vers le paiement</span>
             </button>
         </form>
 
@@ -99,17 +92,17 @@
         </div>
     </div>
 
-    <!-- Écran d'attente pour MonCash Connect -->
+    <!-- Écran d'attente -->
     <div id="redirecting-message" class="hidden bg-white rounded-2xl shadow-xl p-8 max-w-md w-full text-center border border-gray-100">
         <div class="flex justify-center mb-6">
-            <svg class="animate-spin h-12 w-12 text-[#cc0000]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <svg class="animate-spin h-12 w-12 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
         </div>
         <h1 class="text-2xl font-bold text-gray-800 mb-2">Connexion sécurisée...</h1>
         <p class="text-gray-500 text-sm">
-            Préparation de votre facture MonCash Connect. Veuillez ne pas fermer cette fenêtre.
+            Préparation de votre page de paiement sécurisée. Veuillez ne pas fermer cette fenêtre.
         </p>
     </div>
 
@@ -118,8 +111,6 @@
 
         const paymentForm        = document.getElementById('paymentForm');
         const amountInput        = document.getElementById('amountInput');
-        const feeDisplay         = document.getElementById('feeDisplay');
-        const feeAmount          = document.getElementById('feeAmount');
         const submitBtn          = document.getElementById('submitBtn');
         const submitBtnText      = document.getElementById('submitBtnText');
         const errorContainer     = document.getElementById('errorContainer');
@@ -136,16 +127,17 @@
         const userRaw = localStorage.getItem('user');
         const user = userRaw ? JSON.parse(userRaw) : null;
 
-if (user && user.BonusParrainUtilise !== true) {
-    document.getElementById('parrainField').classList.remove('hidden');
-}
+        if (user && user.BonusParrainUtilise !== true) {
+            document.getElementById('parrainField').classList.remove('hidden');
+        }
+
         // Calcul des plafonds selon le statut KYC
         const isKycVerified = user && user.kyc_status === 'verifier';
         const maxSoldeAutorise = isKycVerified ? 100000 : 10000;
         const limiteParTransaction = isKycVerified ? 100000 : Number(user?.limit_per_transaction || 5000);
         const soldeActuel = user ? Number(user.Solde || 0) : 0;
 
-        // Initialisation de l'affichage KYC et Limites au chargement
+        // Initialisation de l'affichage KYC et Limites
         if (user) {
             maxSoldeText.textContent = `${maxSoldeAutorise.toLocaleString()} HTG`;
             depositLimitsText.textContent = `Dépôt minimum : 100 HTG | Max par dépôt : ${limiteParTransaction.toLocaleString()} HTG`;
@@ -160,7 +152,6 @@ if (user && user.BonusParrainUtilise !== true) {
             }
         }
 
-        // Fonction d'affichage des erreurs avec option KYC
         function showError(message, showKycOption = false) {
             statusMessageEl.textContent = message;
             errorContainer.classList.remove('hidden');
@@ -177,26 +168,23 @@ if (user && user.BonusParrainUtilise !== true) {
             kycBtn.classList.add('hidden');
         }
 
-        // ── Validation et calcul en temps réel lors de la saisie ──
+        // Validation en temps réel
         amountInput.addEventListener('input', function() {
             clearError();
             const amount = parseFloat(amountInput.value);
 
             if (isNaN(amount) || amount <= 0) {
-                feeDisplay.classList.add('hidden');
-                submitBtnText.textContent = 'Continuer vers MonCash';
+                submitBtnText.textContent = 'Continuer vers le paiement';
                 submitBtn.disabled = false;
                 return;
             }
 
-            // 1. Contrôle Plafond BRH par dépôt dynamique
             if (amount > limiteParTransaction) {
                 showError(`Le montant maximal autorisé par dépôt est de ${limiteParTransaction.toLocaleString()} HTG.`);
                 submitBtn.disabled = true;
                 return;
             }
 
-            // 2. Contrôle Plafond Solde KYC en temps réel
             if ((soldeActuel + amount) > maxSoldeAutorise) {
                 const restePossible = Math.max(0, maxSoldeAutorise - soldeActuel);
                 showError(
@@ -209,17 +197,10 @@ if (user && user.BonusParrainUtilise !== true) {
             }
 
             submitBtn.disabled = false;
-
-            // Calcul des frais (5%) et du total général
-            const calculatedFee = amount * 0.05;
-            const totalToPay = amount + calculatedFee;
-
-            feeAmount.textContent = `${calculatedFee.toFixed(2)} HTG`;
-            feeDisplay.classList.remove('hidden');
-            submitBtnText.textContent = `Payer ${totalToPay.toFixed(2)} HTG`;
+            submitBtnText.textContent = `Payer ${amount.toLocaleString()} HTG`;
         });
 
-        // ── Soumission du formulaire ──
+        // Soumission du formulaire
         paymentForm.addEventListener('submit', async function(e) {
             e.preventDefault();
             clearError();
@@ -238,9 +219,6 @@ if (user && user.BonusParrainUtilise !== true) {
                 return;
             }
 
-            const calculatedFee = baseAmount * 0.05;
-            const totalWithFees = parseFloat((baseAmount + calculatedFee).toFixed(2));
-
             formContainer.classList.add('hidden');
             redirectingMessage.classList.remove('hidden');
 
@@ -252,10 +230,10 @@ if (user && user.BonusParrainUtilise !== true) {
                         'Authorization': `Bearer ${storedToken}`
                     },
                     body: JSON.stringify({
-    amount: totalWithFees,
-    codeParrain: document.getElementById('codeParrainInput')?.value.trim() || null
-})
-                        });
+                        amount: baseAmount, // On envoie le montant exact, sans ajouter de frais
+                        codeParrain: document.getElementById('codeParrainInput')?.value.trim() || null
+                    })
+                });
 
                 const data = await response.json();
 
@@ -264,9 +242,9 @@ if (user && user.BonusParrainUtilise !== true) {
                     localStorage.setItem('montantPaiement', baseAmount);
 
                     const targetUrl = String(data.paymentUrl);
-                    const isValidMonCashUrl = /^https:\/\/(sandbox\.)?moncashbutton\.digicelgroup\.com\//.test(targetUrl);
-
-                    if (isValidMonCashUrl) {
+                    
+                    // Validation de l'URL modifiée : accepte Kobara (ou tout autre URL HTTPS valide)
+                    if (targetUrl.startsWith('https://')) {
                         window.location.assign(targetUrl);
                     } else {
                         throw new Error("URL de redirection invalide ou non sécurisée.");
